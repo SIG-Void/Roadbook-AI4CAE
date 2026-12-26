@@ -6,9 +6,9 @@
 
 马自达用 STAR-CCM+ 计算整车周围随时间变化的流场。车头处的总压亏损仍低于原方案。团队分析流场后发现，保留了更多能量的气流沿车身两侧向后流动，绕过车尾转角时扰动了尾流，使后部阻力的增量超过车头的减阻量。[OpenAI 与马自达的工程记录，2026 年 12 月 9 日](https://openai.com/index/mazda-openai-automotive-design-astra/)
 
-## 9.3% 和 8% 分别来自哪次计算？
+<h2 id="9-3-和-8-分别来自哪次计算">两项整车减阻研究如何估算降幅？</h2>
 
-[OpenAI 的工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)还列出了两项整车减阻研究。各项减阻幅度都相对于该研究的基准方案。第一项来自延长计算时间的流场仿真，第二项来自代理模型预测。
+[OpenAI 的工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)还介绍了两项整车设计研究。CX-5 的减阻幅度由流场仿真估算，另一项研究用代理模型预测。两项研究采用了各自的基准车形。
 
 | 研究对象 | 设计方法 | 整车阻力估计值与基准方案的差异 |
 | --- | --- | --- |

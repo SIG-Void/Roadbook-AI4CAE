@@ -40,7 +40,13 @@ Each cell gives the mean absolute error in kN. The first method always predicts 
 | Higher speed | 66.10 | 32.28 | **23.21** |
 | Thicker wall | 153.56 | 6.01 | **3.17** |
 
-The last model fits `peak = intercept + a × thickness + b × speed`. The grid includes every combination of training speeds and wall thicknesses. This lets the script estimate slopes separately after centering both inputs. Recheck this condition when changing the split.
+Fitting `wall+speed` to the 24 training cases gives the following equation. Use millimeters for thickness and km/h for platen speed. The predicted peak force is in kN.
+
+**Peak force ≈ −13.19687 + 121.03255 × thickness + 0.11336822 × platen speed**
+
+Substituting 3.5 mm and 160 km/h gives 428.56 kN, which is 36.31 kN below the simulation result.
+
+Every training thickness has the same six speeds. This lets `fit.py` estimate the two slopes separately after centering the inputs. When changing the training split, check that every thickness still has the same set of speeds.
 
 <h2 id="comparison">Compare predictions with simulations</h2>
 

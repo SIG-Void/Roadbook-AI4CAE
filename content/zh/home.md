@@ -36,7 +36,9 @@
 
 [ATLAS Mechanical Engineering](benchmarks.md#score-launch) 的一次作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 的前轮叉题还要反转侧向力、互换两个轴孔的竖向载荷，再校核同一件设计。
 
-[CFDLLMBench V2](benchmarks.md#score-wake) 有一份解答满足网格数量限制，却漏掉了流场中的两根方柱。[Terminal-Bench Science](benchmarks.md#score-bracket) 的支架减重题要求四件支架全部达标。一次提交中，四件都通过了强度检查，两件超重，整题得零分。
+[CFDLLMBench V2](benchmarks.md#score-wake) 对比了两次双正方柱绕流仿真。2025 年的解答用满了 5,000 个网格单元，却遗漏了两根方柱。V2 示例用 2,475 个单元保留了两根方柱和下游尾流。
+
+[Terminal-Bench Science](benchmarks.md#score-bracket) 的支架减重题要求四件支架全部达标。一次提交中，四件都通过了强度检查，两件超重，整题得零分。
 
 [查看 13 道工程题和评分依据 →](benchmarks.md)
 
@@ -44,7 +46,7 @@
 
 - [车身板厚与轻量化](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003)（2025）吉利团队用神经网络筛选板厚组合。相较原方案，车身减轻 7.5 kg。正碰复算中，制动踏板处的前围板最大侵入量减少 1.9 mm，B 柱下端加速度峰值增加 2.0 g。[对照原方案、预测与复算](cases.md#geely)
 - [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5)（2026 年 12 月，预印本）从初始形状连续预测防撞梁撞柱的 50 个时间步。14 组测试中，第 50 步的节点位置均方根误差为 18.6 mm。[回放撞击过程，核对受力峰值](benchmarks.md#crashdefnet)
-- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)（ICML 2026）把整车阻力沿车长展开。工程师能看到阻力在哪一段增加最快，再结合压力和流场判断该改哪块曲面。[对比 904 款轮辋的局部和整车阻力](rims.md)
+- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)（ICML 2026）预测沿车长的累积阻力、车身表面压力和周围流场，便于定位阻力增加的部位。另一项研究 [DrivAerRim](rims.md) 比较了同一辆旅行车换装 904 款轮辋时的车轮区域阻力和整车阻力。
 - [WingBench](https://arxiv.org/abs/2611.28418)（2026）给智能体有限的气动计算次数。智能体要选择哪些机翼送去求解，在三个马赫数下检查升阻比。[评测方法](benchmarks.md#wingbench)
 
 [查看全部论文 →](papers.md)

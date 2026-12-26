@@ -14,7 +14,9 @@ An underestimate can admit a design that exceeds the force limit. Prioritize hig
 
 ## Does a flagged run explain the error?
 
-The authors flagged `cb_t2p0_v160` as `OK-FLAG` after a 5.90% discrepancy in the reaction force check. Excluding that case raised the mean absolute error from 23.21 kN to 23.68 kN across the remaining seven cases.
+In `p366_48_all.csv`, the authors marked `cb_t2p0_v160` as `OK-FLAG`. The 5.90% in `xchk_reaction_pct` measures a discrepancy in the simulation’s reaction force check.
+
+For this case, the model predicted 247.01 kN and the simulation gave 266.92 kN. The absolute error of 19.91 kN was below the mean of 23.21 kN for all eight high-speed cases. Excluding this case raised the mean absolute error to 23.68 kN for the remaining seven cases.
 
 ## Which cases would help next?
 

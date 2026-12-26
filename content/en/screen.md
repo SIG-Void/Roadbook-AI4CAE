@@ -56,7 +56,9 @@ Design 472 belongs to the test set. Its raw value for `Vehicle_Length` is 154.04
 
 The script compares 42 kernel ridge configurations on the validation set. A kernel width of 16 and a regularization coefficient of 0.0001 give the lowest mean absolute error. The test set measures prediction error and shortlist quality.
 
-In `predictions.csv`, `reference` is the CFD value. Sort by `knn` or `krr` in ascending order to verify each shortlist.
+Find `run` 472 in `predictions.csv`. The `neighbors` field lists training designs 168, 111, 344, 101 and 232. Match these IDs to `run` in `data/force_mom_constref_all.csv`. Their mean `cd` is 0.25961674, the five-neighbor prediction for design 472.
+
+In `predictions.csv`, `reference` is the CFD value. Sort by `knn` for the five-neighbor shortlist or `krr` for kernel ridge, starting with the lowest value.
 
 | Shortlist size | Five nearest neighbors | Kernel ridge |
 | --- | --- | --- |

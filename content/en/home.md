@@ -36,7 +36,9 @@
 
 An [ATLAS Mechanical Engineering](benchmarks.md#score-launch) submission omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork after reversing the side load and swapping vertical loads between the axle holes.
 
-A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but omitted both square cylinders. In [Terminal-Bench Science](benchmarks.md#score-bracket), all four brackets passed the strength checks. Two exceeded their mass limits, so the submission scored zero.
+[CFDLLMBench V2](benchmarks.md#score-wake) compares two simulations of flow past a pair of square cylinders. The 2025 solution used all 5,000 cells but omitted both cylinders. The V2 example captured both cylinders and their wakes with 2,475 cells.
+
+In [Terminal-Bench Science](benchmarks.md#score-bracket), all four brackets passed the strength checks. Two exceeded their mass limits, so the submission scored zero.
 
 [Explore 13 engineering tasks and their scoring rules →](benchmarks.md)
 
@@ -44,7 +46,7 @@ A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but om
 
 - [Vehicle body lightweighting](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The new body weighed 7.5 kg less. In the frontal crash simulation, maximum firewall intrusion at the brake pedal fell by 1.9 mm. Peak acceleration at the base of the B-pillar rose by 2.0 g. [Prediction and verification](cases.md#geely)
 - [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, the root mean square error in node position reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
-- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) tracks drag along a vehicle. Engineers can locate steep increases, examine the local pressure and flow, and choose a surface to modify. [Compare 904 rims](rims.md)
+- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) predicts cumulative drag along the car, surface pressure and the surrounding flow. A separate study, [DrivAerRim](rims.md), compares wheel-region and total drag for 904 rim designs on the same station wagon.
 - [WingBench](https://arxiv.org/abs/2611.28418) (2026) limits how many flow simulations an agent can request. Each wing needs a lift-to-drag ratio at three Mach numbers. [Scoring](benchmarks.md#wingbench)
 
 [Browse all papers →](papers.md)

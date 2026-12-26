@@ -6,7 +6,7 @@ Flow separation at the nose dissipates energy. The team quantified this loss usi
 
 Mazda simulated the unsteady flow around the entire vehicle in STAR-CCM+. The pressure deficit at the nose remained lower. Higher-energy air flowed along the sides and disturbed the wake as it rounded the rear corners. The extra drag at the rear outweighed the reduction at the front. [OpenAI and Mazda, December 9, 2026](https://openai.com/index/mazda-openai-automotive-design-astra/)
 
-## Where did 9.3% and 8% come from?
+<h2 id="where-did-9-3-and-8-come-from">How did the two studies estimate total drag reduction?</h2>
 
 [OpenAI’s report](https://openai.com/index/mazda-openai-automotive-design-astra/) also describes two whole-vehicle studies. Each study compared a candidate against its own baseline. One used a longer flow simulation to estimate drag reduction. The other used a surrogate model.
 

@@ -71,7 +71,7 @@ PAGES = [
     Page("blog", "blog", "Field Notes", "工程博客", "Engineering blog"),
     Page("crush", "blog/crash-box", "Field Notes", "吸能盒加厚半毫米，压溃力会增加多少？", "What does half a millimeter add to the crush force?", "读吸能盒压溃曲线", "Read a crush curve"),
     Page("race", "blog/aero-balance", "Field Notes", "升阻比几乎一样，前轴分到多少下压力？", "Similar lift-to-drag ratios. What share of downforce reaches the front axle?", "计算赛车气动平衡", "Check aerodynamic balance"),
-    Page("wing", "blog/wing", "Field Notes", "翼型升阻比提高了，换成三维机翼还要算什么？", "What changes when an airfoil becomes a wing?", "从翼型到机翼", "From airfoil to wing"),
+    Page("wing", "blog/wing", "Field Notes", "从二维翼型到三维机翼，还要算什么？", "What changes when an airfoil becomes a wing?", "从翼型到机翼", "From airfoil to wing"),
     Page("mazda", "blog/mazda-openai", "Field Notes", "车头气流改善了，整车阻力为什么反而增加？", "Why did better flow at the nose increase total drag?", "马自达与 OpenAI", "Mazda and OpenAI"),
     Page("screen", "blog/drag-screening", "Field Notes", "按预测风阻筛选车身方案", "Screening car designs by drag", "风阻预测与筛选", "Screen cars by drag"),
     Page("rims", "blog/rim-drag", "Field Notes", "车轮区域阻力最低的轮辋，整车阻力也最低吗？", "Does the rim with the lowest wheel drag also minimize vehicle drag?", "轮辋与整车风阻", "Rims and vehicle drag"),

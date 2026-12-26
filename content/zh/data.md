@@ -31,7 +31,7 @@
 
 ## 飞机风洞试验与机翼流场
 
-- [CHN-T1](https://doi.org/10.5281/zenodo.21422698 "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset")（2026） — 中国大型飞机标准模型在欧洲跨声速风洞完成了试验。论文报告 33 条有效气动极曲线，Zenodo 这一版列出 35 个 CSV 文件。在相同马赫数、雷诺数和迎角下比较升力、阻力和俯仰力矩系数。数据许可为 CC BY 4.0。 [风洞试验与数据说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/)
+- [CHN-T1](https://doi.org/10.5281/zenodo.21422698 "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset")（2026） — 中国大型飞机标准模型在欧洲跨声速风洞完成了试验。论文报告 33 条有效气动极曲线，Zenodo 这一版列出 35 个 CSV 文件。要检查测量的重复性，可用[马赫数 0.78 下的两次迎角扫描](wing.md#用-chn-t1-的风洞数据核对工况)。选取雷诺数和迎角接近的记录，比较升力、阻力和俯仰力矩系数。数据许可为 CC BY 4.0。 [风洞试验与数据说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/)
 - [AeroFlowData](https://pmc.ncbi.nlm.nih.gov/articles/PMC12391523/ "High-Reynolds-Number Turbulence Database: AeroFlowData")（Scientific Data 2025） — 西北工业大学等单位汇集了高雷诺数流动的计算和试验数据。民机部分可查 RAE2822 翼型、CRM 翼身组合体和 CHN-T1。以 CHN-T1 为例，迎角 5° 和 6° 两组的马赫数均为 0.70，雷诺数却不同。要单独评估迎角的影响，还需匹配雷诺数。[数据库入口](https://aeroflowdata.nwpu.edu.cn/)
 - [国家数值风洞工程 CFD 验证与确认数据库](https://www.nssdc.ac.cn/nssdc_zh/html/task/cfd.html "国家数值风洞工程CFD验证与确认数据库") — 国家空间科学数据中心提供 CHN-T1 低速和亚跨声速标模算例。低速算例编号为 3，亚跨声速算例编号为 72。各算例的文件清单可用于核对几何、网格、求解输入与试验记录。
 - [SuperWing](https://huggingface.co/datasets/yunplus/SuperWing "SuperWing: a comprehensive transonic wing dataset for data-driven aerodynamic design")（2026） — 清华大学团队用 4,239 种机翼外形生成 28,856 组跨声速流场。`configs.dat` 记录外形参数，`index.npy` 记录工况与气动系数。评测新机翼时，将同一外形的全部工况分在同一组。许可为 CC BY-SA 4.0。 [论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13427721/)
