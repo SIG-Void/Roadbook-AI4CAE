@@ -141,29 +141,38 @@
     lab.querySelector("#keep-count").textContent = n;
     lab.querySelectorAll("[data-keep]").forEach(btn => btn.setAttribute("aria-pressed", String(Number(btn.dataset.keep) === n)));
     const best = [];
+    const recovered = [];
     for (const key of methods) {
       const chosen = byMethod[key].slice(0,n);
       const first = runs.find(run => chosen.includes(run));
       best.push(first);
+      recovered.push(runs.slice(0, 5).filter(run => chosen.includes(run)).length);
       const rank = byMethod[key].indexOf(winner) + 1;
       const row = lab.querySelector('[data-method="'+key+'"]');
       row.querySelectorAll(".rank-track i").forEach((el,i) => el.classList.toggle("picked",i<n));
       const hit = row.querySelector(".method-title span");
       hit.classList.toggle("found", rank<=n);
-      hit.textContent = zh ? "472 号排第 " + rank + "，" + (rank<=n ? "入选" : "落选")
-                           : "472 ranks " + rank + (rank<=n ? " · selected" : " · missed");
-      row.querySelector(".rank-detail").textContent = (zh ? "入选车形中阻力最低的是 " : "Best selected design ") +
-        first.run + (zh ? " 号　" : "　") + "Cd = " + coefficient(first.ref);
+      hit.textContent = zh ? winner.run + " 号预测排名第 " + rank + "，" + (rank <= n ? "入选" : "未入选")
+                           : winner.run + " ranks " + rank + (rank <= n ? " · selected" : " · omitted");
+      row.querySelector(".rank-detail").textContent = zh
+        ? `入选方案中，${first.run} 号的仿真 Cd 最低，为 ${coefficient(first.ref)}。`
+        : `Design ${first.run} has the lowest CFD Cd on this shortlist (${coefficient(first.ref)}).`;
       lab.querySelector('[data-picks="'+key+'"]').textContent = idList(chosen);
     }
-    const difference = (best[0].ref-best[1].ref).toFixed(7);
-    lab.querySelector("#budget-outcome").textContent = n === 1
-      ? (zh ? "只复算一个车形，两种方法分别选中 188 号和 207 号，都会漏掉 472 号。"
-            : "With one slot, the methods pick 188 and 207 respectively. Both miss 472.")
-      : n<5 ? (zh ? "核岭回归找到了 472 号。五近邻法入选方案中的最低阻力系数仍高出 " + difference + "。"
-                  : "Kernel ridge finds 472. The best result from the five-neighbor shortlist is higher by " + difference + ".")
-            : (zh ? "两种方法都选中了 472 号。给五近邻法的名额从 5 个减到 4 个，就会漏掉这个车形。"
-                  : "Both methods retain 472. Cutting the five-neighbor budget from five to four drops this design.");
+    const gap = best[0].ref - best[1].ref;
+    let summary;
+    if (gap) {
+      const lower = gap > 0 ? (zh ? "核岭回归" : "kernel ridge") : (zh ? "五近邻法" : "5-NN");
+      const higher = gap > 0 ? (zh ? "五近邻法" : "5-NN") : (zh ? "核岭回归" : "kernel ridge");
+      const delta = coefficient(Math.abs(gap));
+      summary = zh ? `各选 ${n} 个方案时，${lower}入选方案的最低 Cd 比${higher}低 ${delta}。`
+                   : `With ${n} per shortlist, the lowest CFD Cd for ${lower} is ${delta} below that for ${higher}.`;
+    } else {
+      summary = zh ? `两份名单各有 ${n} 个方案。仿真 Cd 最低的 5 个方案中，五近邻法选中 ${recovered[0]} 个，核岭回归选中 ${recovered[1]} 个。`
+                   : `Of the five lowest-drag designs, 5-NN includes ${recovered[0]} and kernel ridge includes ${recovered[1]} in their shortlists of ${n}.`;
+    }
+    lab.querySelector("#budget-outcome").textContent = summary;
+
     if (changed) store({keep:n}, "budget");
   }
   slider.value = saved.get("keep") || "2";
@@ -186,7 +195,7 @@
       cols[2].textContent = key === "ref" ? "—" : percent(row[key],row.ref);
       cols[3].textContent = byMethod[key].indexOf(row)+1;
     }
-    panel.querySelector("#neighbor-ids").textContent = (zh ? "最接近的五个训练车形为 " : "Nearest training designs: ") +
+    panel.querySelector("#neighbor-ids").textContent = (zh ? "最接近的五个训练样本为 " : "Nearest training designs: ") +
       row.neighbors.map(v => v[0]).join(zh ? "、" : ", ") + (zh ? "。五近邻法取它们的仿真阻力系数均值。" : ". Their mean drag coefficient gives the 5-NN prediction.");
     const features = panel.querySelector("#shape-inputs");
     features.replaceChildren();
@@ -197,6 +206,17 @@
     });
     panel.querySelector("#neighbor-values").textContent = (zh ? "五个近邻的 Cd 分别为 " : "Neighbor Cd values: ") +
       row.neighbors.map(v=>coefficient(v[1])).join(zh ? "、" : ", ") + (zh ? "。" : ".");
+    const calculation = {
+      run: row.run,
+      predicted: coefficient(row.krr),
+      ref: coefficient(row.ref),
+      delta: coefficient(Math.abs(row.krr - row.ref)),
+      percent: percent(row.krr, row.ref)
+    };
+    document.querySelectorAll("#error-example [data-calc]").forEach(el => {
+      el.textContent = calculation[el.dataset.calc];
+    });
+
     if (changed) store({run:row.run}, "error");
   }
   select.addEventListener("change", () => inspect(select.value));
