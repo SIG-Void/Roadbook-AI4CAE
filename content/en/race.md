@@ -2,7 +2,7 @@ The two Formula Student cars from Shenzhen and Hefei each had a downforce-to-dra
 
 ## Read the whole-car column
 
-[The third FSAERO survey](https://fsaero.org/?p=200) specifies coordinates, geometry groups, wheel rotation and postprocessing. Both teams entered the physical-car category. The published values use positive downforce.
+[The third FSAERO survey](https://fsaero.org/?p=200) specifies coordinates, geometry groups, wheel rotation and postprocessing. Both teams entered the physical-car category. The table uses the whole-car column from each team’s simulation results. Both teams report downforce as positive.
 
 | Car and source | Total CLA (m²) | Total CDA (m²) | CLA / CDA | Front share |
 | --- | ---: | ---: | ---: | ---: |
@@ -15,7 +15,7 @@ CLA and CDA are the lift and drag coefficients multiplied by the reference area.
 
 ## What reaches the axle?
 
-The MY-25 front wing alone accounts for 1.586 m² of CLA. Multiplying total CLA by the front share gives an equivalent front axle CLA of 5.606 m² × 0.450 = 2.5227 m². Forces and moments from the floor, body, rear wing and other components affect that share.
+The MY-25 front wing alone accounts for 1.586 m² of CLA. Multiplying total CLA by the front share gives an equivalent front axle CLA of 5.606 m² × 0.450 = 2.5227 m². Forces and moments from the floor, body, rear wing and other components affect that share. The same calculation gives 7.44 m² × 0.502 ≈ 3.7349 m² for the YY16-EVO front axle.
 
 ## Checks after a rear wing change
 

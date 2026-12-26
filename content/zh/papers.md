@@ -1,4 +1,4 @@
-吉利车身减重后，整车仿真中两个侧碰测点的侵入量一增一减，模型对这两处的预测都与仿真结果相反。WingBench 的两种搜索方法得到的平均升阻比相近。在各自的 10 轮搜索中，一种方法有 4 轮给出有效方案，另一种方法每轮都给出了有效方案。
+[吉利车身减重研究](#pick-geely)把模型预测与整车仿真逐点对照。两个侧碰测点的侵入量变化方向都与预测相反。[WingBench](#pick-wingbench) 中，两种搜索方法推荐的有效机翼方案平均升阻比相近。每种方法各运行 10 轮，固定候选集时有 4 轮给出有效方案，根据仿真反馈更新候选集时有 10 轮。
 
 <h2 id="reading">10 篇重点论文</h2>
 
@@ -11,8 +11,8 @@
 
 <details class="paper-pick" id="pick-crashdefnet">
 <summary><b>CrashDefNet</b> · 受力曲线更平滑，节点穿入刚性柱更深</summary>
-<p>作者用同一组 14 次撞柱仿真比较两种训练方法。与 CDN-B135 相比，用连续 4 步训练的 CDN-B135-RT 将车体受力的波动从 4.7 kN 降到 2.4 kN。这里用相对 10 ms 滑动均值的均方根偏差衡量波动，仿真参考值为 3.1 kN。</p>
-<p>逐例找出节点穿入刚性柱的最大深度，再取平均，结果从 5.1 mm 增至 7.2 mm。测试使用训练中已有的几何，考查的是工况的新组合。</p>
+<p>作者用 14 组撞柱仿真比较两种模型预测的受力曲线。论文用受力相对其 10 ms 滑动均值的均方根偏差来衡量波动。仿真参考值为 3.1 kN，CDN-B135 预测为 4.7 kN，用连续 4 个时间步训练的 CDN-B135-RT 预测为 2.4 kN。</p>
+<p>对每组仿真，作者还检查了模型预测的节点位置。按每组中节点穿入刚性柱的最大深度取平均，CDN-B135 为 5.1 mm，CDN-B135-RT 为 7.2 mm。测试使用训练中已有的几何，考查的是工况的新组合。</p>
 <p><a href="https://arxiv.org/html/2612.18233v1#S5.T6">表 6</a> · <a href="https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/tree/main/RAW_DATA/TEST">14 组测试数据</a> · <a href="https://github.com/stofe94/crash-def-net/tree/main/examples/bumper_beam_doe">训练与预测配置</a></p>
 </details>
 
@@ -46,7 +46,7 @@
 
 <details class="paper-pick" id="pick-carbench">
 <summary><b>CarBench</b> · 1,154 个车身外形的表面压力预测对比</summary>
-<p>作者在 1,154 个车身外形上逐车比较表面压力预测。采用原作者权重的 AB-UPT 在 88.6% 的外形上比 TransolverLarge 更准确。两者的平均相对 L2 误差相差 0.0099。</p>
+<p>作者对 1,154 个车身外形逐一计算表面压力预测的相对 L2 误差。使用原作者发布的权重时，AB-UPT 在 88.6% 的外形上的误差低于 TransolverLarge。两种模型在全部测试外形上的平均误差相差 0.0099。</p>
 <p>作者按车身类型分层，保留两种模型对同一车辆的配对结果，重复抽样 10,000 次。差值的 95% 置信区间为 0.0082 至 0.0115，只反映单次训练后测试样本变化的影响。</p>
 <p><a href="https://arxiv.org/html/2512.07847v2#Sx2.T1">表 1</a> · <a href="https://arxiv.org/html/2512.07847v2#Sx2.SSx7">配对统计方法</a> · <a href="https://github.com/Mohamedelrefaie/CarBench">评测代码与权重说明</a></p>
 </details>
@@ -59,9 +59,10 @@
 </details>
 
 <details class="paper-pick" id="pick-wingbench">
-<summary><b>WingBench</b> · 平均升阻比相近，10 轮搜索中的有效推荐相差 6 次</summary>
-<p>目标升力系数为 0.41 时，每轮搜索可查询 32 次 CFD 结果。CMA-ES 先生成一批候选方案。固定候选集且忽略 CFD 反馈时，10 轮中有 4 轮给出有效推荐，平均升阻比约为 33.22。</p>
-<p>用 CFD 反馈生成新候选后，10 轮都有有效推荐，平均升阻比为 33.04。两项均值只统计有效推荐。在原始记录中筛选 <code>task=nominal</code>、<code>checkpoint=32</code>，按方法统计成功次数，再对成功行的 <code>ld</code> 求平均。</p>
+<summary><b>WingBench</b> · 机翼设计的平均升阻比相近，搜索成功率分别为 40% 和 100%</summary>
+<p>目标升力系数为 0.41 时，每轮搜索可查询 32 次计算流体力学（CFD）结果。CMA-ES 从固定的候选机翼中选择方案时，10 轮搜索有 4 轮给出有效推荐。这 4 个方案的平均升阻比约为 33.22。</p>
+<p>根据 CFD 结果更新候选机翼时，10 轮都有有效推荐。这 10 个方案的平均升阻比为 33.04。</p>
+<p>在原始记录中筛选 <code>task=nominal</code>、<code>checkpoint=32</code>，按方法统计成功次数，再对成功行的 <code>ld</code> 求平均。</p>
 <p><a href="https://arxiv.org/html/2611.28418v2#S6.F3">图 3</a> · <a href="https://github.com/davidxia3/wingbench/blob/main/data/recommendations.csv">逐轮推荐记录</a></p>
 </details>
 
@@ -110,7 +111,7 @@
 - [DrivAerRim](https://arxiv.org/abs/2611.08842 "DrivAerRim: A large-scale full-vehicle CFD dataset for wheel rim aerodynamics")（2026 年 11 月，预印本） — 固定整车，只换轮辋，能否用局部阻力筛选整车方案？同济大学和查尔姆斯理工大学公开 904 组整车仿真。图 11 另用风洞试验检查导流板和轮辋封闭对阻力的影响。[改变门槛，比较两份名单](rims.md)
 - [AeroAgent](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_AeroAgent_A_Vision-Physics-Decision_Framework_for_Aerodynamic_Vehicle_Design_CVPR_2026_paper.pdf "AeroAgent: A Vision-Physics-Decision Framework for Aerodynamic Vehicle Design")（CVPR 2026） — 论文用同一辆车演示怎样依次修改车轮附近、车尾和车头。每次保留可编辑的三维外形，对比修改前后的压力分布和风阻系数。宁波东方理工大学另介绍了与十沣科技、智己汽车的合作。 [团队介绍](https://www.eitech.edu.cn/2026/0416/c126a5648/page.htm)
 - [DragSolver](https://proceedings.mlr.press/v267/liu25c.html "DragSolver: A Multi-Scale Transformer for Real-World Automotive Drag Coefficient Estimation")（ICML 2025） — 面对网格疏密各异的车身模型，算法同时提取整车轮廓和局部几何。除风阻系数外，模型还估计预测的不确定性，便于挑选需要优先复算的车型。
-- [CarBench](https://arxiv.org/abs/2512.07847 "CarBench: A Comprehensive Benchmark for Neural Surrogates on High-Fidelity 3D Car Aerodynamics")（Communications Engineering 2026） — 11 种模型在同一批车辆上预测表面压力。表 2 把整类车身留作测试，训练样本量也随之变化。可按测试车型对照两种模型的压力误差。[期刊版](https://www.nature.com/articles/s44172-026-00805-2) · [评测代码和权重](https://github.com/Mohamedelrefaie/CarBench) · [跨车型结果](benchmarks.md#carbench)
+- [CarBench](https://arxiv.org/abs/2512.07847 "CarBench: A Comprehensive Benchmark for Neural Surrogates on High-Fidelity 3D Car Aerodynamics")（Communications Engineering 2026） — 11 种模型在同一批车辆上预测表面压力。表 2 把整类车身留作测试，训练样本量也随之变化。同一测试车型下，可对照 Transolver 和 Transolver++ 的压力预测误差。[期刊版](https://www.nature.com/articles/s44172-026-00805-2) · [评测代码和权重](https://github.com/Mohamedelrefaie/CarBench) · [跨车型结果](benchmarks.md#carbench)
 - [DrivAerStar](https://arxiv.org/abs/2510.16857 "DrivAerStar: An Industrial-Grade CFD Dataset for Vehicle Aerodynamic Optimization")（NeurIPS 2025） — 改变车身外形时，发动机舱和冷却气流也会影响整车阻力。作者以三种车尾为基础，用 20 个参数生成 12,000 个算例。表 2 可查基准构型的风洞对照。[会议论文](https://neurips.cc/virtual/2025/loc/san-diego/poster/121752) · [数据与模型](data.md#drivaerstar)
 - [GeoReplay](https://arxiv.org/abs/2611.24843 "Measuring and Improving Transfer of Neural Surrogates for Vehicle Aerodynamics")（2026） — 在 DrivAerML 上预训练的 5 个模型分别迁移到 4 套数据。作者同时检查新车型的预测误差和原测试集的精度，研究微调时保留哪些旧算例能减少精度损失。
 
@@ -121,7 +122,7 @@
 
 ## 飞机风洞试验与机翼设计
 
-- [CHN-T1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/ "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset")（Scientific Data 2026） — 中国空气动力研究与发展中心在欧洲跨声速风洞测量中国大型飞机标准模型，马赫数覆盖 0.20 至 0.90。先固定迎角，再固定升力系数，比较两次计算得到的阻力差。[风洞数据](https://doi.org/10.5281/zenodo.21422698) · [固定 CL 复算](wing.md#fixed-cl)
+- [CHN-T1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/ "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset")（Scientific Data 2026） — 中国空气动力研究与发展中心在欧洲跨声速风洞测量中国大型飞机标准模型，马赫数覆盖 0.20 至 0.90。配套算例用同一批风洞数据做了两种比较。一种比较迎角在 1.9° 至 2.1° 范围内的平均阻力系数，另一种用插值求出升力系数为 0.50 时的阻力系数。[风洞数据](https://doi.org/10.5281/zenodo.21422698) · [固定 CL 复算](wing.md#fixed-cl)
 - [NASA CRM](https://arxiv.org/abs/2609.04267 "A Data Fusion Framework for Grounding Aerospace Surrogate Model via Experimental Wind-Tunnel Observations")（2026，预印本） — 用 2,300 组 CFD 仿真训练代理模型，再用风洞压敏漆数据校正。在同一构型下，马赫数 0.70、0.85 各留出迎角 1.5° 和 3°，共 4 组工况，考查迎角插值。以马赫数 0.85、迎角 3° 为例，表面压力系数的 R² 在直接插值、配准后插值、模型校正三种方法下分别为 0.655、0.756、0.952。[表 2 与图 3](https://arxiv.org/html/2609.04267v1#S3.T2) · [数值算例](https://huggingface.co/datasets/luminary-shift/WING)
 - [SuperWing](https://arxiv.org/abs/2512.14397 "SuperWing: a comprehensive transonic wing dataset for data-driven aerodynamic design")（Scientific Data 2026） — 清华大学团队分别改变机翼外形和来流条件。读者可以检查同一机翼在多个工况下的压力分布，再看模型迁移到 DLR-F6 和 NASA 通用研究模型机翼时的误差。 [几何与流场](https://huggingface.co/datasets/yunplus/SuperWing)
 - [AeroTransformer](https://arxiv.org/abs/2604.18062 "Towards a Foundation-Model Paradigm for Aerodynamic Prediction in Three-dimensional Design")（2026） — 先用 SuperWing 的多种机翼训练，再用 NASA 通用研究模型的局部改形数据微调。论文比较不同样本量下的预测结果，可用来判断增加训练样本后误差还能下降多少。 [模型和训练代码](https://github.com/tum-pbs/AeroTransformer)

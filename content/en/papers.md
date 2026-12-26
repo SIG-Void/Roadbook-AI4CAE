@@ -1,4 +1,4 @@
-After Geely reduced body mass, simulated intrusion rose at one side impact point and fell at another. The model predicted the opposite change at both points. In WingBench, two search methods achieved similar mean lift-to-drag ratios. One produced valid designs in four of ten runs and the other in all ten.
+The [Geely study](#pick-geely) compared predicted and simulated intrusion at individual points after a body mass reduction. The model predicted the wrong direction of change at two side impact points. In [WingBench](#pick-wingbench), two search methods achieved similar mean lift-to-drag ratios for valid designs. A fixed candidate pool yielded valid designs in four of ten runs. Updating the pool with simulation results yielded valid designs in all ten.
 
 <h2 id="reading">Ten selected papers</h2>
 
@@ -12,7 +12,7 @@ After Geely reduced body mass, simulated intrusion rose at one side impact point
 <details class="paper-pick" id="pick-crashdefnet">
 <summary><b>CrashDefNet</b> · Smoother force histories and deeper penetration into the rigid pole</summary>
 <p>The authors compared CDN-B135 with CDN-B135-RT, which trains on four consecutive steps. Across 14 pole impacts, the root mean square deviation in force from its 10 ms moving average fell from 4.7 to 2.4 kN. The simulation gave 3.1 kN.</p>
-<p>Average the maximum penetration into the rigid pole across the runs. It rose from 5.1 to 7.2 mm. The test combined familiar geometries and load conditions in new ways.</p>
+<p>For each impact, the authors measured how far the deepest predicted node entered the rigid pole. The mean of these depths was 5.1 mm for CDN-B135 and 7.2 mm for CDN-B135-RT. The test combined familiar geometries and load conditions in new ways.</p>
 <p><a href="https://arxiv.org/html/2612.18233v1#S5.T6">Table 6</a> · <a href="https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/tree/main/RAW_DATA/TEST">14 test runs</a> · <a href="https://github.com/stofe94/crash-def-net/tree/main/examples/bumper_beam_doe">Training and rollout settings</a></p>
 </details>
 
@@ -46,7 +46,7 @@ After Geely reduced body mass, simulated intrusion rose at one side impact point
 
 <details class="paper-pick" id="pick-carbench">
 <summary><b>CarBench</b> · Paired pressure predictions on 1,154 vehicle shapes</summary>
-<p>The authors compared surface pressure predictions for 1,154 cars. The original AB-UPT checkpoint beat TransolverLarge on 88.6% of them. Their mean relative L2 errors differed by 0.0099.</p>
+<p>The authors computed the relative L2 error in surface pressure for each of 1,154 car shapes. AB-UPT with the original authors’ weights had lower error than TransolverLarge on 88.6% of the shapes. Their mean errors across all shapes differed by 0.0099.</p>
 <p>The authors kept each car’s predictions together and resampled cars within body styles 10,000 times. The 95% confidence interval for the gap was 0.0082 to 0.0115. It measures variation across test samples after a single training run.</p>
 <p><a href="https://arxiv.org/html/2512.07847v2#Sx2.T1">Table 1</a> · <a href="https://arxiv.org/html/2512.07847v2#Sx2.SSx7">Paired comparison</a> · <a href="https://github.com/Mohamedelrefaie/CarBench">Evaluation code and checkpoints</a></p>
 </details>
@@ -59,9 +59,10 @@ After Geely reduced body mass, simulated intrusion rose at one side impact point
 </details>
 
 <details class="paper-pick" id="pick-wingbench">
-<summary><b>WingBench</b> · Similar mean lift-to-drag ratios, six more valid recommendations in ten runs</summary>
-<p>At a target lift coefficient of 0.41, each run allowed 32 CFD queries. CMA-ES without feedback selected from a fixed candidate pool. It returned valid recommendations in four of ten runs, with a mean lift-to-drag ratio of 33.22.</p>
-<p>Using feedback to generate candidates yielded ten valid recommendations in ten runs, averaging 33.04. Both averages cover successful runs only. Filter for <code>task=nominal</code> and <code>checkpoint=32</code>. Count deliveries by method, then average <code>ld</code> for successful rows.</p>
+<summary><b>WingBench</b> · Similar mean lift-to-drag ratios with search success rates of 40% and 100%</summary>
+<p>At a target lift coefficient of 0.41, each run allowed 32 computational fluid dynamics (CFD) queries. When CMA-ES selected from a fixed pool of wings, four of ten runs returned valid recommendations. Those four designs had a mean lift-to-drag ratio of 33.22.</p>
+<p>When CFD results informed new candidate designs, all ten runs returned valid recommendations. Those ten designs had a mean lift-to-drag ratio of 33.04.</p>
+<p>Filter for <code>task=nominal</code> and <code>checkpoint=32</code>. Count deliveries by method, then average <code>ld</code> for successful rows.</p>
 <p><a href="https://arxiv.org/html/2611.28418v2#S6.F3">Figure 3</a> · <a href="https://github.com/davidxia3/wingbench/blob/main/data/recommendations.csv">Recommendations by run</a></p>
 </details>
 
@@ -110,7 +111,7 @@ After Geely reduced body mass, simulated intrusion rose at one side impact point
 - [DrivAerRim](https://arxiv.org/abs/2611.08842 "DrivAerRim: A large-scale full-vehicle CFD dataset for wheel rim aerodynamics") (November 2026 preprint) — Tongji and Chalmers released 904 vehicle simulations that vary only rim geometry. Figure 11 uses separate tunnel tests to check wheel deflectors and rim closure. [Change the cutoff and compare two rankings](rims.md)
 - [AeroAgent](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_AeroAgent_A_Vision-Physics-Decision_Framework_for_Aerodynamic_Vehicle_Design_CVPR_2026_paper.pdf "AeroAgent: A Vision-Physics-Decision Framework for Aerodynamic Vehicle Design") (CVPR 2026) — The authors edit one vehicle near its wheels, then at the rear and the front. Each step retains editable geometry for comparing pressure and drag. Eastern Institute of Technology, Ningbo, describes related work with Tenfong and IM Motors. [Industry collaboration](https://www.eitech.edu.cn/2026/0416/c126a5648/page.htm)
 - [DragSolver](https://proceedings.mlr.press/v267/liu25c.html "DragSolver: A Multi-Scale Transformer for Real-World Automotive Drag Coefficient Estimation") (ICML 2025) — DragSolver reads the overall shape and local details of vehicles with different mesh densities. It estimates drag coefficient and prediction uncertainty, which can help prioritize designs for new simulations.
-- [CarBench](https://arxiv.org/abs/2512.07847 "CarBench: A Comprehensive Benchmark for Neural Surrogates on High-Fidelity 3D Car Aerodynamics") (Communications Engineering 2026) — Eleven models predict pressure on the same vehicles. Table 2 holds out entire body styles and varies training set size. Compare the two models within each test class. [Journal article](https://www.nature.com/articles/s44172-026-00805-2) · [Code and weights](https://github.com/Mohamedelrefaie/CarBench) · [Cross-class results](benchmarks.md#carbench)
+- [CarBench](https://arxiv.org/abs/2512.07847 "CarBench: A Comprehensive Benchmark for Neural Surrogates on High-Fidelity 3D Car Aerodynamics") (Communications Engineering 2026) — Eleven models predict pressure on the same vehicles. Table 2 holds out entire body styles and varies training set size. Within each test class, the table compares pressure errors for Transolver and Transolver++. [Journal article](https://www.nature.com/articles/s44172-026-00805-2) · [Code and weights](https://github.com/Mohamedelrefaie/CarBench) · [Cross-class results](benchmarks.md#carbench)
 - [DrivAerStar](https://arxiv.org/abs/2510.16857 "DrivAerStar: An Industrial-Grade CFD Dataset for Vehicle Aerodynamic Optimization") (NeurIPS 2025) — The simulations include engine compartments and cooling flows. The authors varied 20 parameters across three rear designs to produce 12,000 cases. Table 2 compares baseline configurations with wind tunnel results. [Conference paper](https://neurips.cc/virtual/2025/loc/san-diego/poster/121752) · [Data and models](data.md#drivaerstar)
 - [GeoReplay](https://arxiv.org/abs/2611.24843 "Measuring and Improving Transfer of Neural Surrogates for Vehicle Aerodynamics") (2026) — The authors adapt five models pretrained on DrivAerML to four target datasets. They measure accuracy on the original and new data while varying which source cases to reuse.
 
@@ -121,7 +122,7 @@ After Geely reduced body mass, simulated intrusion rose at one side impact point
 
 ## Wind tunnel measurements and wing design
 
-- [CHN-T1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/ "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset") (Scientific Data 2026) — The China Aerodynamics Research and Development Center tested the aircraft model in the European Transonic Windtunnel from Mach 0.20 to 0.90. Compare drag at a fixed angle, then at a fixed lift coefficient. [Measurements](https://doi.org/10.5281/zenodo.21422698) · [Fixed-CL calculation](wing.md#fixed-cl)
+- [CHN-T1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/ "Aerodynamic Data for Validation: The CHN-T1 Large Aircraft Standard Model Dataset") (Scientific Data 2026) — The China Aerodynamics Research and Development Center tested the aircraft model in the European Transonic Windtunnel from Mach 0.20 to 0.90. The worked example compares drag coefficients from the same measurements in two ways. One averages samples from 1.9° to 2.1° incidence. The other interpolates to a lift coefficient of 0.50. [Measurements](https://doi.org/10.5281/zenodo.21422698) · [Fixed-CL calculation](wing.md#fixed-cl)
 - [NASA CRM](https://arxiv.org/abs/2609.04267 "A Data Fusion Framework for Grounding Aerospace Surrogate Model via Experimental Wind-Tunnel Observations") (2026 preprint) — A surrogate trained on 2,300 CFD runs learns a correction from pressure-sensitive paint measurements. On one geometry, the test holds out 1.5° and 3° at both Mach 0.70 and 0.85. This tests interpolation within the measured angles. At Mach 0.85 and 3°, surface pressure coefficient R² reached 0.655 for raw interpolation, 0.756 after registration and 0.952 with model correction. [Table 2 and Figure 3](https://arxiv.org/html/2609.04267v1#S3.T2) · [Simulation cases](https://huggingface.co/datasets/luminary-shift/WING)
 - [SuperWing](https://arxiv.org/abs/2512.14397 "SuperWing: a comprehensive transonic wing dataset for data-driven aerodynamic design") (Scientific Data 2026) — The Tsinghua team varies wing geometry and flow conditions. Compare pressures on a single wing across conditions, then inspect performance on DLR-F6 and NASA Common Research Model wings. [Geometry and flow fields](https://huggingface.co/datasets/yunplus/SuperWing)
 - [AeroTransformer](https://arxiv.org/abs/2604.18062 "Towards a Foundation-Model Paradigm for Aerodynamic Prediction in Three-dimensional Design") (2026) — The authors pretrain on SuperWing and fine-tune on variations of NASA’s Common Research Model. Their experiments vary the number of new simulations to measure the effect on prediction accuracy. [Model and training code](https://github.com/tum-pbs/AeroTransformer)

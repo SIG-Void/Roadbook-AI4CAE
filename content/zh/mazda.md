@@ -1,21 +1,21 @@
-马自达与 OpenAI 用 AI 重新设计了格栅与发动机盖之间的面板。与量产面板相比，新方案的车头局部总压亏损降低了 12.8%，整车阻力却有所增加。
+马自达与 OpenAI 用 AI 重新设计了格栅与发动机盖之间的面板。仿真显示，与量产面板相比，新方案的车头局部总压亏损降低了 12.8%，整车阻力却有所增加。
 
 ## 改车头，为什么要看车尾？
 
 车头气流从面板表面分离时会损失能量。团队用局部总压亏损衡量这一损失。面板的安装点固定，向外伸出的距离也有限制。Astra 在约 24 小时内修改了数十种外形，并用 OpenFOAM 逐一计算。
 
-马自达用 STAR-CCM+ 计算整车周围随时间变化的流场。车头处的总压亏损仍低于原方案。保留了更多能量的气流沿车身两侧向后流动，绕过车尾转角时扰动了尾流，使后部阻力的增量超过车头的减阻量。[OpenAI 与马自达的工程记录，2026 年 12 月 9 日](https://openai.com/index/mazda-openai-automotive-design-astra/)
+马自达用 STAR-CCM+ 计算整车周围随时间变化的流场。车头处的总压亏损仍低于原方案。团队分析流场后发现，保留了更多能量的气流沿车身两侧向后流动，绕过车尾转角时扰动了尾流，使后部阻力的增量超过车头的减阻量。[OpenAI 与马自达的工程记录，2026 年 12 月 9 日](https://openai.com/index/mazda-openai-automotive-design-astra/)
 
 ## 9.3% 和 8% 分别来自哪次计算？
 
-[OpenAI 的工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)列出了两项整车减阻研究。两项研究分别用延长计算时间的流场仿真和代理模型估算减阻幅度。
+[OpenAI 的工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)还列出了两项整车减阻研究。各项减阻幅度都相对于该研究的基准方案。第一项来自延长计算时间的流场仿真，第二项来自代理模型预测。
 
 | 研究对象 | 设计方法 | 整车阻力估计值与基准方案的差异 |
 | --- | --- | --- |
 | 2017 款 CX-5 整车 | 四组智能体使用 OpenAI 内部模型，组合调整车头、车轮、后扰流板和车尾转角。 | 入选方案经 OpenFOAM 延长计算后，估计减阻 **9.3%**。 |
 | 代理模型筛选的车身外形 | Astra 在 4 小时有效搜索时间内尝试了 1,200 多次设计。 | 代理模型预测候选方案减阻 **8%**。 |
 
-[OpenAI 的对照实验](https://openai.com/index/mazda-openai-automotive-design-astra/)以 [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) 的整车仿真结果为参照。Astra 直接根据车身外形预测阻力时，平均误差为 5.7%。用 67 个车身算例训练代理模型后，平均误差降至 1.14%。训练样本增至 400 个时，平均误差为 0.95%。
+要评估代理模型的预测精度，可以把同一个车身方案的预测值与仿真值对照。[OpenAI 的对照实验](https://openai.com/index/mazda-openai-automotive-design-astra/)以 [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) 的整车仿真结果为参照。Astra 直接根据车身外形预测阻力时，平均误差为 5.7%。用 67 个车身算例训练代理模型后，平均误差降至 1.14%。训练样本增至 400 个时，平均误差为 0.95%。
 
 ![直接按外形预测阻力与使用 67 个、400 个算例训练代理模型的平均误差](../../assets/figures/drag-zh.svg "相对于 DrivAerML 整车仿真结果的平均阻力预测误差。")
 

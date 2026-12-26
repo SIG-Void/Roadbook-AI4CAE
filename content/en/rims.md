@@ -1,15 +1,15 @@
-Rim0589 had the lowest wheel-region drag among 904 designs. It tied for 314th on vehicle drag. Rim0265 had the lowest vehicle drag and ranked fourth in the wheel region.
+In simulations of 904 rims on the same car, Rim0589 had the lowest wheel-region drag. It tied for 314th on vehicle drag. Rim0265 had the lowest vehicle drag and ranked fourth in the wheel region.
 
 ## Which designs make both shortlists?
 
-The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. Each ranking uses the 90th lowest drag coefficient in the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) as its cutoff.
+The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. The wheel region includes the wheel assemblies, wheelhouses and suspension. The two rankings use the drag coefficient (CD) for this region and for the entire vehicle. Each ranking uses the 90th lowest drag coefficient in the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) as its cutoff.
 
 | Ranking | Drag coefficient at rank 90 | Designs including ties |
 | --- | ---: | ---: |
 | Wheel region | 0.0662 | 97 |
 | Complete vehicle | 0.2385 | 92 |
 
-**The two lists share 39 designs.** Testing only the 97 designs with the lowest wheel-region drag would miss 53 of the 92 vehicle targets. The slider changes the wheel-region cutoff while keeping the vehicle target at CD ≤ 0.2385.
+**The two lists share 39 designs.** Checking only the 97 designs selected by wheel-region CD would miss 53 of the 92 designs meeting the vehicle drag target. The slider changes the wheel-region cutoff while keeping the vehicle target at CD ≤ 0.2385.
 
 <div id="rim-selection" hidden>
 <label for="region-rank">Wheel-region rank cutoff</label>
@@ -19,7 +19,7 @@ The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers c
 <div class="rim-counts" aria-live="polite"></div>
 </div>
 
-A wheel-region cutoff at rank 511 retains all 92 targets. Including ties brings the total to **527 designs**. To compare surrogate models, count missed designs at the same vehicle drag target and simulation budget.
+A wheel-region cutoff at rank 511 retains all 92 targets. Including ties brings the total to **527 designs**. This screening uses simulated wheel-region CD. To compare surrogate predictions instead, count missed designs at the same vehicle drag target and simulation budget.
 
 ## Compare two rims
 
@@ -45,8 +45,10 @@ The second command sets the wheel-region cutoff to rank 180 and keeps the vehicl
 
 ## Check the result against a wind tunnel
 
-All 904 simulations used a smooth underbody in open-road conditions at 140 km/h and zero yaw. The researchers averaged the last 500 iterations of each steady simulation. The separate validation setup used a [detailed underbody, restraint posts and a five-belt ground system](https://arxiv.org/html/2611.08842v1#Sx2.F1). In the [wind tunnel comparison in Figure 11](https://arxiv.org/html/2611.08842v1#Sx5.F11), front wheel deflectors reduced measured vehicle CD by about 0.007. Four turbulence models predicted reductions of about 0.010 to 0.014.
+All 904 simulations used a smooth underbody in open-road conditions at 140 km/h and zero yaw. The researchers averaged the last 500 iterations of each steady simulation.
 
-[Figure 33 of BYD Toyota’s bZ3 study](https://castjournals.cast.org.cn/joweb/qcgcxb/CN/1154016882916057679) compares design changes on a clay model. Some underbody changes produced opposite drag trends in simulation and testing. For rim changes, transient simulations with a sliding mesh agreed more closely with measurements. Both the solver method and wheel rotation treatment changed between the two setups.
+A separate wind tunnel test compared vehicle drag with and without front wheel deflectors. It used a [detailed underbody, restraint posts and a five-belt ground system](https://arxiv.org/html/2611.08842v1#Sx2.F1). In the [wind tunnel comparison in Figure 11](https://arxiv.org/html/2611.08842v1#Sx5.F11), front wheel deflectors reduced measured vehicle CD by about 0.007. Four turbulence models predicted reductions of about 0.010 to 0.014.
+
+Another wind tunnel study tested rim changes. [Figure 33 of BYD Toyota’s bZ3 study](https://castjournals.cast.org.cn/joweb/qcgcxb/CN/1154016882916057679) compares design changes on a clay model. Some underbody changes produced opposite drag trends in simulation and testing. For rim changes, transient simulations with a sliding mesh agreed more closely with measurements. Both the solver method and wheel rotation treatment changed between the two setups.
 
 [How Mazda and OpenAI checked vehicle drag](mazda.md) · [Pressure prediction across body styles](benchmarks.md#carbench)

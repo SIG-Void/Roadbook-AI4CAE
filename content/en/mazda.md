@@ -1,21 +1,21 @@
-Mazda and OpenAI used AI to reshape the panel between the grille and hood. The local total pressure deficit fell by 12.8% relative to the production panel. Total vehicle drag increased.
+Mazda and OpenAI used AI to reshape the panel between the grille and hood. In simulation, the local total pressure deficit fell by 12.8% relative to the production panel. Total vehicle drag increased.
 
 ## Why check the rear after changing the nose?
 
-Flow separation at the nose dissipates energy. The team measured this loss through the local total pressure deficit. The design constraints fixed the mounting points and limited how far the panel could extend. Astra revised and evaluated dozens of shapes with OpenFOAM in about 24 hours.
+Flow separation at the nose dissipates energy. The team quantified this loss using the local total pressure deficit. The design constraints fixed the mounting points and limited how far the panel could extend. Astra revised and evaluated dozens of shapes with OpenFOAM in about 24 hours.
 
 Mazda simulated the unsteady flow around the entire vehicle in STAR-CCM+. The pressure deficit at the nose remained lower. Higher-energy air flowed along the sides and disturbed the wake as it rounded the rear corners. The extra drag at the rear outweighed the reduction at the front. [OpenAI and Mazda, December 9, 2026](https://openai.com/index/mazda-openai-automotive-design-astra/)
 
 ## Where did 9.3% and 8% come from?
 
-[OpenAI’s report](https://openai.com/index/mazda-openai-automotive-design-astra/) describes two vehicle studies. One used a longer flow simulation to estimate drag reduction. The other used a surrogate model.
+[OpenAI’s report](https://openai.com/index/mazda-openai-automotive-design-astra/) also describes two whole-vehicle studies. Each study compared a candidate against its own baseline. One used a longer flow simulation to estimate drag reduction. The other used a surrogate model.
 
 | Study | Design method | Estimated drag reduction from baseline |
 | --- | --- | --- |
 | 2017 CX-5 | Four agent teams used an internal OpenAI model to explore changes to the nose, wheels, spoiler and rear corners. | A longer OpenFOAM run estimated **9.3%** lower total drag than the baseline. |
 | Surrogate search | Astra ran over 1,200 design trials in four hours of active search. | The surrogate predicted an **8%** reduction for one candidate. |
 
-[OpenAI’s comparison](https://openai.com/index/mazda-openai-automotive-design-astra/) used [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) simulations as the reference. Astra averaged 5.7% drag error when predicting from shape alone. A surrogate that Astra trained on 67 cars reduced the average error to 1.14%. With 400 cars, the average error fell to 0.95%.
+Prediction accuracy compares estimated drag with simulated drag for the same design. [OpenAI’s comparison](https://openai.com/index/mazda-openai-automotive-design-astra/) used [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) simulations as the reference. Astra averaged 5.7% drag error when predicting from shape alone. A surrogate that Astra trained on 67 cars reduced the average error to 1.14%. With 400 cars, the average error fell to 0.95%.
 
 ![Mean drag error for direct prediction and two training sets](../../assets/figures/drag-en.svg "Mean drag prediction error relative to DrivAerML simulations.")
 

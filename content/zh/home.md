@@ -5,7 +5,7 @@
 <div class="trace-downloads">
 <section>
 <h3><a href="crush.md">汽车结构 · 吸能盒压溃</a></h3>
-<p>两份冲量记录用于复算前 6 ms 内的峰值力。另有 48 组仿真工况，其中 24 组用于训练，24 组用于测试。</p>
+<p>评分题用两份冲量记录复算前 6 ms 的峰值力。训练算例按压板行程取峰值，24 组工况用于训练，另 24 组用于测试。</p>
 <ul>
 <li><a href="../../assets/harbor/crash-peak.zip" download>时间历程、参考程序与 Harbor 评分器 ↓</a></li>
 <li><a href="../../assets/examples/tubes.zip" download>48 组工况、训练脚本与测试结果 ↓</a></li>
@@ -13,9 +13,9 @@
 </section>
 <section>
 <h3><a href="wing.md">空气动力学 · 机翼与赛车</a></h3>
-<p><a href="benchmarks.md#wingbench">WingBench A065</a> 记录了 32 次机翼设计的得分。用两支中国车队公布的整车 CLA 和前轴下压力占比，计算前后轴各自的等效 CLA。</p>
+<p><a href="benchmarks.md#wingbench">WingBench A065</a> 记录了 32 次查询，其中 26 次得到有效分数。赛车算例用两支中国车队公布的整车 CLA 和前轴下压力占比，计算两轴各自的等效 CLA。</p>
 <ul>
-<li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 作答记录与逐次得分 ↓</a></li>
+<li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 查询记录与评分结果 ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 原始风洞数据与计算脚本 ↓</a></li>
 <li><a href="../../assets/examples/racing.zip" download>赛车气动数据、脚本与结果 ↓</a></li>
 </ul>
@@ -34,16 +34,16 @@
 
 ## AI × CAE 评测精选
 
-[ATLAS Mechanical Engineering](benchmarks.md#score-launch) 的一次作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 把着地载荷换到前轮叉另一侧，复查同一件设计。
+[ATLAS Mechanical Engineering](benchmarks.md#score-launch) 的一次作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 的前轮叉题还要反转侧向力、互换两个轴孔的竖向载荷，再校核同一件设计。
 
-[CFDLLMBench V2](benchmarks.md#score-wake) 有一份解答满足网格数量限制，却漏掉了流场中的两根方柱。[Terminal-Bench Science](benchmarks.md#score-bracket) 有四件支架都通过了强度检查，整题仍得零分。
+[CFDLLMBench V2](benchmarks.md#score-wake) 有一份解答满足网格数量限制，却漏掉了流场中的两根方柱。[Terminal-Bench Science](benchmarks.md#score-bracket) 的支架减重题要求四件支架全部达标。一次提交中，四件都通过了强度检查，两件超重，整题得零分。
 
 [查看 13 道工程题和评分依据 →](benchmarks.md)
 
 ## AI × CAE 论文精选
 
-- [车身板厚与轻量化](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003)（2025）吉利团队用神经网络筛选板厚组合。整车仿真显示，车身减轻 7.5 kg，正碰侵入量减少 1.9 mm，正碰加速度增加 2.0 g。[对照原方案、预测与复算](cases.md#geely)
-- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5)（2026 年 12 月，预印本）从初始形状连续预测防撞梁撞柱的 50 个时间步。14 组测试中，节点位置误差在第 50 步达到 18.6 mm。[回放撞击过程，核对受力峰值](benchmarks.md#crashdefnet)
+- [车身板厚与轻量化](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003)（2025）吉利团队用神经网络筛选板厚组合。相较原方案，车身减轻 7.5 kg。正碰复算中，制动踏板处的前围板最大侵入量减少 1.9 mm，B 柱下端加速度峰值增加 2.0 g。[对照原方案、预测与复算](cases.md#geely)
+- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5)（2026 年 12 月，预印本）从初始形状连续预测防撞梁撞柱的 50 个时间步。14 组测试中，第 50 步的节点位置均方根误差为 18.6 mm。[回放撞击过程，核对受力峰值](benchmarks.md#crashdefnet)
 - [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)（ICML 2026）把整车阻力沿车长展开。工程师能看到阻力在哪一段增加最快，再结合压力和流场判断该改哪块曲面。[对比 904 款轮辋的局部和整车阻力](rims.md)
 - [WingBench](https://arxiv.org/abs/2611.28418)（2026）给智能体有限的气动计算次数。智能体要选择哪些机翼送去求解，在三个马赫数下检查升阻比。[评测方法](benchmarks.md#wingbench)
 
@@ -58,7 +58,7 @@
 | 换装尾翼，计算气动力和支架变形 | [CAE 仿真流程](workflow.md) | [比较两辆赛车的气动平衡](race.md) |
 | 验收智能体提交的仿真结果 | [OpenFOAM 的三项验收](benchmarks.md#extfoambench) | [检查求解设置和交付文件](design-review.md) |
 | 为代理模型选择训练数据 | [公开数据集](data.md)与[模型权重](models.md) | [用 CPU 训练一个方管模型](training.md) |
-| 评测智能体的结构建模能力 | [有限元建模题](benchmarks.md#cadworld) | [运行 Harbor 示例](harbor.md) |
+| 评测智能体的结构分析能力 | [有限元建模题](benchmarks.md#cadworld) | [用 Harbor 给峰值力计算题评分](harbor.md) |
 | 在现有仿真软件中接入 AI | [仿真智能体与插件](agents.md) | [选择对应的软件和文件](tools.md) |
 
 ## 阅读路线
@@ -69,7 +69,7 @@
 
 <h3 id="怎样验证一个结构预测">机身壁板的屈曲与破坏</h3>
 
-[商飞的机身壁板](cases.md#comac)在 1,264 kN 时开始屈曲，到 1,492 kN 时破坏。检验模型预测的初始屈曲载荷，依据是 B-8 应变片最早出现拐点时的载荷 1,264 kN。[核对工况和原始测量记录](data-procurement.md)
+[商飞的壁板压缩试验](cases.md#comac)中，载荷达到 1,264 kN 时，应变片 B-8 的曲线最先出现拐点，表明局部屈曲开始。继续加载到 1,492 kN，壁板才发生破坏。评估模型预测的初始屈曲载荷时，参照值取 1,264 kN。[核对工况和原始测量记录](data-procurement.md)
 
 ## 工程博客
 

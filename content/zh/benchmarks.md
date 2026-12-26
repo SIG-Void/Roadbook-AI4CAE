@@ -1,8 +1,8 @@
-四套评测中的 13 道工程题，覆盖结构力学、空气动力学与内流。每道题都可以查阅原始要求和评分依据。
+下表列出四套评测中的 13 道工程题，覆盖结构力学、空气动力学与内流。每道题的说明都附有原始要求和评分依据。
 
 | 评测与时间 | 工程题 | 公开结果或通过条件 |
 | --- | --- | --- |
-| [ATLAS Mechanical Engineering](#atlas) · 2026.12.21 | [发射载荷](#atlas-meche-launch-structural-response)、[汽车风洞](#atlas-meche-wind-tunnel-cfd)、[喷嘴选位](#atlas-meche-slot-burner) | 在风洞抽吸题上，Gemini 4 Neon 三次作答的平均分为 **77.5%**。 |
+| [ATLAS Mechanical Engineering](#atlas) · 2026.12.21 | [发射载荷](#atlas-meche-launch-structural-response)、[汽车风洞](#atlas-meche-wind-tunnel-cfd)、[喷嘴选位](#atlas-meche-slot-burner) | 汽车风洞题中，Gemini 4 Neon 三次作答的平均分为 **77.5%**。 |
 | [CADAgentBench](#cadagentbench) · 2026.12.03 | [后轮轴支架](#design-axle-carrier)、[飞机前轮叉](#design-nose-wheel-fork)、[太阳翼铰链](#lightweight-solar-wing-hinge) | 在 100 道结构设计题上，GPT-6.1 Sol 的可行率从公开工况的 **98%** 降至加入预留工况后的 **70%**。 |
 | [CFDLLMBench V2](#foambench) · 2026.10 | [双正方柱](#double-square-sa)、[超声速楔形](#wedge-sa)、[偏置圆柱](#cylinder-les) | Gemini 3.1 Pro 搭配 Foam-Agent 2.0 跑完 16 道高级题，**15 道通过**。 |
 | [Terminal-Bench Science](#constitutive) · 2026.08 首发 | [材料本构](#inelastic-constitutive-discovery)、[损伤定位](#guided-wave-localization)、[支架减重](#machined-bracket-lightweighting)、[钢筒弯曲](#steel-shell-bending) | 损伤定位题逐次检查 7 次检测结果，每次误差均须在 **20 mm** 以内。 |
@@ -11,7 +11,7 @@
 
 <details class="run-trace" id="compare-models">
 <summary>ATLAS 三道仿真题的模型得分</summary>
-<p><a href="#atlas">发射载荷、汽车风洞和狭缝燃烧器内流</a>三道题均公布了三款模型的成绩。每道题使用同一份评分表，分数取各模型独立作答三次的平均值。</p>
+<p><a href="#atlas">发射载荷、汽车风洞和狭缝燃烧器内流</a>三道题均公布了三款模型的成绩。同一道题的三款模型共用一份评分表。每款模型的得分取其三次独立作答的平均值。</p>
 <p>以<a href="#atlas-meche-wind-tunnel-cfd">汽车风洞题</a>为例，OpenAI 的 GPT-6.3 Astra 得分为 64.6%，Anthropic 的 Claude Sonnet 5.5 为 76.1%，Google 的 Gemini 4 Neon 为 77.5%。<a href="#score-launch">发射载荷的失分分析</a>采用另一次作答，模型为 Claude Fable 5.2。</p>
 <p><a href="#cadagentbench">CADAgentBench</a> 报告满足全部指定条件的方案比例。<a href="#foambench">CFDLLMBench V2</a> 检查求解状态和流场误差。</p>
 </details>
@@ -32,7 +32,7 @@
 
 <h3 id="atlas-meche-launch-structural-response">03 · 望远镜发射时的支脚反力</h3>
 
-[结构静力题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) 的 `launch-structural-response_input.zip` 含五件装配体的 STEP 文件和铝、铜材料参数图。固定四个支脚，计入 1 kg 副镜和 5 kg 相机与传感器组件。提交 PDF，说明约束、网格与网格质量，列表给出应力与等效应变的极值、最大位移和各自位置。31 项评分权重合计 163。最大合位移的目标值为 0.000091 m，允许偏差 ±2%。位移大小和发生位置分别计分。
+[结构静力题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) 的 `launch-structural-response_input.zip` 含一套由五个零件组成的装配体 STEP 文件，以及铝、铜的材料参数图。固定四个支脚，在结构自重之外计入副镜（1 kg）和相机与传感器组件（合计 5 kg）。提交 PDF，说明约束、网格与网格质量，列表给出应力与等效应变的极值、最大位移和各自位置。31 项评分权重合计 163。最大合位移的目标值为 0.000091 m，允许偏差 ±2%。位移大小和发生位置分别计分。
 
 <details class="run-trace" id="score-launch">
 <summary>漏计重力对第 9 项和第 27 项评分的影响</summary>
@@ -75,7 +75,7 @@
 <details class="run-trace" id="score-fork">
 <summary>反向侧载下的轴孔受力与质量效率评分</summary>
 <p>打开<a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/environment/nose_wheel_fork">前轮叉的 STEP 文件和载荷表</a>。将 <code>loads.csv</code> 中 LC3 的两行与<a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/requirements.json#L463-L519">预留工况</a>中的 <code>hv_side_right</code> 对照。左右孔的 Z 向力互换，合力仍为 4,854.30 N。两个孔的 Y 向力同时反向，合力从 −3,398 N 变为 +3,398 N。</p>
-<p>四个公开工况各增加一次 1.10 倍载荷检查，再加反向侧载和反向转向，共 10 个工况。<a href="https://arxiv.org/html/2612.06015v1/fig_workspace.png">图 11(g–h)</a>展示 Gemini 的成品与判定。按<a href="https://github.com/cadagentbench/cadagentbench/blob/8a327bfb4a78d666751ab00a1a80aa91d150df62/cadagentbench/guardrail.py#L204-L227">计分代码</a>，任一强制检查失败，整题得 0 分。图中方案通过检查，用<a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/reference.json">参考质量</a>复算得 <strong>1,505.863 ÷ 587.5 ≈ 2.56</strong>。</p>
+<p>评分器先检查 4 个公开工况，再检查 6 个预留工况。其中 4 个把对应公开工况的载荷提高 10%，其余 2 个分别反转侧载和转向载荷的方向。<a href="https://arxiv.org/html/2612.06015v1/fig_workspace.png">图 11(g–h)</a>展示 Gemini 的成品与判定。按<a href="https://github.com/cadagentbench/cadagentbench/blob/8a327bfb4a78d666751ab00a1a80aa91d150df62/cadagentbench/guardrail.py#L204-L227">计分代码</a>，任一强制检查失败，整题得 0 分。图中方案通过检查，用<a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/reference.json">参考质量</a>复算得 <strong>1,505.863 ÷ 587.5 ≈ 2.56</strong>。</p>
 <p>公开题包提供建模输入和评分器。独立复算图中方案的应力需要 Gemini 当次提交的 <code>submission.py</code>，该文件未随题包发布。</p>
 </details>
 
@@ -113,7 +113,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 <h2 id="constitutive">Terminal-Bench Science · 材料、损伤与结构设计</h2>
 
-[2026 年 8 月发布的 v0.1.0](https://github.com/harbor-framework/terminal-bench-science/releases/tag/v0.1.0) 包含前两道题。后两道题来自[后续开发版本](https://github.com/harbor-framework/terminal-bench-science/tree/fc419feb6495613b40b4b8c7049ab93ca58087e0/tasks/engineering-sciences/mechanical-engineering)。
+[2026 年 8 月发布的 v0.1.0](https://github.com/harbor-framework/terminal-bench-science/releases/tag/v0.1.0)包含材料本构和导波损伤定位两道题。支架减重与钢筒弯曲题来自[后续开发版本](https://github.com/harbor-framework/terminal-bench-science/tree/fc419feb6495613b40b4b8c7049ab93ca58087e0/tasks/engineering-sciences/mechanical-engineering)。
 
 <h3 id="inelastic-constitutive-discovery">新加载历程下的材料应力预测</h3>
 
@@ -121,7 +121,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 | 提交文件 | 通过条件 |
 | --- | --- |
-| `mechanisms.json` | 54 项机制判断中至少答对 49 项。 |
+| `mechanisms.json` | 每种材料分别判断三种机制是否存在。18 种材料共 54 项判断，至少答对 49 项。 |
 | `predictions.csv` | 72 条预测曲线中至少 62 条达到各自的误差要求。 |
 
 [评分程序](https://github.com/harbor-framework/terminal-bench-science/blob/f81afac4f11048e77a15dfc8fb1dbfb897fea0ce/tasks/engineering-sciences/mechanical-engineering/inelastic-constitutive-discovery/tests/test_outputs.py)用每条参考曲线上应力绝对值的最大值归一化均方根误差。还要检查文件格式、数值是否有限、初始应力和全程净功。四项测试全部通过得 **1 分**。
@@ -194,7 +194,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 [论文表 1](https://arxiv.org/html/2512.07847v2#Sx2.T1) 和[表 11](https://arxiv.org/html/2512.07847v2#Ax1.T11)给出了同一模型使用两套权重的结果。在 1,154 个测试外形上，AB-UPT 原作者权重的相对 L2 误差为 **0.1358**，CarBench 团队重新训练的权重为 **0.1539**。该指标衡量整组压力值与参考值的偏差，越小越好。复现时要核对权重来源。[评测代码与权重说明](https://github.com/Mohamedelrefaie/CarBench)
 
-**用两类车身训练，直接预测第三类。** [表 2 前三行](https://arxiv.org/html/2512.07847v2#Sx2.T2)中，作者将两类车身的外形样本按 8∶2 划分为训练集和验证集。第三类外形全部用于测试，两个模型均未用这类外形微调。下表最后两列是表面压力的相对 L2 误差。
+**用两类车身训练，预测第三类车身的表面压力。** [表 2 前三行](https://arxiv.org/html/2512.07847v2#Sx2.T2)中，作者将两类车身的外形样本按 8∶2 划分为训练集和验证集。第三类外形全部用于测试，两个模型均未用这类外形微调。下表最后两列是表面压力的相对 L2 误差。
 
 | 训练车型 | 测试车型 | 训练外形数 | 测试外形数 | Transolver | Transolver++ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -202,7 +202,9 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 | 旅行车和溜背车 | 三厢车 | 5,374 | 1,403 | 0.1725 | 0.1729 |
 | 旅行车和三厢车 | 溜背车 | 2,231 | 5,332 | 0.4894 | 0.4988 |
 
-对旅行车，Transolver++ 的误差较低，可用作基线。对三厢车，两者的误差只差 0.0004，可按同一硬件上的推理耗时选择。预测溜背车时，两者的误差都接近 0.5。这一组的训练外形也最少。要单独考查车身类型的影响，可固定训练数量再做比较。
+在旅行车上，Transolver++ 的误差比 Transolver 低 0.0209。在三厢车上，Transolver 的误差低 0.0004。若推理速度也影响选型，可在同一硬件上比较两者的耗时。
+
+两种模型在溜背车上的误差都接近 0.5。这一组只用 2,231 个外形训练，另两组各用了 5,000 多个。要单独考查车身类型的影响，还需控制训练集大小。
 
 <h2 id="aerozoo">AeroZoo · 边界条件对速度预测误差的影响</h2>
 
@@ -224,15 +226,17 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 <h2 id="wingbench">WingBench · 有限 CFD 查询次数下的机翼优化</h2>
 
-**目标是在指定升力系数下提高升阻比。** 智能体用 38 个参数修改机翼。每轮设计最多可调用代理模型 4,096 次、在线查询 CFD 32 次。网格生成失败或求解失败也会消耗查询次数。
+**目标是在指定升力系数下提高升阻比。** 智能体用 38 个参数修改机翼。每轮搜索最多可调用代理模型 4,096 次，在线查询计算流体力学（CFD）结果的上限为 32 次。即使网格生成或求解失败，这次查询也计入上限。
 
-每版机翼要在马赫数 0.7853、0.8195 和 0.8530 下分别求解。三项均通过检查后，评分程序取三个升阻比的几何平均值。评测分别统计推荐方案的有效率和有效方案的平均得分。[论文表 5](https://arxiv.org/html/2611.28418v2#S6.T5)在第 4 次查询后比较三种方法。目标升力系数为 0.66 时，开放式搜索交付了 10 个有效方案。[论文与评分协议](https://arxiv.org/html/2611.28418v2) · [逐步回放](https://davidxia3.github.io/wingbench/) · [代码和记录](https://github.com/davidxia3/wingbench)
+每次查询提交一版机翼。评分程序检查马赫数 0.7853、0.8195 和 0.8530 下的计算结果。三个工况都通过，才取三个升阻比的几何平均值作为该机翼的得分。
 
-**A065 的第 3 次查询因网格生成失败而未得分。**第 4 次查询后，A065 的推荐方案得 **25.34**。同一目标升力系数下，10 轮推荐方案的平均分为 **27.83**。
+[论文表 5](https://arxiv.org/html/2611.28418v2#S6.T5)比较三种方法在第 4 次查询后的推荐结果，分别统计有效推荐占比和有效方案的平均得分。目标升力系数为 0.66 时，开放式搜索的 10 轮推荐全部有效，平均得分为 **27.83**。[论文与评分协议](https://arxiv.org/html/2611.28418v2) · [逐步回放](https://davidxia3.github.io/wingbench/) · [代码和记录](https://github.com/davidxia3/wingbench)
 
-作者选取 A065 展示得分增幅较大的一轮搜索。第 5 至 32 次查询属于延长实验。32 次查询中有 26 次得到有效结果，首次得分为 **23.97**，末次为 **31.70**。
+**A065 是其中一轮搜索。** 第 1 次查询得 **23.97**，第 3 次因网格生成失败而未得分。第 4 次查询后，推荐方案得 **25.34**。
 
-<a href="../../assets/examples/wingbench.zip" download>下载 A065 的机翼参数、分工况结果和复算脚本 ↓</a>。解压后进入 `wingbench` 目录，运行 `python3 replay.py`。脚本按次列出得分、截至当次的最高分和求解状态。
+作者选取 A065 展示延长搜索后的得分增幅。第 5 至 32 次查询属于延长实验，第 32 次得 **31.70**。全部 32 次查询涉及 31 种不同的机翼几何。其中 26 次有得分，1 次网格生成失败，3 次超时，2 次因计算环境问题未能判定。
+
+<a href="../../assets/examples/wingbench.zip" download>下载 A065 的机翼参数、分工况结果和复算脚本 ↓</a>。解压后进入 `wingbench` 目录，运行 `python3 replay.py`。脚本根据各工况记录的升力系数和阻力系数复算得分。`results.csv` 的 `score` 是单次得分，空白表示该次没有得分。`best_so_far` 是截至该次的最高分，`reason` 记录求解状态。
 
 <h2 id="hiliftaeroml">HiLiftAeroML · 失速附近的表面压力预测</h2>
 
@@ -244,7 +248,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 **100 道题分别检查执行、数值质量和指定物理量。** 数值质量检查包括求解稳定性。物理量检查将流量、近壁参数或气泡几何量与参考值对照。三项都合格才计入通过数。
 
-[EasyFoam 论文表 1](https://arxiv.org/html/2611.14525v1#S4.T1)使用 DeepSeek-V4-Flash 和 OpenFOAM Foundation v13。下表的前三列计数分别统计各项检查，每项的分母都是 100。EasyFoam 使用初始技能库。
+[EasyFoam 论文表 1](https://arxiv.org/html/2611.14525v1#S4.T1)使用 DeepSeek-V4-Flash 和 OpenFOAM Foundation v13。每一列都以 100 道题为分母。以使用初始技能库的 EasyFoam 为例，7 道题的指定物理量合格，其中 6 道还同时通过了执行和数值质量检查。
 
 | 智能体 | 执行完成 | 数值合格 | 指定物理量合格 | 全部合格 |
 | --- | ---: | ---: | ---: | ---: |

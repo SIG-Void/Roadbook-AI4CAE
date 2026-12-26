@@ -2,14 +2,14 @@ A design review records each change, its effect under matched conditions and the
 
 <h2 id="separate-prediction-error-from-design-improvement">Design improvement and prediction error</h2>
 
-In the [Geely study](cases.md#geely), frontal intrusion was 35.3 mm for the original design. A surrogate predicted 31.8 mm for the candidate. Simulation gave 33.4 mm.
+The [Geely study](cases.md#geely) compared maximum dash panel intrusion at the brake pedal in a frontal crash. The vehicle simulations gave 35.3 mm for the original design and 33.4 mm for the revision. A surrogate predicted 31.8 mm for the revision.
 
 | Comparison | Calculation (mm) | Result |
 | --- | --- | --- |
-| Original and revised intrusion | 35.3 − 33.4 | 1.9 mm reduction |
-| Simulation and prediction for the revised design | 33.4 − 31.8 | 1.6 mm underestimate |
+| Original simulation − revised simulation | 35.3 − 33.4 | The revision reduced intrusion by 1.9 mm |
+| Revised simulation − prediction for the same design | 33.4 − 31.8 | The surrogate underestimated intrusion by 1.6 mm |
 
-Check the revised design against the limits for acceleration, side impact response, stiffness and mass.
+In the same frontal simulations, peak acceleration at the base of the B-pillar rose from 32.7 g to 34.7 g. Check the revised design against the limits for acceleration, side impact response, stiffness and mass.
 
 ## Check inputs and outputs
 

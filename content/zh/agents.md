@@ -1,8 +1,8 @@
-智能体重跑 FreeCAD 有限元分析时，可从求解记录中核对载荷和位移。在 OpenFOAM 中，智能体可以检查边界条件、重跑算例并提取流量。部分工具通过模型上下文协议（MCP）连接 AI 客户端和工程软件。
+仿真智能体可以调用工程软件，修改算例并读取结果。例如，它可以在 FreeCAD 中调整零件的受力面，重新计算位移，也可以在 OpenFOAM 中修改入口条件，计算出口流量。部分插件通过模型上下文协议（MCP）把这些操作提供给 AI 客户端。
 
 <h2 id="decisions">智能体如何使用设计规则</h2>
 
-在[马自达与 OpenAI 的吸能盒项目](https://openai.com/index/mazda-openai-automotive-design-astra/)中，团队将设计和仿真规则写进 Codex Skill。Astra 在 Siemens NX 中修改吸能盒的形状，用 HyperMesh 划分网格，再根据碰撞仿真中吸能盒的折叠形态调整下一版设计。
+在[马自达与 OpenAI 的吸能盒项目](https://openai.com/index/mazda-openai-automotive-design-astra/)中，团队把设计和仿真规则写成一份可供智能体反复调用的操作说明（Codex Skill）。Astra 在 Siemens NX 中修改吸能盒的形状，用 HyperMesh 划分网格，再根据碰撞仿真中吸能盒的折叠形态调整下一版设计。
 
 | 工程问题 | 工具及依据 |
 | --- | --- |
@@ -20,11 +20,11 @@
 
 ## 在零件上施加载荷
 
-- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — 重跑有限元分析前，先保存工程副本。插件会清除所选分析的旧结果。启动插件后，用 `run_fem_analysis` 调用 CalculiX。检查返回的 `applied_loads`，核对固定面、受力面、力的大小和方向，再读最大等效应力和位移。例如，在 FreeCAD 原生脚本中写 `ConstraintForce.Force = 1000`，实际载荷为 1 N。要施加 1,000 N，请写 `"1000 N"`。插件的创建和编辑接口要求显式单位，已有工程仍需核对。悬臂梁示例将 100 N 端部载荷下的计算结果与梁理论对照。 [接口说明](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [悬臂梁示例](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD 受力分析评测](benchmarks.md#cadworld)
+- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — 重跑有限元分析前，先保存工程副本。插件会清除所选分析的旧结果。启动插件后，用 `run_fem_analysis` 调用 CalculiX。返回的 `applied_loads` 列出固定面、受力面、力的大小和方向。核对这些载荷后，再读最大等效应力和位移。插件要求创建或编辑载荷时写明单位。打开已有工程时尤其要核对力值。在 FreeCAD 原生脚本中，`ConstraintForce.Force = 1000` 对应 1 N。要施加 1,000 N，应写 `ConstraintForce.Force = "1000 N"`。悬臂梁示例将 100 N 端部载荷下的计算结果与梁理论对照。 [接口说明](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [悬臂梁示例](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD 受力分析评测](benchmarks.md#cadworld)
 
 - [AgentFEM MCP](https://github.com/haoming-luo/agentfem-mcp) — 在本地安装 AgentFEM 运行环境。用 `create_project` 从模板建立结构分析项目，打开 `case.py` 核对模型。用 `validate_project` 检查输入，再用 `submit_run` 提交计算。`get_result_summary` 返回结果摘要和检查状态。 [线弹性算例](https://haoming-luo.github.io/agentfem/examples/ai_assisted_fem/)
 
-- [mcp-fea](https://github.com/benchwire/mcp-fea) — 选择 STEP 模型的安装面时，用 `inspect_geometry` 查看各面的编号、中心和法向。指定材料和约束后，可做线性静力或模态分析，查看挠度、应力或固有频率。默认部署方案在 Modal 云端计算，上传前请核对工程文件的使用权限。 [参考算例与适用范围](https://github.com/benchwire/mcp-fea/blob/main/docs/validation.md)
+- [mcp-fea](https://github.com/benchwire/mcp-fea) — 选择 STEP 模型的安装面时，用 `inspect_geometry` 查看各面的编号、中心和法向。指定材料和约束后，可通过模态分析计算固有频率。要计算静载下的挠度和应力，还需指定载荷并运行线性静力分析。默认部署方案在 Modal 云端计算，上传前请核对工程文件的使用权限。 [参考算例与适用范围](https://github.com/benchwire/mcp-fea/blob/main/docs/validation.md)
 
 ## 建立和检查 OpenFOAM 算例
 

@@ -1,4 +1,4 @@
-General-purpose models can use engineering software to edit shapes, generate meshes and run solvers. Surrogate models use past simulations to predict stress, displacement or pressure under new conditions. The [crush force example](training.md) includes instructions for local training. [Inputs and outputs for 5-NN and kernel ridge](screen.md#surrogate)
+General-purpose models can use engineering software to edit shapes, generate meshes and run solvers. Surrogate models learn from past simulations to predict stress, displacement or pressure under new conditions. Two examples run locally. One predicts [peak force from wall thickness and plate speed](training.md). The other predicts [drag from vehicle shape parameters](screen.md#surrogate).
 
 ## How do general-purpose models use simulation software?
 
@@ -8,7 +8,7 @@ General-purpose models can use engineering software to edit shapes, generate mes
 
 ## Pretrained weights for crash simulation
 
-- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) — Download `GeoPT_8layers.pt` for crash fine-tuning. The example varies the impact angle for one vehicle geometry and predicts peak equivalent stress for each element. The script requests 100 training cases and 30 test cases. Check the split against the [available files](data.md#geopt-car-crash). [Weights](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/tree/main) · [Crash fine-tuning script](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh)
+- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) — Download `GeoPT_8layers.pt` for crash fine-tuning. The example varies the impact angle for one vehicle geometry and predicts peak equivalent stress for each element. The script requests 100 training cases and 30 test cases. The [public dataset](data.md#geopt-car-crash) has 97 training and 34 test VTK files. For each split, set the sample count to match the files you can pair with impact angles. [Weights](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/tree/main) · [Crash fine-tuning script](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh)
 
 - [GMP-Net](https://huggingface.co/thuerey-group/GMP) — The authors provide pretrained weights and two fine-tuning options for crash prediction. One predicts final displacement and stress from initial geometry and impact conditions. The other predicts 12 successive steps. Access to the 100 SHIFT-Crash samples requires accepting the terms. The samples use CC BY-NC 4.0. [Model and configurations](https://github.com/tum-pbs/GMP) · [100 sample cases](https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample)
 
@@ -20,9 +20,9 @@ General-purpose models can use engineering software to edit shapes, generate mes
 
 ## Airfoil sections and 3D wings
 
-- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) — To compare 2D airfoils in Python, pass the coordinate file, angle of attack and Reynolds number to `get_aero_from_dat_file`. Outputs include lift (`CL`), drag (`CD`) and moment (`CM`) coefficients. Use `analysis_confidence` to flag cases for review. Measure errors against reference results at the same conditions. [Bundled weights](https://github.com/peterdsharpe/NeuralFoil/tree/main/neuralfoil/models) · [From airfoil to wing](wing.md)
+- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) — To compare 2D airfoils in Python, pass the coordinate file, angle of attack and Reynolds number to `get_aero_from_dat_file`. Outputs include lift (`CL`), drag (`CD`) and moment (`CM`) coefficients. The model reports its confidence in `analysis_confidence`. Low values flag cases for review. Measure prediction errors against reference values for the same airfoil and conditions. [Bundled weights](https://github.com/peterdsharpe/NeuralFoil/tree/main/neuralfoil/models) · [From airfoil to wing](wing.md)
 
-- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) — `ATsurf_S`, `ATsurf_M` and `ATsurf_L` each include weights and a model configuration for transonic wing surface flow. The authors pretrained on SuperWing and fine-tuned on variations of the NASA Common Research Model wing. Compare surface pressure with integrated lift and drag coefficients. [Weight files](https://huggingface.co/thuerey-group/AeroTransformer/tree/main) · [Training and postprocessing](https://github.com/tum-pbs/AeroTransformer)
+- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) — `ATsurf_S`, `ATsurf_M` and `ATsurf_L` each include weights and a model configuration for transonic wing surface flow. The authors pretrained on SuperWing and fine-tuned on variations of the NASA Common Research Model wing. Compare predicted pressures with simulated values across the wing. Then compare the integrated lift and drag coefficients for the entire wing. [Weight files](https://huggingface.co/thuerey-group/AeroTransformer/tree/main) · [Training and postprocessing](https://github.com/tum-pbs/AeroTransformer)
 
 ## Structural analysis code and model previews
 

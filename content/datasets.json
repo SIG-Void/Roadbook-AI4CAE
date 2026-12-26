@@ -37,8 +37,8 @@
       "en": "The paper reports 100 training and 30 test cases. The folders contain 97 and 34 VTK files."
     },
     "sample": {
-      "zh": "sim_000 的 rotation_angle_deg 为 −45°。对应 VTK 给出各单元的峰值等效应力。",
-      "en": "For sim_000, rotation_angle_deg = −45°. The matching VTK gives peak von Mises stress per element."
+      "zh": "训练集 sim_000 的 rotation_angle_deg 为 −45°。对应 VTK 给出各单元的峰值等效应力。",
+      "en": "For training case sim_000, rotation_angle_deg = −45°. The matching VTK gives peak von Mises stress per element."
     },
     "source": "https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/blob/01d8d735affe62ee111f449bab98a8bace5d0703/Car_Crash/simulations_info_train.json"
   },

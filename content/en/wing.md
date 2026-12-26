@@ -4,21 +4,21 @@ An airfoil describes a two-dimensional section. On a wing, the spanwise loads, t
 
 [AFBench](https://hitcslj.github.io/afbench/) includes 200,000 airfoils. Contributors include Harbin Institute of Technology, Shanghai AI Laboratory and Shanghai Aircraft Design and Research Institute. Models generate sections from geometric and aerodynamic requirements or edit a profile at selected points. A three-dimensional wing also needs chord, twist and sweep along the span.
 
-In OpenFOAM case 00001, the airfoil and inflow stay fixed. Refining the mesh from 7,442 to 179,668 nodes changes the lift coefficient from −0.00503 to +0.00274. Both values are close to zero, with opposite signs.
+Mesh resolution affects the predicted lift even for a single section. In OpenFOAM case 00001, Setinek and colleagues held the airfoil and inflow fixed. Refining the mesh from 7,442 to 179,668 nodes changes the lift coefficient from −0.00503 to +0.00274. Both values are close to zero, with opposite signs.
 
 <div data-figure="airfoil"></div>
 
 <div class="field-note">Free stream 63.087 m/s at −3.437° incidence. Colors and contours show speed on a common scale. Plotted from <a href="https://huggingface.co/datasets/psetinek/multi-fidelity-airfoil/tree/main/00001">OpenFOAM case 00001</a> by Setinek et al. Data licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</div>
 
-[WingBench](benchmarks.md#wingbench) describes a wing with 38 parameters. Each candidate needs valid results at three Mach numbers under specified lift conditions. The score uses the geometric mean of three lift-to-drag ratios.
+For a complete wing, the choice of flight conditions also affects the comparison. [WingBench](benchmarks.md#wingbench) describes a wing with 38 parameters. Each candidate needs valid results at three Mach numbers under specified lift conditions. The score uses the geometric mean of three lift-to-drag ratios.
 
 ## Check wind tunnel conditions with CHN-T1
 
-[CHN-T1](https://doi.org/10.5281/zenodo.21422698) is a Chinese large aircraft reference model. WingBench evaluates isolated wings. The CHN-T1 wind tunnel tests measure lift and drag on the complete aircraft model. Each sweep varies the angle of attack at a fixed nominal Mach number.
+[CHN-T1](https://doi.org/10.5281/zenodo.21422698) is a Chinese large aircraft reference model. WingBench evaluates isolated wings. The CHN-T1 wind tunnel tests measure lift and drag on the complete aircraft model. Each sweep varies the angle of attack at a fixed nominal Mach number. The same measurements allow two comparisons, first at similar angles of attack and then at a fixed lift coefficient.
 
 ![CHN-T1 lift curves at two Mach numbers](../../assets/figures/lift-en.svg "Samples from −4° to 6°. Each circle shows the mean within 1.9° to 2.1°.")
 
-[Download three original CSV files and the script](../../assets/examples/chn-t1.zip). Extract the files. Open the `chn-t1` directory and run `python3 polar.py`. The script selects angles from 1.9° through 2.1° in each file. It divides the mean lift coefficient CL by the mean drag coefficient CD. Each row counts samples within a single sweep.
+[Download three original CSV files and the script](../../assets/examples/chn-t1.zip). Extract the files. Open the `chn-t1` directory and run `python3 polar.py`. The files contain a sweep at Mach 0.78, its repeat (suffix `R`) and a sweep at Mach 0.85. The script selects angles from 1.9° through 2.1° in each file. It divides the mean lift coefficient CL by the mean drag coefficient CD. Each row counts samples within a single sweep.
 
 | File | Samples | Mean angle | Mean CL | Mean CD | Ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -40,13 +40,15 @@ Near 2°, mean CL ranged from 0.32899 to 0.40253 across the three sweeps. Run `p
 
 In the first file, rows 257 and 258 give CL values of 0.499655 and 0.505483. The script uses linear interpolation between these rows to find the angle and CD at CL = 0.50. It divides CL by the unrounded CD.
 
-Near Mach 0.85, the model needed about 1.18° more angle of attack than in the first sweep to reach the same CL. The drag coefficient increased by about 0.02918.
+At Mach 0.85, the model needed about 1.18° more angle of attack than in the first Mach 0.78 sweep to reach CL = 0.50. The drag coefficient increased by about 0.02918.
 
 ## How do loads reach a structural model?
 
-Map surface pressures to the structural mesh. Compare the net force and moment about the root before and after mapping. Structural engineers use material properties, skin thickness and joint conditions to calculate tip deflection and wing box stress. [Wing case 0001](https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset/tree/main/dataset/0001) pairs surface data with structural results.
+The wind tunnel tables give lift and drag for the entire model. Wing box stress also depends on the load distribution over the wing. [Transonic wing simulation 0001](https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset/tree/main/dataset/0001) by Koratikere and colleagues pairs surface pressures with wing box strains at the same flight condition.
 
-At Mach 0.854 and 2.716° incidence, mid-surface equivalent stress peaks near the root. Vertical displacement reaches its maximum of 437.7 mm near the tip.
+Aerodynamicists map surface pressures to the structural mesh. They check the resultant force and moment about the root before and after mapping. Structural engineers use material properties, skin thickness and joint conditions to calculate tip deflection and wing box stress.
+
+In case 0001 at Mach 0.854 and 2.716° incidence, mid-surface equivalent stress peaks near the root. Vertical displacement reaches its maximum of 437.7 mm near the tip.
 
 <div data-figure="wingbox"></div>
 
@@ -58,4 +60,4 @@ At Mach 0.854 and 2.716° incidence, mid-surface equivalent stress peaks near th
 <p>Compute √(σₓ² − σₓσᵧ + σᵧ² + 3τₓᵧ²) at each node. The nodal maximum is about 99.2 MPa. Include bending to evaluate stresses on either skin surface.</p>
 </details>
 
-[Structural tests in China](cases.md#comac) · [Wind tunnel measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/)
+[COMAC panel buckling test and simulations](cases.md#comac) · [CHN-T1 wind tunnel measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/)

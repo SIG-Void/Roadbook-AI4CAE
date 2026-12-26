@@ -108,6 +108,19 @@
       if (outside) hint = zh ? "这个端面仅含节点 9 到 12，图中已选中节点 11。切回体网格可查看其余节点。"
                              : "This face contains nodes 9 through 12. Node 11 is now selected. Switch to the volume mesh for the other nodes.";
       viewer.querySelector(".sample-hint").textContent = hint;
+      // Coordinates and the computed displacement use the same node ID.
+      const vectorText = values => "(" + values.join(", ").replaceAll("-", "−") + ")";
+      const position = values => vectorText(values.map((v, i) => v === 0 ? "0" : v.toFixed(i === 0 ? 2 : 3)));
+      const u = item.u.map(Number);
+      const point = {
+        id: item.id,
+        xyz: vectorText(item.xyz),
+        u: position(u),
+        moved: position(item.xyz.map((v, i) => v + u[i]))
+      };
+      document.querySelectorAll("#bar-position [data-point]").forEach(el => {
+        el.textContent = point[el.dataset.point];
+      });
       showSource(mode, item);
       if (changed) store({file:mode,node:item.id}, "node");
     }

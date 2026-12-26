@@ -1,4 +1,4 @@
-通用模型可以调用工程软件，修改几何、划分网格、运行求解器。代理模型根据已有仿真结果，预测新工况下的应力、位移或压力。[方管压溃力预测](training.md)提供本地训练示例。[五近邻法和核岭回归的风阻预测](screen.md#surrogate)
+通用模型接入工程软件后，可以修改几何、划分网格、运行求解器。代理模型从已有的仿真数据中学习，直接预测新工况下的应力、位移或压力。两个可在本地训练的例子分别用[方管壁厚和压板速度预测峰值力](training.md)，用[车身外形参数预测风阻](screen.md#surrogate)。
 
 ## 通用模型怎样使用仿真软件？
 
@@ -8,7 +8,7 @@
 
 ## 碰撞预测的预训练权重
 
-- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) — 微调碰撞模型时，先下载 `GeoPT_8layers.pt`。碰撞示例固定车辆几何，改变撞击角度，预测每个单元在碰撞期间的最大等效应力。微调脚本默认使用 100 个训练样本和 30 个测试样本。运行前请按[数据集里的实际文件](data.md#geopt-car-crash)核对划分。 [预训练权重](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/tree/main) · [碰撞微调脚本](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh)
+- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) — 微调碰撞模型时，先下载 `GeoPT_8layers.pt`。碰撞示例固定车辆几何，改变撞击角度，预测每个单元在碰撞期间的最大等效应力。微调脚本默认读取 100 个训练样本和 30 个测试样本。[公开数据集](data.md#geopt-car-crash)的两个目录分别有 97 和 34 个 VTK 文件。运行前，按各目录中能与撞击角度配对的文件数设置训练和测试样本量。 [预训练权重](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/tree/main) · [碰撞微调脚本](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh)
 
 - [GMP-Net](https://huggingface.co/thuerey-group/GMP) — 作者提供预训练权重和两种碰撞预测的微调配置。一种从初始几何与碰撞参数预测末态位移和应力，另一种逐步预测 12 个时间步。登录 Hugging Face 并同意访问条款后，可以查看 SHIFT-Crash 的 100 例样本。样本许可为 CC BY-NC 4.0。 [模型与训练配置](https://github.com/tum-pbs/GMP) · [100 例样本](https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample)
 
@@ -20,9 +20,9 @@
 
 ## 二维翼型与三维机翼
 
-- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) — 在 Python 中比较二维翼型时，调用 `get_aero_from_dat_file`，传入翼型坐标文件、迎角和雷诺数。输出包括升力系数 `CL`、阻力系数 `CD` 和力矩系数 `CM`。`analysis_confidence` 可帮助筛选需要复算的工况。用同一工况的参考结果计算预测误差。 [随包权重](https://github.com/peterdsharpe/NeuralFoil/tree/main/neuralfoil/models) · [从翼型到机翼](wing.md)
+- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) — 在 Python 中比较二维翼型时，调用 `get_aero_from_dat_file`，传入翼型坐标文件、迎角和雷诺数。输出包括升力系数 `CL`、阻力系数 `CD` 和力矩系数 `CM`。`analysis_confidence` 表示模型对预测结果的置信程度。置信度低的工况可优先复算。要计算预测误差，还需同一翼型在相同工况下的参考值。 [随包权重](https://github.com/peterdsharpe/NeuralFoil/tree/main/neuralfoil/models) · [从翼型到机翼](wing.md)
 
-- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) — `ATsurf_S`、`ATsurf_M` 和 `ATsurf_L` 各含一套预测跨声速机翼表面流场的权重与模型配置。作者用 SuperWing 预训练，再用 NASA 通用研究模型机翼的局部改形样本微调。可对照表面压力分布与积分得到的升阻力系数。 [权重目录](https://huggingface.co/thuerey-group/AeroTransformer/tree/main) · [训练与后处理](https://github.com/tum-pbs/AeroTransformer)
+- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) — `ATsurf_S`、`ATsurf_M` 和 `ATsurf_L` 各含一套预测跨声速机翼表面流场的权重与模型配置。作者用 SuperWing 预训练，再用 NASA 通用研究模型机翼的局部改形样本微调。比较预测与仿真结果时，可分别核对翼面各处的压力和积分得到的整翼升阻力系数。 [权重目录](https://huggingface.co/thuerey-group/AeroTransformer/tree/main) · [训练与后处理](https://github.com/tum-pbs/AeroTransformer)
 
 ## 结构求解代码与模型预览
 

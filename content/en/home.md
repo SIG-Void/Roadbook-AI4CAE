@@ -5,7 +5,7 @@
 <div class="trace-downloads">
 <section>
 <h3><a href="crush.md">Structures · Crash box</a></h3>
-<p>Recover the peak force in the first 6 ms of two impulse records. Train on 24 cases and test thicker walls and higher plate speeds.</p>
+<p>The scoring task uses peak force in the first 6 ms. The training example uses a travel limit for each case, with 24 training and 24 test cases.</p>
 <ul>
 <li><a href="../../assets/harbor/crash-peak.zip" download>Time histories, code and Harbor verifier ↓</a></li>
 <li><a href="../../assets/examples/tubes.zip" download>48 cases, training script and results ↓</a></li>
@@ -13,9 +13,9 @@
 </section>
 <section>
 <h3><a href="wing.md">Aerodynamics · Aircraft and race cars</a></h3>
-<p>Replay 32 wing proposals from <a href="benchmarks.md#wingbench">WingBench A065</a>. Use each race car’s total CLA and front downforce share to calculate equivalent CLA at each axle.</p>
+<p>Of 32 queries in <a href="benchmarks.md#wingbench">WingBench A065</a>, 26 produced valid scores. A separate example uses total CLA and front downforce share to calculate equivalent CLA at each axle.</p>
 <ul>
-<li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 proposals and scores ↓</a></li>
+<li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 queries and scores ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 measurements and script ↓</a></li>
 <li><a href="../../assets/examples/racing.zip" download>Race car data, code and results ↓</a></li>
 </ul>
@@ -34,16 +34,16 @@
 
 ## Selected AI × CAE benchmarks
 
-An [ATLAS Mechanical Engineering](benchmarks.md#score-launch) submission omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork with the landing load reversed.
+An [ATLAS Mechanical Engineering](benchmarks.md#score-launch) submission omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork after reversing the side load and swapping vertical loads between the axle holes.
 
-A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but omitted both square cylinders. In [Terminal-Bench Science](benchmarks.md#score-bracket), four brackets passed the strength checks and still scored zero overall.
+A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but omitted both square cylinders. In [Terminal-Bench Science](benchmarks.md#score-bracket), all four brackets passed the strength checks. Two exceeded their mass limits, so the submission scored zero.
 
 [Explore 13 engineering tasks and their scoring rules →](benchmarks.md)
 
 ## Selected AI × CAE papers
 
-- [Vehicle body lightweighting](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The body lost 7.5 kg. In simulation, frontal intrusion fell by 1.9 mm and acceleration rose by 2.0 g. [Prediction and verification](cases.md#geely)
-- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, node position error reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
+- [Vehicle body lightweighting](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The new body weighed 7.5 kg less. In the frontal crash simulation, maximum firewall intrusion at the brake pedal fell by 1.9 mm. Peak acceleration at the base of the B-pillar rose by 2.0 g. [Prediction and verification](cases.md#geely)
+- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, the root mean square error in node position reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
 - [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) tracks drag along a vehicle. Engineers can locate steep increases, examine the local pressure and flow, and choose a surface to modify. [Compare 904 rims](rims.md)
 - [WingBench](https://arxiv.org/abs/2611.28418) (2026) limits how many flow simulations an agent can request. Each wing needs a lift-to-drag ratio at three Mach numbers. [Scoring](benchmarks.md#wingbench)
 
@@ -58,7 +58,7 @@ A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but om
 | Calculate wing loads and support deflection | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
 | Review an agent’s simulation | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
 | Select training data for a surrogate | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |
-| Test structural modeling skills | [Finite element tasks](benchmarks.md#cadworld) | [Run the Harbor example](harbor.md) |
+| Test structural analysis skills | [Finite element tasks](benchmarks.md#cadworld) | [Score a peak force calculation in Harbor](harbor.md) |
 | Connect AI to simulation software | [Agents and plugins](agents.md) | [Match software to files](tools.md) |
 
 ## Reading paths
@@ -69,7 +69,7 @@ A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but om
 
 <h3 id="how-do-you-validate-a-structural-prediction">Panel buckling and failure</h3>
 
-[COMAC’s panel](cases.md#comac) buckled at 1,264 kN and failed at 1,492 kN. The first slope change at gauge B-8 gives the reference buckling load of 1,264 kN. [Check the test conditions and measurements](data-procurement.md)
+In [COMAC’s compression test](cases.md#comac), gauge B-8 recorded the first slope change at 1,264 kN. This marks the onset of local buckling and provides the reference load for buckling predictions. The panel failed later at 1,492 kN. [Check the test conditions and measurements](data-procurement.md)
 
 ## Engineering blog
 

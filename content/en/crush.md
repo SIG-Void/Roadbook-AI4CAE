@@ -6,7 +6,9 @@ At 60 km/h, increasing the wall thickness from 2.0 to 2.5 mm raised the simulate
 
 ![Crushing force over time for two tube walls](../../assets/figures/force-en.svg "Interface force during the first 6 ms. The dots mark the peaks.")
 
-A crash box absorbs energy as it deforms. The area under the force–displacement curve gives the work done by the plate over that stroke. Designers can compare energy absorption at a common limit on peak force transmitted to the body. [Mazda’s crash box](mazda.md#crash)
+The horizontal axis above shows time. The area under each curve gives the contact impulse. To calculate work, use displacement on the horizontal axis. At constant plate speed, displacement equals speed times elapsed time. The area under the force–displacement curve gives the work done by the plate over that stroke.
+
+A crash box absorbs energy as it deforms. Designers can compare energy absorption at a common limit on peak force transmitted to the body. [Mazda’s crash box](mazda.md#crash) illustrates this comparison.
 
 ## Recover force from impulse
 
@@ -21,8 +23,12 @@ Divide each change in impulse by the elapsed time to obtain the average force fo
 
 ## Why keep the original time column?
 
-The first intervals last 10.0683 μs and 10.0808 μs respectively. Assuming a fixed 10 μs step changes the forces. Both peaks match `PCF_raw_kN` for `cb_t2p0_v060` and `cb_t2p5_v060` in [the case table](../../assets/examples/tubes/p366_48_all.csv).
+The first intervals last 10.0683 μs and 10.0808 μs respectively. Assuming a fixed 10 μs step changes the forces. Both peaks in the first 6 ms match `PCF_raw_kN` for `cb_t2p0_v060` and `cb_t2p5_v060` in [the case table](../../assets/examples/tubes/p366_48_all.csv).
 
-**The ranking reverses over the full records.** The 2.0 mm tube reached 878.12 kN after 199.83 mm of travel. The 2.5 mm tube reached 529.23 kN after 187.83 mm. Use the same stroke range to compare wall thicknesses.
+Both peaks occur in the first 100 mm of travel. The authors’ peak windows extend to about 105.62 and 113.77 mm respectively, as recorded in `L_W0_mm`.
+
+For the [4.0 mm tube at 110 km/h](training.md), the table gives a peak of 483.69 kN within the first 133.07 mm. The peak in the first 6 ms was 505.29 kN at 178.14 mm of travel.
+
+**The ranking reverses over the full simulation records.** The 2.0 mm tube reached 878.12 kN after 199.83 mm of travel. The 2.5 mm tube reached 529.23 kN after 187.83 mm. The simulations ended at different strokes. The 26.4% increase applies to the first 100 mm of travel for both tubes.
 
 [Check four values in Harbor](harbor.md) · [Train a model to predict the peak](training.md)

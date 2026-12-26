@@ -1,8 +1,8 @@
-An agent can rerun a FreeCAD analysis to check loads and displacements. For an OpenFOAM case, it can check boundary conditions, rerun the solver and extract flow rates. Some tools use the Model Context Protocol (MCP) to connect an AI client to engineering software.
+A simulation agent can use engineering software to change a case and read the results. In FreeCAD, it can change the loaded face and recalculate displacement. In OpenFOAM, it can adjust inlet conditions and calculate outlet flow. Some plugins make these operations available to AI clients through the Model Context Protocol (MCP).
 
 <h2 id="decisions">How agents use design rules</h2>
 
-In [Mazda and OpenAI’s crash can project](https://openai.com/index/mazda-openai-automotive-design-astra/), the team encoded design and simulation rules in a Codex skill. Astra changed the shape in Siemens NX and meshed it in HyperMesh. The simulated folding pattern informed the next revision.
+In [Mazda and OpenAI’s crash can project](https://openai.com/index/mazda-openai-automotive-design-astra/), the team wrote a Codex skill, a reusable set of design and simulation instructions for the agent. Astra changed the shape in Siemens NX and meshed it in HyperMesh. The simulated folding pattern informed the next revision.
 
 | Engineering question | Tools and evidence |
 | --- | --- |
@@ -20,11 +20,11 @@ In [Mazda and OpenAI’s crash can project](https://openai.com/index/mazda-opena
 
 ## Apply loads to a part
 
-- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — Save a copy of the project before you rerun the finite element analysis. The add-on clears previous results for the selected analysis. Start the add-on. Call `run_fem_analysis` to run CalculiX. Check the fixed faces, loaded faces, force magnitudes and directions in `applied_loads`. Then read the peak equivalent stress and displacement. In a native FreeCAD script, `ConstraintForce.Force = 1000` applies 1 N. Use `"1000 N"` for a 1,000 N load. The add-on requires units when creating or editing a force. Check existing projects separately. The cantilever example compares the response to a 100 N tip load with beam theory. [Tool reference](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [Cantilever example](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD load case in CADWorld](benchmarks.md#cadworld)
+- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — Save a copy of the project before you rerun the finite element analysis. The add-on clears previous results for the selected analysis. Start the add-on. Call `run_fem_analysis` to run CalculiX. Check the fixed faces, loaded faces, force magnitudes and directions in `applied_loads`. Then read the peak equivalent stress and displacement. The add-on requires units when creating or editing a force. Check the force values in existing projects carefully. In a native FreeCAD script, `ConstraintForce.Force = 1000` applies 1 N. Use `ConstraintForce.Force = "1000 N"` to apply 1,000 N. The cantilever example compares the response to a 100 N tip load with beam theory. [Tool reference](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [Cantilever example](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD load case in CADWorld](benchmarks.md#cadworld)
 
 - [AgentFEM MCP](https://github.com/haoming-luo/agentfem-mcp) — Install the AgentFEM runtime locally. Use `create_project` to start from a structural template. Inspect `case.py`. Check the inputs with `validate_project`, then run `submit_run`. Read the results and check status with `get_result_summary`. [Linear elasticity example](https://haoming-luo.github.io/agentfem/examples/ai_assisted_fem/)
 
-- [mcp-fea](https://github.com/benchwire/mcp-fea) — Use `inspect_geometry` to identify mounting faces on a STEP model. It lists face IDs, centers and normals. Supply the material and constraints for a static or modal study. Inspect deflection, stress or natural frequencies. The deployment guide uses Modal cloud computing. Check permission to upload the model first. [Validation and limits](https://github.com/benchwire/mcp-fea/blob/main/docs/validation.md)
+- [mcp-fea](https://github.com/benchwire/mcp-fea) — Use `inspect_geometry` to identify mounting faces on a STEP model. It lists face IDs, centers and normals. Specify the material and constraints for a modal analysis to calculate natural frequencies. For deflection and stress under a static load, specify the load and run a linear static analysis. The deployment guide uses Modal cloud computing. Check permission to upload the model first. [Validation and limits](https://github.com/benchwire/mcp-fea/blob/main/docs/validation.md)
 
 ## Set up and check OpenFOAM cases
 

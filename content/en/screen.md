@@ -8,7 +8,7 @@ Each bar represents one design. The slider sets how many designs each model sele
 
 <h2 id="error">How close are the predictions to CFD?</h2>
 
-Both models predict Cd from 16 shape parameters using a fixed reference area of 2.17 m². For each design, the table shows the predicted and simulated values and their ranks among all 50 designs.
+Both models predict Cd from 16 shape parameters. Select a design to compare both predictions with CFD. All three use a reference area of 2.17 m². Rank 1 indicates the lowest Cd for that method.
 
 <div data-lesson="screen" data-part="prediction"></div>
 
@@ -38,23 +38,25 @@ A **surrogate model** uses previous simulations to estimate performance for new 
 - **Five-nearest-neighbor regression (KNN)** finds the five closest training designs by Euclidean distance across 16 standardized parameters. The prediction is their mean Cd.
 - **Kernel ridge regression** measures similarity to all 400 training designs using a Gaussian kernel. Training fits weights to the known Cd values. The prediction is the weighted sum of similarities plus the mean Cd of the training set.
 
-To locate a drag increase on the nose, examine the local pressure and wall shear stress. The [surface file](https://huggingface.co/datasets/neashton/drivaerml) `boundary_472.vtp` contains values on the car body. The volume mesh and flow field around the car are in `volume_472.vtu`. To reconstruct the file, concatenate `.00.part` and `.01.part` in that order, about 45.3 GB in total.
+Both models predict one Cd for the whole car. To locate a drag increase, compare surface pressure and wall shear stress for two designs under the same conditions. The [surface file](https://huggingface.co/datasets/neashton/drivaerml) `boundary_472.vtp` contains values on the car body. The volume mesh and flow field around the car are in `volume_472.vtu`. To reconstruct the file, concatenate `.00.part` and `.01.part` in that order, about 45.3 GB in total.
 
-Predicting values at these locations requires different training targets and metrics from predicting a single Cd. [Follow one node from coordinates to results](guide.md#node)
+The tables and split definitions in the download are sufficient to reproduce the drag predictions. Training a model to predict surface pressure also requires local reference values. The [bar example](guide.md#handoff) compares training targets for a single value and a full field.
 
 <h2 id="test">Reproduce the screening experiment</h2>
 
 <p><a href="../../assets/examples/drag-screen.zip" download>Download the public data, training code and predictions for all 50 designs ↓</a></p>
 
-Extract the archive and open the `drag-screen` directory. Install NumPy and run `python3 train.py`. The script uses the [DrivAerML full split](https://huggingface.co/datasets/neashton/drivaerml/tree/5d448b209bf654503c64ce7261c34fa125f46392) with 400 training, 34 validation and 50 test cases. The input columns describe [changes to the baseline shape](https://arxiv.org/html/2408.11969v1#Sx3.F2). Run IDs only link records across files.
+Extract the archive and open the `drag-screen` directory. Use Python 3.9 or later. Install NumPy and run `python3 train.py`. The script regenerates `predictions.csv` in that directory. The script uses the [DrivAerML full split](https://huggingface.co/datasets/neashton/drivaerml/tree/5d448b209bf654503c64ce7261c34fa125f46392) with 400 training, 34 validation and 50 test cases. The input columns describe [changes to the baseline shape](https://arxiv.org/html/2408.11969v1#Sx3.F2). Run IDs only link records across files.
 
 The script matches shape parameters from `geo_parameters_all.csv` with CFD values from `force_mom_constref_all.csv` by design ID. For design 472, all 16 values match the individual file `geo_parameters_472.csv`.
 
-The training inputs form a 400 × 16 table, one row per design. In the first column, `Vehicle_Length`, the value 154.044 for design 472 describes a change from the baseline length. The training mean is about 51.534 and the standard deviation is about 116.233. The standardized value is **(154.044 − 51.534) / 116.233 ≈ 0.882**. Each of the other 15 columns uses its own training mean and standard deviation.
+After excluding the ID, the training inputs form a 400 × 16 table. The first feature, `Vehicle_Length`, measures a change from the baseline length. Across the 400 training designs, its mean is about 51.534 and its standard deviation is about 116.233.
+
+Design 472 belongs to the test set. Its raw value for `Vehicle_Length` is 154.044. Standardizing with the training statistics gives **(154.044 − 51.534) / 116.233 ≈ 0.882**. Each of the other 15 columns uses its own training mean and standard deviation.
 
 The script compares 42 kernel ridge configurations on the validation set. A kernel width of 16 and a regularization coefficient of 0.0001 give the lowest mean absolute error. The test set measures prediction error and shortlist quality.
 
-Sort `predictions.csv` by each model’s prediction to verify the shortlists.
+In `predictions.csv`, `reference` is the CFD value. Sort by `knn` or `krr` in ascending order to verify each shortlist.
 
 | Shortlist size | Five nearest neighbors | Kernel ridge |
 | --- | --- | --- |

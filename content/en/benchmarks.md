@@ -32,7 +32,7 @@ The full benchmark contains 50 tasks. Handshake [released ten tasks](https://hug
 
 <h3 id="atlas-meche-launch-structural-response">03 · Telescope support reactions during launch</h3>
 
-The [static analysis task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) includes `launch-structural-response_input.zip`. It contains a five-part STEP assembly and material data for aluminum and copper. Fix all four feet. Include the 1 kg secondary mirror and the 5 kg camera and sensor package.
+The [static analysis task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) includes `launch-structural-response_input.zip`. It contains a five-part STEP assembly and material data for aluminum and copper. Fix all four feet. Add a 1 kg secondary mirror and a 5 kg camera and sensor assembly to the structural mass.
 
 Submit a PDF describing the constraints and mesh quality. Tabulate the stress and equivalent strain extrema, maximum displacement and their locations. The 31 criteria have a total weight of 163. The target for maximum resultant displacement is 0.000091 m with a tolerance of ±2%. Its magnitude and location earn separate credit.
 
@@ -83,7 +83,7 @@ The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612
 <details class="run-trace" id="score-fork">
 <summary>Reversed side loads and the mass efficiency score</summary>
 <p>Open the <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/environment/nose_wheel_fork">STEP files and load table</a>. Compare both LC3 rows in <code>loads.csv</code> with <code>hv_side_right</code> in the <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/requirements.json#L463-L519">held-out cases</a>. The two bores exchange Z loads, keeping their sum at 4,854.30 N. Both Y loads reverse, changing their sum from −3,398 N to +3,398 N.</p>
-<p>The verifier repeats all four visible cases at 1.10 times the load. Reversing the side and steering loads adds two more cases, for ten in total. <a href="https://arxiv.org/html/2612.06015v1/fig_workspace.png">Figure 11(g–h)</a> shows the Gemini design and verdict. The <a href="https://github.com/cadagentbench/cadagentbench/blob/8a327bfb4a78d666751ab00a1a80aa91d150df62/cadagentbench/guardrail.py#L204-L227">scoring code</a> awards zero if any required check fails. The design passed, so the <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/reference.json">reference mass</a> gives <strong>1,505.863 ÷ 587.5 ≈ 2.56</strong>.</p>
+<p>The verifier repeats each visible case with a 10% load increase. Reversing the side and steering loads adds two more cases. That gives four visible and six held-out cases. <a href="https://arxiv.org/html/2612.06015v1/fig_workspace.png">Figure 11(g–h)</a> shows the Gemini design and verdict. The <a href="https://github.com/cadagentbench/cadagentbench/blob/8a327bfb4a78d666751ab00a1a80aa91d150df62/cadagentbench/guardrail.py#L204-L227">scoring code</a> awards zero if any required check fails. The design passed, so the <a href="https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork/tests/reference.json">reference mass</a> gives <strong>1,505.863 ÷ 587.5 ≈ 2.56</strong>.</p>
 <p>The public task supplies the inputs and verifier. Recomputing stresses requires the <code>submission.py</code> file from the Gemini run. The public archive omits that submission.</p>
 </details>
 
@@ -121,7 +121,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 <h2 id="constitutive">Terminal-Bench Science · Materials, damage and structural design</h2>
 
-The [August 2026 release, v0.1.0](https://github.com/harbor-framework/terminal-bench-science/releases/tag/v0.1.0), contains the first two tasks. The last two come from a [later development revision](https://github.com/harbor-framework/terminal-bench-science/tree/fc419feb6495613b40b4b8c7049ab93ca58087e0/tasks/engineering-sciences/mechanical-engineering).
+The [August 2026 release, v0.1.0](https://github.com/harbor-framework/terminal-bench-science/releases/tag/v0.1.0), includes the material and damage localization tasks. The bracket and welded cylinder tasks come from a [later development revision](https://github.com/harbor-framework/terminal-bench-science/tree/fc419feb6495613b40b4b8c7049ab93ca58087e0/tasks/engineering-sciences/mechanical-engineering).
 
 <h3 id="inelastic-constitutive-discovery">Stress prediction under new loading histories</h3>
 
@@ -129,7 +129,7 @@ The [constitutive task](https://github.com/harbor-framework/terminal-bench-scien
 
 | File | Requirement |
 | --- | --- |
-| `mechanisms.json` | At least 49 correct decisions out of 54. |
+| `mechanisms.json` | Check all three mechanisms for each of 18 materials. At least 49 of the 54 decisions must be correct. |
 | `predictions.csv` | At least 62 of 72 predicted curves meet their individual error limits. |
 
 The [verifier](https://github.com/harbor-framework/terminal-bench-science/blob/f81afac4f11048e77a15dfc8fb1dbfb897fea0ce/tasks/engineering-sciences/mechanical-engineering/inelastic-constitutive-discovery/tests/test_outputs.py) divides each curve’s root mean square error by its maximum absolute reference stress. It checks the file formats, finite values, initial stress and net work. All four tests must pass for a score of **1**.
@@ -202,7 +202,7 @@ The authors document [43 buckling failures](https://huggingface.co/datasets/Cond
 
 [Table 1](https://arxiv.org/html/2512.07847v2#Sx2.T1) and [Table 11](https://arxiv.org/html/2512.07847v2#Ax1.T11) compare two sets of AB-UPT weights on 1,154 test shapes. The original authors’ weights give a relative L2 error of **0.1358**. The CarBench team’s retrained model gives **0.1539**. This metric measures pressure error across the field. Lower values indicate closer agreement. [Evaluation code and checkpoint notes](https://github.com/Mohamedelrefaie/CarBench)
 
-**Train on two body styles and predict pressure on a third.** In the [first three rows of Table 2](https://arxiv.org/html/2512.07847v2#Sx2.T2), the authors use 80% of the shapes from two styles for training. They use 20% for validation. They reserve the entire third style for testing and apply both models directly, without fine-tuning. The last two columns give the relative L2 error in surface pressure.
+**The models train on two body styles and predict pressure on a third.** In the [first three rows of Table 2](https://arxiv.org/html/2512.07847v2#Sx2.T2), the authors use 80% of the shapes from two styles for training. They use 20% for validation. They reserve the entire third style for testing and apply both models directly, without fine-tuning. The last two columns give the relative L2 error in surface pressure.
 
 | Training styles | Test style | Training shapes | Test shapes | Transolver | Transolver++ |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -210,7 +210,9 @@ The authors document [43 buckling failures](https://huggingface.co/datasets/Cond
 | Estateback and fastback | Notchback | 5,374 | 1,403 | 0.1725 | 0.1729 |
 | Estateback and notchback | Fastback | 2,231 | 5,332 | 0.4894 | 0.4988 |
 
-For estatebacks, the lower error makes Transolver++ a suitable baseline. For notchbacks, the difference is only 0.0004. Compare inference times on the same hardware. For fastbacks, both errors approach 0.5 and the training set is the smallest. To isolate the effect of body style, repeat the comparison with equal training set sizes.
+On estatebacks, Transolver++ has 0.0209 less error than Transolver. On notchbacks, Transolver has 0.0004 less error. If speed also matters, compare inference times on the same hardware.
+
+Both errors approach 0.5 on fastbacks. That test used 2,231 training shapes, compared with over 5,000 in each of the other two tests. Isolating the effect of body style requires equal training set sizes.
 
 <h2 id="aerozoo">AeroZoo · Effect of boundary conditions on velocity error</h2>
 
@@ -232,15 +234,17 @@ In [Tables 5 and 7](https://arxiv.org/html/2611.04571v1#S5.T5), AB-UPT has a mea
 
 <h2 id="wingbench">WingBench · Wing optimization with a fixed CFD budget</h2>
 
-**The goal is to increase the lift-to-drag ratio at a specified lift coefficient.** Agents adjust 38 wing parameters. Each episode allows up to 4,096 surrogate evaluations and 32 online CFD queries. Failed mesh or solver attempts consume queries.
+**The goal is to increase the lift-to-drag ratio at a specified lift coefficient.** Agents adjust 38 wing parameters. Each run allows up to 4,096 surrogate evaluations and 32 online computational fluid dynamics (CFD) queries. A mesh or solver failure still consumes a query.
 
-The evaluator tests each wing at Mach 0.7853, 0.8195, and 0.8530. All three results must pass. The score is the geometric mean of the three lift-to-drag ratios. Compare the fraction of valid recommendations and the mean score among valid designs. [Table 5](https://arxiv.org/html/2611.28418v2#S6.T5) compares the three methods after four queries. At a target lift coefficient of 0.66, open-ended research delivered all ten designs. [Scoring protocol](https://arxiv.org/html/2611.28418v2) · [Replay](https://davidxia3.github.io/wingbench/) · [Code and records](https://github.com/davidxia3/wingbench)
+Each query submits one wing. The evaluator checks results at Mach 0.7853, 0.8195 and 0.8530. If all three pass, the wing scores the geometric mean of its three lift-to-drag ratios.
 
-**Mesh generation failed on the third A065 query, leaving that design without a score.** After four queries, the recommended design scored **25.34** in A065. At the same lift coefficient, the average across the ten recommendations was **27.83**.
+[Table 5](https://arxiv.org/html/2611.28418v2#S6.T5) compares three methods after four queries. It reports the fraction of valid recommendations and the mean score of those recommendations. At a target lift coefficient of 0.66, open-ended research returned valid designs in all ten runs. Their mean score was **27.83**. [Scoring protocol](https://arxiv.org/html/2611.28418v2) · [Replay](https://davidxia3.github.io/wingbench/) · [Code and records](https://github.com/davidxia3/wingbench)
 
-The authors chose A065 for its large gain. Queries 5 to 32 belong to the extended study. The agent obtained 26 valid results from 32 queries. The first design scored **23.97** and the last scored **31.70**.
+**A065 was one of those ten runs.** The first query scored **23.97**. Mesh generation failed on query 3. After query 4, the recommended design scored **25.34**.
 
-<a href="../../assets/examples/wingbench.zip" download>Download A065 wing parameters, flight conditions and scoring script ↓</a>. Open the `wingbench` directory and run `python3 replay.py`. Each row shows the score, the best score so far and the solver status.
+The authors chose A065 to illustrate a large gain in the extended study. The extension covered queries 5 through 32. Query 32 scored **31.70**. The 32 queries covered 31 distinct geometries and yielded 26 scores. The six remaining queries had one mesh failure, three timeouts and two inconclusive results due to infrastructure issues.
+
+<a href="../../assets/examples/wingbench.zip" download>Download A065 wing parameters, flight conditions and scoring script ↓</a>. Open the `wingbench` directory and run `python3 replay.py`. The script recomputes scores from the recorded lift and drag coefficients. In `results.csv`, `score` gives the query score or remains blank for an unscored query. The `best_so_far` column tracks the highest score to date. The `reason` column records solver status.
 
 <h2 id="hiliftaeroml">HiLiftAeroML · Surface pressure prediction near stall</h2>
 
@@ -252,7 +256,7 @@ The authors chose A065 for its large gain. Queries 5 to 32 belong to the extende
 
 **The 100 tasks test execution, numerical quality, and requested quantities.** After the solver finishes, checks cover stability and agreement with reference values for quantities such as flow rate or bubble geometry. Acceptance requires all three checks.
 
-[Table 1 of the EasyFoam paper](https://arxiv.org/html/2611.14525v1#S4.T1) uses DeepSeek-V4-Flash and OpenFOAM Foundation v13. Each count covers all 100 tasks. The first three counts measure separate checks. EasyFoam uses its initial skill library.
+[Table 1 of the EasyFoam paper](https://arxiv.org/html/2611.14525v1#S4.T1) uses DeepSeek-V4-Flash and OpenFOAM Foundation v13. Each column counts tasks out of 100. With its initial skill library, EasyFoam met the physical targets on seven tasks. Six of those also passed execution and numerical checks.
 
 | Agent | Completed | Numerically sound | Requested quantities passed | Passed all |
 | --- | ---: | ---: | ---: | ---: |
