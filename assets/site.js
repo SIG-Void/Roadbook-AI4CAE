@@ -268,3 +268,25 @@ if (!zh && location.hash) {
 }
 updateAlternateLink();
 window.addEventListener("hashchange", updateAlternateLink);
+
+// Cumulative [designs selected, vehicle targets retained] for each tied group.
+// Regenerate with rims.py --curve using the table linked in the article.
+const rimSelection = document.getElementById("rim-selection");
+if (rimSelection) {
+  const curve = [[1,0],[2,1],[3,2],[4,3],[5,3],[8,6],[9,7],[10,8],[11,9],[12,10],[13,10],[16,13],[19,14],[26,17],[28,17],[34,17],[40,19],[50,23],[56,27],[64,30],[71,32],[84,36],[97,39],[104,40],[113,41],[132,43],[148,48],[164,52],[174,56],[196,59],[215,63],[234,68],[251,71],[276,74],[295,78],[319,80],[343,81],[362,82],[376,83],[397,85],[424,90],[435,91],[451,91],[467,91],[480,91],[497,91],[510,91],[527,92],[538,92],[550,92],[568,92],[577,92],[585,92],[589,92],[597,92],[612,92],[618,92],[632,92],[642,92],[658,92],[670,92],[678,92],[687,92],[698,92],[701,92],[711,92],[724,92],[736,92],[746,92],[758,92],[763,92],[768,92],[772,92],[778,92],[782,92],[797,92],[809,92],[821,92],[825,92],[828,92],[838,92],[844,92],[850,92],[859,92],[862,92],[865,92],[868,92],[873,92],[877,92],[885,92],[887,92],[890,92],[893,92],[894,92],[895,92],[896,92],[897,92],[899,92],[901,92],[902,92],[903,92],[904,92]];
+  const slider = rimSelection.querySelector("input");
+  const bar = rimSelection.querySelector(".rim-bar");
+  const targetCount = curve[curve.length - 1][1];
+  function drawSelection() {
+    const rank = Number(slider.value);
+    const [selected, hits] = curve.find(([count]) => count >= rank);
+    rimSelection.querySelector("output").value = zh ? `第 ${rank} 名` : `#${rank}`;
+    bar.style.setProperty("--share", (100 * hits / targetCount) + "%");
+    rimSelection.querySelector(".rim-counts").textContent = zh
+      ? `入选 ${selected} 款，覆盖整车名单中的 ${hits} 款，漏掉 ${targetCount - hits} 款。`
+      : `${selected} selected. ${hits} of ${targetCount} targets retained. ${targetCount - hits} missed.`;
+  }
+  slider.addEventListener("input", drawSelection);
+  drawSelection();
+  rimSelection.hidden = false;
+}
