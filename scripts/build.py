@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from harbor_example import load_example
+from lessons import read_bar, read_screen
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +55,7 @@ class Page:
 DATASETS = ("数据集", "Datasets")
 PAGES = [
     Page("home", "", "Overview", "Roadbook AI4CAE", "Roadbook AI4CAE"),
+    Page("guide", "guide", "Overview", "从一根铝杆读懂仿真文件", "Reading simulation files with a tensile bar", "仿真文件入门", "Simulation files"),
     Page("papers", "research/papers", "AI Model", "论文精选", "Selected papers"),
     Page("benchmarks", "research/benchmarks", "AI Model", "评测基准", "Benchmarks"),
     Page("data", "research/datasets", "AI Model", "开源与公开数据集", "Open and public datasets", subsection=DATASETS),
@@ -71,6 +73,7 @@ PAGES = [
     Page("race", "blog/aero-balance", "Field Notes", "升阻比几乎一样，前轴分到多少下压力？", "Similar lift-to-drag ratios. What share of downforce reaches the front axle?", "计算赛车气动平衡", "Check aerodynamic balance"),
     Page("wing", "blog/wing", "Field Notes", "翼型升阻比提高了，换成三维机翼还要算什么？", "What changes when an airfoil becomes a wing?", "从翼型到机翼", "From airfoil to wing"),
     Page("mazda", "blog/mazda-openai", "Field Notes", "车头气流改善了，整车阻力为什么反而增加？", "Why did better flow at the nose increase total drag?", "马自达与 OpenAI", "Mazda and OpenAI"),
+    Page("screen", "blog/drag-screening", "Field Notes", "50 个车形，先复算哪两个？", "Which two of 50 car designs should we simulate first?", "风阻预测与筛选", "Screen cars by drag"),
     Page("rims", "blog/rim-drag", "Field Notes", "车轮区域阻力最低的轮辋，整车阻力也最低吗？", "Does the rim with the lowest wheel drag also minimize vehicle drag?", "轮辋与整车风阻", "Rims and vehicle drag"),
     Page("limits", "blog/extrapolation", "Field Notes", "只用薄壁管训练，能预测更厚的管子吗？", "Can a model trained on thin tubes predict thicker ones?", "测试新工况", "Test new conditions"),
     Page("about", "about", "Community", "贡献与合作", "Contribute and collaborate"),
@@ -255,6 +258,13 @@ def read_page(page, lang, figure_versions):
             profile["id"] = "sample-" + profile["data-code"]
             search.append({"label": profile["data-name"] + (" · 样本" if lang == "zh" else " · Sample"),
                            "text": profile.dl.get_text(" ", strip=True), "anchor": profile["id"]})
+    # Expand the interactive examples after indexing so raw arrays stay out of search.
+    for slot in doc.select("[data-lesson]"):
+        key = slot["data-lesson"]
+        sample = ROOT / "assets/examples"
+        facts = read_bar(sample / "bar") if key == "bar" else read_screen(sample / "drag-screen")
+        widget = ENV.get_template(key + ".html").render(zh=lang == "zh", part=slot.get("data-part", key), **facts)
+        slot.replace_with(BeautifulSoup(widget, "html.parser"))
     views = {v["id"] for v in doc.select(".field[id], .field input[id]")}
     return dict(body=str(doc), view_ids=views, headings=headings, count=count, description=description, intro_html=intro_html,
                 search=search, resource_sources=resource_sources)

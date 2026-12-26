@@ -19,6 +19,8 @@ Mazda simulated the unsteady flow around the entire vehicle in STAR-CCM+. The pr
 
 ![Mean drag error for direct prediction and two training sets](../../assets/figures/drag-en.svg "Mean drag prediction error relative to DrivAerML simulations.")
 
+**The 0.95% figure measures prediction error. The 8% figure estimates drag reduction against a baseline.** OpenAI did not specify the full averaging formula. A [separate experiment with 50 cars](screen.md#error) provides each design’s inputs, predictions and simulation values for calculating mean absolute percentage error.
+
 <h2 id="crash">Energy absorption and peak force in a crash box</h2>
 
 A crash box behind the bumper folds on impact. Mazda wanted to absorb more energy while limiting peak force on the vehicle. Astra reshaped a rectangular blank in Siemens NX and created the mesh in HyperMesh. The simulated folds guided each revision.

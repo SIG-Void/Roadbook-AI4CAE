@@ -1,4 +1,4 @@
-Identify the software from the solver inputs, run scripts and results. Before rerunning a case, match the original software version, units and boundary conditions.
+Identify the software from the solver inputs, run scripts and results. Before rerunning a case, match the original software version, units and boundary conditions. [Read .inp, .dat, .vtu and .vtp files for the same bar](guide.md#node)
 
 ## Geometry and meshing
 

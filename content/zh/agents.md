@@ -1,5 +1,13 @@
 智能体重跑 FreeCAD 有限元分析时，可从求解记录中核对载荷和位移。在 OpenFOAM 中，智能体可以检查边界条件、重跑算例并提取流量。部分工具通过模型上下文协议（MCP）连接 AI 客户端和工程软件。
 
+<h2 id="decisions">谁决定下一步改哪里</h2>
+
+马自达的吸能盒项目中，团队把设计和仿真规则写进 Codex Skill。Astra 调用 Siemens NX 改形，用 HyperMesh 划分网格，再根据碰撞仿真里的折叠形态修改下一版。[工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)
+
+设计规则能说明哪些安装点要保留、该检查哪些载荷。知识库可以按材料和工况查找历史方案。要给新设计报出一个阻力系数，代理模型可以根据已有数据估算，求解器则按设定的物理模型计算。工程师决定哪些方案值得复算，以及能否接受结果。[比较两种选型方法](screen.md#budget) · [核对求解设置](guide.md#solver)
+
+评测智能体能否配置算例时，可以给它[铝杆的输入文件](guide.md#node)，要求把总拉力加倍，提交修改后的输入和计算结果。检查右端四个节点是否各受 3,500 N，再复算左端合反力和右端位移。这样能分清错误发生在载荷设置、求解还是结果提取。
+
 ## 在零件上施加载荷
 
 - [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — 重跑有限元分析前，先保存工程副本。插件会清除所选分析的旧结果。启动插件后，用 `run_fem_analysis` 调用 CalculiX。检查返回的 `applied_loads`，核对固定面、受力面、力的大小和方向，再读最大等效应力和位移。例如，在 FreeCAD 原生脚本中写 `ConstraintForce.Force = 1000`，实际载荷为 1 N。要施加 1,000 N，请写 `"1000 N"`。插件的创建和编辑接口要求显式单位，已有工程仍需核对。悬臂梁示例将 100 N 端部载荷下的计算结果与梁理论对照。 [接口说明](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [悬臂梁示例](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD 受力分析评测](benchmarks.md#cadworld)

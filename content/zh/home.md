@@ -1,4 +1,4 @@
-[吉利](cases.md#geely)用神经网络筛选车身板厚，[商飞](cases.md#comac)用压缩试验验证壁板的屈曲载荷。<br>[车架碰撞](workflow.md#impact) · [翼型流场](wing.md#airfoil) · [翼盒应力](wing.md#wingbox) · [预测误差](training.md#comparison)
+[吉利](cases.md#geely)用神经网络筛选车身板厚，[商飞](cases.md#comac)用压缩试验验证壁板的屈曲载荷。<br><span class="quick-examples">[仿真文件入门](guide.md) · [风阻筛选实验](screen.md) · [车架碰撞](workflow.md#impact) · [翼型流场](wing.md#airfoil) · [翼盒应力](wing.md#wingbox) · [预测误差](training.md#comparison)</span>
 
 <h2 id="downloads">模型作答记录与工程算例下载</h2>
 
@@ -13,20 +13,28 @@
 </section>
 <section>
 <h3><a href="wing.md">空气动力学 · 机翼与赛车</a></h3>
-<p><a href="benchmarks.md#wingbench">WingBench A065</a> 记录了 32 次机翼设计的得分。赛车算例根据两支中国车队的前轴下压力占比，计算前后轴各自的等效 CLA。</p>
+<p><a href="benchmarks.md#wingbench">WingBench A065</a> 记录了 32 次机翼设计的得分。用两支中国车队公布的整车 CLA 和前轴下压力占比，计算前后轴各自的等效 CLA。</p>
 <ul>
 <li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 作答记录与逐次得分 ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 原始风洞数据与计算脚本 ↓</a></li>
 <li><a href="../../assets/examples/racing.zip" download>赛车气动数据、脚本与结果 ↓</a></li>
 </ul>
 </section>
+<section>
+<h3><a href="guide.md#node">结构力学 · 铝杆拉伸</a></h3>
+<p>从输入文件找到节点 11，核对受力后的位移。把拉力加倍，再用 CalculiX 复算。</p>
+<ul><li><a href="../../assets/examples/bar.zip" download>输入文件、求解结果与网格导出脚本 ↓</a></li></ul>
+</section>
+<section>
+<h3><a href="screen.md#budget">汽车气动 · 风阻筛选</a></h3>
+<p>给两种模型相同的复算名额，比较它们从 50 个车形中选出的方案。</p>
+<ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML 数据表、训练脚本与预测结果 ↓</a></li></ul>
+</section>
 </div>
 
 ## AI × CAE 评测精选
 
 [ATLAS Mechanical Engineering](benchmarks.md#score-launch) 的一次作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 把着地载荷换到前轮叉另一侧，复查同一件设计。
-
-[CFDLLMBench V2](benchmarks.md#score-wake) 有一份解答满足网格数量限制，却漏掉了流场中的两根方柱。[Terminal-Bench Science](benchmarks.md#score-bracket) 有四件支架都通过了强度检查，整题仍得零分。
 
 [CFDLLMBench V2](benchmarks.md#score-wake) 有一份解答满足网格数量限制，却漏掉了流场中的两根方柱。[Terminal-Bench Science](benchmarks.md#score-bracket) 有四件支架都通过了强度检查，整题仍得零分。
 
@@ -45,6 +53,8 @@
 
 | 工程任务 | 方法 | 算例与工具 |
 | --- | --- | --- |
+| 读懂一套仿真文件 | [输入、网格与物理场](guide.md#mesh) | [追踪节点 11](guide.md#node) |
+| 用代理模型筛选车形 | [风阻预测误差](screen.md#error) | [给 50 个车形分配复算名额](screen.md#budget) |
 | 换装尾翼，计算气动力和支架变形 | [CAE 仿真流程](workflow.md) | [比较两辆赛车的气动平衡](race.md) |
 | 验收智能体提交的仿真结果 | [OpenFOAM 的三项验收](benchmarks.md#extfoambench) | [检查求解设置和交付文件](design-review.md) |
 | 为代理模型选择训练数据 | [公开数据集](data.md)与[模型权重](models.md) | [用 CPU 训练一个方管模型](training.md) |

@@ -1,5 +1,13 @@
 An agent can rerun a FreeCAD analysis to check loads and displacements. For an OpenFOAM case, it can check boundary conditions, rerun the solver and extract flow rates. Some tools use the Model Context Protocol (MCP) to connect an AI client to engineering software.
 
+<h2 id="decisions">Choosing the next design change</h2>
+
+On Mazda’s crash can project, the team encoded design and simulation guidance in Codex skills. Astra changed geometry in Siemens NX, meshed it in HyperMesh and used the simulated folds to guide its next revision. [Engineering record](https://openai.com/index/mazda-openai-automotive-design-astra/)
+
+Rules specify which mounts to preserve and which loads to check. A knowledge base can retrieve comparable cases by material and operating condition. For a new car, a surrogate can estimate drag from existing data. A solver calculates it under a specified physical model. Engineers decide what to simulate and which results to accept. [Compare two selection methods](screen.md#budget) · [Check solver inputs](guide.md#solver)
+
+To test case setup, give the agent the [bar input file](guide.md#node). Ask it to double the total tensile load and submit the revised file and results. Check that each right-end node carries 3,500 N. Recalculate the left reaction and the right-end displacement to locate errors in setup, solving or extraction.
+
 ## Apply loads to a part
 
 - [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — Save a copy of the project before you rerun the finite element analysis. The add-on clears previous results for the selected analysis. Start the add-on. Call `run_fem_analysis` to run CalculiX. Check the fixed faces, loaded faces, force magnitudes and directions in `applied_loads`. Then read the peak equivalent stress and displacement. In a native FreeCAD script, `ConstraintForce.Force = 1000` applies 1 N. Use `"1000 N"` for a 1,000 N load. The add-on requires units when creating or editing a force. Check existing projects separately. The cantilever example compares the response to a 100 N tip load with beam theory. [Tool reference](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [Cantilever example](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD load case in CADWorld](benchmarks.md#cadworld)

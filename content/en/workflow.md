@@ -2,6 +2,18 @@ After a rear wing change, aerodynamicists calculate drag and downforce on the ca
 
 ![Wing loads and deflection of the support at its mount](../../assets/figures/load-en.svg "The sketch shows the vertical load component. It transfers to O as force F and moment M. Dashes mark the original position. Displacement δ is exaggerated.")
 
+<h2 id="teams">Three engineering roles for one rear wing</h2>
+
+Aerodynamics is a branch of fluid mechanics. Aerodynamicists calculate forces from the air. Structural engineers check deformation under those forces. Vehicle dynamics engineers assess how changes in axle loads affect handling.
+
+| Role | Calculation | Handoff |
+| --- | --- | --- |
+| Aerodynamics | Solve the flow around the vehicle with tools such as OpenFOAM | Supply pressures or mounting loads to structures. Send axle forces across speeds and attitudes to vehicle dynamics. |
+| Structures | Model the supports, bolts and mounts in a finite element solver such as CalculiX | Report hole stresses, deflection and clearance to the designer. |
+| Vehicle dynamics | Apply axle forces to a vehicle model with tires and suspension | Compare steering response and tire loads. Identify body attitudes for aerodynamic checks. |
+
+Two wings can produce equal downforce with different front axle shares. [Calculate the split from two Chinese teams’ data](race.md). The support analysis also needs the location and direction of each load. [Trace a load into a solver input file](guide.md#solver)
+
 ## Define the load cases
 
 Consider two mounting heights. Keep the profile and installation angle fixed. Record speed, yaw, ride height and wheel rotation. Give straight driving and cornering separate cases. Run both designs under each condition.

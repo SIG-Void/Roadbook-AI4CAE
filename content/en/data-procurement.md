@@ -1,4 +1,4 @@
-Select one metric in the results table. Use the case ID to locate the geometry, solver inputs and raw outputs. Recalculate the metric from the outputs and check its value and units.
+Select one metric in the results table. Use the case ID to locate the geometry, solver inputs and raw outputs. Recalculate the metric from the outputs and check its value and units. [Match one node across four files](guide.md#node)
 
 <h2 id="what-can-the-available-files-support">Files and checks by application</h2>
 

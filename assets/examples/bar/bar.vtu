@@ -1,0 +1,76 @@
+<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <UnstructuredGrid>
+    <Piece NumberOfPoints="12" NumberOfCells="2">
+      <PointData Vectors="U">
+        <DataArray type="Int32" Name="NodeID" NumberOfComponents="1" format="ascii">
+          1
+          2
+          3
+          4
+          5
+          6
+          7
+          8
+          9
+          10
+          11
+          12
+        </DataArray>
+        <DataArray type="Float64" Name="U" NumberOfComponents="3" format="ascii">
+          0 0 0
+          0 -0.003 0
+          0 -0.003 -0.003
+          0 0 -0.003
+          0.05 0 0
+          0.05 -0.003 0
+          0.05 -0.003 -0.003
+          0.05 0 -0.003
+          0.1 0 0
+          0.1 -0.003 0
+          0.1 -0.003 -0.003
+          0.1 0 -0.003
+        </DataArray>
+      </PointData>
+      <CellData Scalars="Sxx">
+        <DataArray type="Int32" Name="ElementID" NumberOfComponents="1" format="ascii">
+          1
+          2
+        </DataArray>
+        <DataArray type="Float64" Name="Sxx" NumberOfComponents="1" format="ascii">
+          70
+          70
+        </DataArray>
+      </CellData>
+      <Points>
+        <DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">
+          0 0 0
+          0 10 0
+          0 10 10
+          0 0 10
+          50 0 0
+          50 10 0
+          50 10 10
+          50 0 10
+          100 0 0
+          100 10 0
+          100 10 10
+          100 0 10
+        </DataArray>
+      </Points>
+      <Cells>
+        <DataArray type="Int32" Name="connectivity" NumberOfComponents="1" format="ascii">
+          0 1 2 3 4 5 6 7
+          4 5 6 7 8 9 10 11
+        </DataArray>
+        <DataArray type="Int32" Name="offsets" NumberOfComponents="1" format="ascii">
+          8
+          16
+        </DataArray>
+        <DataArray type="UInt8" Name="types" NumberOfComponents="1" format="ascii">
+          12
+          12
+        </DataArray>
+      </Cells>
+    </Piece>
+  </UnstructuredGrid>
+</VTKFile>

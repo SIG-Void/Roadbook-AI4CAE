@@ -1,4 +1,4 @@
-A linear model trained on 24 runs predicts peak crush force from wall thickness and platen speed. Mean absolute error reaches 3.17 kN for thicker walls and 23.21 kN at higher speeds.
+A linear model trained on 24 runs predicts peak crush force from wall thickness and platen speed. Mean absolute error reaches 3.17 kN for thicker walls and 23.21 kN at higher speeds. [Compare prediction errors and shortlists for 50 car shapes](screen.md)
 
 ## Run the experiment
 

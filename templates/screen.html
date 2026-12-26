@@ -1,0 +1,50 @@
+{% if part == 'screen' %}
+<div id="shortlist" class="sample-view">
+  <div class="budget">
+    <label for="keep">{{ '复算名额' if zh else 'Simulation budget' }} <output id="keep-count" for="keep">2</output> / 50</label>
+    <div>{% for n in [1,2,5,10] %}<button type="button" data-keep="{{ n }}">{{ n }}</button>{% endfor %}</div>
+  </div>
+  <input type="range" id="keep" min="1" max="50" step="1" value="2">
+  <div class="rank-caption">
+    <span>{{ '按预测阻力系数从小到大排列' if zh else 'Lowest predicted drag first' }}</span>
+    <span><i></i> {{ '入选' if zh else 'Selected' }}　<b></b> {{ '仿真第一名' if zh else 'CFD winner' }}</span>
+  </div>
+  <div class="rank-results" aria-live="polite">
+  {% for method,name in [('knn','五近邻法' if zh else '5-nearest neighbors'),('krr','核岭回归' if zh else 'Kernel ridge')] %}
+    <section data-method="{{ method }}">
+      <div class="method-title"><strong>{{ name }}</strong><span></span></div>
+      <div class="rank-track" aria-hidden="true"></div>
+      <div class="rank-detail"></div>
+    </section>
+  {% endfor %}
+  </div>
+  <p class="sample-hint" id="budget-outcome"></p>
+  <details class="run-trace">
+    <summary>{{ '查看两种方法的入选编号' if zh else 'Show selected IDs in prediction order' }}</summary>
+    <p><b>{{ '五近邻法' if zh else '5-nearest neighbors' }}</b>　<span data-picks="knn"></span></p>
+    <p><b>{{ '核岭回归' if zh else 'Kernel ridge' }}</b>　<span data-picks="krr"></span></p>
+  </details>
+  <script type="application/json">{{ experiment|tojson }}</script>
+</div>
+{% else %}
+<div id="prediction" class="sample-view">
+  <div class="sample-read">
+    <label>{{ '车形编号' if zh else 'Design ID' }}
+      <select>{% for row in experiment.runs|sort(attribute='run') %}<option value="{{ row.run }}"{% if row.run==472 %} selected{% endif %}>{{ row.run }}</option>{% endfor %}</select>
+    </label>
+    <span id="run-rank"></span>
+  </div>
+  <div class="cd-grid" aria-live="polite">
+    <div><span>{{ '方法' if zh else 'Method' }}</span><span>C<sub>d</sub></span><span>{{ '绝对百分比误差' if zh else 'Absolute % error' }}</span><span>{{ '排名' if zh else 'Rank' }}</span></div>
+    {% for key,name in [('ref','仿真值' if zh else 'CFD'),('knn','五近邻法' if zh else '5-NN'),('krr','核岭回归' if zh else 'Kernel ridge')] %}
+    <div data-value="{{ key }}"><span>{{ name }}</span><span></span><span></span><span></span></div>
+    {% endfor %}
+  </div>
+  <p id="neighbor-ids" class="sample-hint"></p>
+  <details class="run-trace">
+    <summary>{{ '查看 16 个输入参数与 5 个近邻的仿真值' if zh else 'Inspect the 16 inputs and five neighbors' }}</summary>
+    <p>{{ '各列记录基准车的形变参数。车形编号只用来匹配文件。' if zh else 'Values describe changes to a baseline vehicle. The run ID only joins the files.' }}</p>
+    <dl id="shape-inputs"></dl><p id="neighbor-values"></p>
+  </details>
+</div>
+{% endif %}

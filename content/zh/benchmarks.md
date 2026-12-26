@@ -9,6 +9,12 @@
 
 逐项复核评分　[发射载荷](#score-launch) · [前轮叉](#score-fork) · [双正方柱](#score-wake) · [支架减重](#score-bracket)
 
+<details class="run-trace" id="compare-models">
+<summary>OpenAI、Anthropic 和 Google 的模型在哪些题上可以直接比较？</summary>
+<p><a href="#atlas">ATLAS 的三道公开题</a>逐题列出了 GPT-6.3 Astra、Claude Sonnet 5.5 和 Gemini 4 Neon 在同一套评分表下的结果。比较时固定题目和模型版本。发射载荷的失分分析另用 Claude Fable 5.2 的一次作答。</p>
+<p><a href="#cadagentbench">CADAgentBench</a> 统计通过全部指定条件的方案比例，<a href="#foambench">CFDLLMBench V2</a> 检查求解状态和流场误差。读分数前先核对交付物、允许使用的工具和复算次数。</p>
+</details>
+
 [在本地给一道结构题评分](harbor.md)
 
 <h2 id="atlas">ATLAS Mechanical Engineering · 工程仿真报告的评分标准</h2>

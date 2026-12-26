@@ -1,4 +1,4 @@
-[Geely](cases.md#geely) used neural networks to select panel thicknesses. [COMAC](cases.md#comac) tested a fuselage panel in compression.<br>[Frame impact](workflow.md#impact) · [Airfoil flow](wing.md#airfoil) · [Wing box stress](wing.md#wingbox) · [Prediction errors](training.md#comparison)
+[Geely](cases.md#geely) used neural networks to select panel thicknesses. [COMAC](cases.md#comac) tested a fuselage panel in compression.<br><span class="quick-examples">[Simulation files](guide.md) · [Drag screening](screen.md) · [Frame impact](workflow.md#impact) · [Airfoil flow](wing.md#airfoil) · [Wing box stress](wing.md#wingbox) · [Prediction errors](training.md#comparison)</span>
 
 <h2 id="downloads">Agent records and engineering examples</h2>
 
@@ -13,12 +13,22 @@
 </section>
 <section>
 <h3><a href="wing.md">Aerodynamics · Aircraft and race cars</a></h3>
-<p>Replay 32 wing proposals from <a href="benchmarks.md#wingbench">WingBench A065</a>. Use front shares from two Chinese teams to calculate equivalent CLA at each axle.</p>
+<p>Replay 32 wing proposals from <a href="benchmarks.md#wingbench">WingBench A065</a>. Use each race car’s total CLA and front downforce share to calculate equivalent CLA at each axle.</p>
 <ul>
 <li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 proposals and scores ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 measurements and script ↓</a></li>
 <li><a href="../../assets/examples/racing.zip" download>Race car data, code and results ↓</a></li>
 </ul>
+</section>
+<section>
+<h3><a href="guide.md#node">Structures · Bar in tension</a></h3>
+<p>Trace node 11 from the input file to its displacement. Double the load and run CalculiX again.</p>
+<ul><li><a href="../../assets/examples/bar.zip" download>Model, results and mesh export script ↓</a></li></ul>
+</section>
+<section>
+<h3><a href="screen.md#budget">Aerodynamics · Drag screening</a></h3>
+<p>Give two models the same simulation budget. Compare the designs they select from 50 cars.</p>
+<ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML tables, training code and predictions ↓</a></li></ul>
 </section>
 </div>
 
@@ -43,6 +53,8 @@ A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but om
 
 | Engineering task | Method | Example or tool |
 | --- | --- | --- |
+| Read a simulation | [Inputs, meshes and fields](guide.md#mesh) | [Trace node 11](guide.md#node) |
+| Screen car shapes | [Drag prediction errors](screen.md#error) | [Set a budget for 50 cars](screen.md#budget) |
 | Calculate wing loads and support deflection | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
 | Review an agent’s simulation | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
 | Select training data for a surrogate | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |

@@ -7,6 +7,8 @@ The stroke used for comparison affects the reported peak crush force. In aerodyn
 
 ## Vehicle and aircraft aerodynamics
 
+- [Which two of 50 cars should we simulate first?](screen.md) Adjust the budget to see when two regression methods retain the lowest-drag car.
+
 - [Does minimum wheel drag give minimum vehicle drag?](rims.md) Separate rankings of 904 rims show which low-drag designs survive each local cutoff.
 - [What share of downforce reaches the front axle?](race.md) The Shenzhen and Hefei teams published the front shares needed to calculate equivalent CLA at each axle.
 - [What changes when an airfoil becomes a wing?](wing.md) A three-dimensional analysis includes spanwise loading and wing box stress. CHN-T1 tunnel measurements cover several flow conditions for the complete aircraft model.

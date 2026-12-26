@@ -19,13 +19,15 @@
 
 ## 下载算例并复算
 
-从仓库根目录执行下表中的命令。脚本使用 Python 标准库。除压溃题外，各目录都有对应的 `results.csv`。
+从仓库根目录执行下表中的命令。铝杆拉伸和风阻筛选使用 Python 3.9 或更高版本。风阻筛选还需要 NumPy，脚本会重新生成 `predictions.csv`。
 
 | 算例 | 命令 | 可以核对的结果 |
 | --- | --- | --- |
+| [铝杆拉伸](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/bar.zip) | `python3 assets/examples/bar/solve.py` | [追踪节点 11](https://sig-void.github.io/Roadbook-AI4CAE/zh/guide/#node)，核对 0.10 mm 伸长量和 70 MPa 应力。 |
+| [整车风阻筛选](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/drag-screen.zip) | `python3 assets/examples/drag-screen/train.py` | 用 400 个车形训练。对照[50 个测试车形的误差和入选顺序](https://sig-void.github.io/Roadbook-AI4CAE/zh/blog/drag-screening/)。 |
 | [WingBench A065](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/wingbench.zip) | `python3 assets/examples/wingbench/replay.py` | 从 32 次查询中复算 26 个得分，检查其余 6 次的状态。 |
 | [CHN-T1 风洞](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/chn-t1.zip) | `python3 assets/examples/chn-t1/polar.py` | 在相近迎角下比较三次扫描的升阻比。 |
-| [赛车气动平衡](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/racing.zip) | `python3 assets/examples/racing/balance.py` | 用车队公布的前轴占比计算两轴的等效 CLA。 |
+| [赛车气动平衡](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/racing.zip) | `python3 assets/examples/racing/balance.py` | 用车队公布的整车 CLA 和前轴占比计算两轴的等效 CLA。 |
 | [吸能盒压溃](https://sig-void.github.io/Roadbook-AI4CAE/assets/harbor/crash-peak.zip) | `python3 assets/harbor/crash-peak/solution/peak.py` | 复算两种壁厚下前 6 ms 的峰值力及对应时刻。 |
 | [方管压溃力预测](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/tubes.zip) | `python3 assets/examples/tubes/fit.py` | 用 24 组工况训练，比较插值和外推误差。 |
 

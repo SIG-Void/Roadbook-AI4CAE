@@ -3,7 +3,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 base = Path(__file__).resolve().parents[1] / 'assets'
-for folder in ('harbor/crash-peak', 'examples/tubes', 'examples/racing', 'examples/chn-t1', 'examples/wingbench'):
+for folder in ('harbor/crash-peak', 'examples/tubes', 'examples/racing', 'examples/chn-t1', 'examples/wingbench',
+               'examples/bar', 'examples/drag-screen'):
     src = base / folder
     with ZipFile(src.with_suffix('.zip'), 'w') as z:
         for f in sorted(src.rglob('*')):

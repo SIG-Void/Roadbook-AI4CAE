@@ -1,0 +1,67 @@
+<div id="bar-view" class="sample-view" data-view="vtu">
+  <div class="file-switch" role="group" aria-label="{{ '选择文件' if zh else 'Select file' }}">
+    {% for kind,file in [('inp','bar.inp'),('dat','bar.dat'),('vtu','bar.vtu'),('vtp','end.vtp')] %}
+    <button type="button" data-file="{{ kind }}" aria-pressed="{{ 'true' if kind=='vtu' else 'false' }}">{{ file }}</button>
+    {% endfor %}
+  </div>
+  <svg class="bar-diagram" viewBox="0 0 760 300" role="img" aria-label="{{ '两段六面体组成的铝杆，右端四个节点各受 1,750 N 拉力' if zh else 'Two hexahedral elements in tension, with 1,750 N at each of the four right nodes' }}">
+    <defs>
+      <pattern id="engineering-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e8ebea"/></pattern>
+      <pattern id="section-lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0V6" stroke="#a5aead" stroke-width="2"/></pattern>
+      <linearGradient id="axial-u" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#425e68"/><stop offset=".34" stop-color="#91a5a6"/><stop offset=".58" stop-color="#d5ccac"/><stop offset=".8" stop-color="#efa354"/><stop offset="1" stop-color="#be481f"/>
+      </linearGradient>
+      <linearGradient id="front-u" href="#axial-u" gradientUnits="userSpaceOnUse" x1="88" y1="171" x2="588" y2="171"/>
+      {# Project the same axial displacement onto the top face. The gradient is normal to (38,-29). #}
+      <linearGradient id="top-u" href="#axial-u" gradientUnits="userSpaceOnUse" x1="88" y1="171" x2="243.09" y2="374.22"/>
+      <marker id="force-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L2 5Z" fill="#a43e20"/></marker>
+    </defs>
+    <rect width="760" height="300" fill="#f8f9f8"/><rect width="760" height="300" fill="url(#engineering-grid)"/>
+    <g class="solid" stroke="#44575c" stroke-width="1.3">
+      <path d="M55 171L134 111V196L55 256Z" fill="url(#section-lines)" stroke="none"/>
+      <path class="volume" d="M88 171L588 111V161L88 221Z" fill="url(#front-u)"/>
+      <path class="volume" d="M88 171L126 142L626 82L588 111Z" fill="url(#top-u)"/>
+      <path d="M88 171V221L126 192V142M126 192L626 132M338 191L376 162V112" fill="none" stroke-dasharray="5 4" stroke="#34464b"/>
+      <path d="M338 191V141L376 112" fill="none"/>
+    </g>
+    <path d="M588 111L626 82V132L588 161Z" class="volume" fill="#be481f" stroke="#973410" stroke-width="1.6"/>
+    <g fill="none" stroke="#a43e20" stroke-width="2.5">
+      {% for n in nodes if n.id > 8 %}<path d="M{{ n.left }} {{ n.top }}l91 -10.92" marker-end="url(#force-tip)"/>{% endfor %}
+    </g>
+    <g class="bar-labels" fill="#435358" font-size="17">
+      <path d="M88 235V270M588 175V210M88 257L588 197M83 252l10 10M583 192l10 10" stroke="#65777b" stroke-width="1.2"/>
+      <text x="338" y="249" text-anchor="middle" transform="rotate(-6.84 338 249)">100 mm</text>
+      <text x="46" y="99">10 × 10 mm</text>
+      <path d="M100 108L100 128L115 142" fill="none" stroke="#65777b"/>
+      <text x="712" y="43" text-anchor="end" fill="#96371d">4 × 1,750 N</text>
+      <text x="47" y="43" font-size="16" class="bar-scale">Uₓ (mm)</text>
+      <g class="bar-scale" font-size="15">
+        <rect x="125" y="31" width="210" height="9" fill="url(#axial-u)"/>
+        <text x="125" y="60">0</text><text x="230" y="60" text-anchor="middle">0.05</text><text x="335" y="60" text-anchor="end">0.10</text>
+      </g>
+    </g>
+    {% for n in nodes %}
+    <g class="sample-point" transform="translate({{ n.left }} {{ n.top }})" data-id="{{ n.id }}" data-active="{{ 'true' if n.id==11 else 'false' }}">
+      <circle r="18" fill="transparent"/>
+      <circle class="node" r="4.7" fill="#fff" stroke="#233c44" stroke-width="2"/>
+      <text x="{{ -11 if n.id%4 in (1,0) else 10 }}" y="{{ -10 if n.id%4 in (0,3) else 21 }}" text-anchor="{{ 'end' if n.id%4 in (1,0) else 'start' }}">{{ n.id }}</text>
+    </g>
+    {% endfor %}
+  </svg>
+  <div class="sample-read">
+    <label>{{ '节点' if zh else 'Node' }} <select>{% for n in nodes %}<option value="{{ n.id }}"{% if n.id==11 %} selected{% endif %}>{{ n.id }}</option>{% endfor %}</select></label>
+    <span id="bar-status" role="status"></span>
+  </div>
+  <pre class="file-line"><code></code></pre>
+  <p class="sample-hint"></p>
+  <details class="run-trace">
+    <summary>{{ '查看原始文件' if zh else 'View source file' }}<span class="raw-name"></span></summary>
+    <div class="raw-jump" role="group" aria-label="{{ '定位到选中节点' if zh else 'Locate selected point' }}">
+      {% for key, label in [('NodeID','编号' if zh else 'ID'),('U','位移' if zh else 'Displacement'),('Points','坐标' if zh else 'Position')] %}
+      <button type="button" data-array="{{ key }}">{{ label }} · {{ key }}</button>
+      {% endfor %}
+    </div>
+    <pre tabindex="0">{% for kind, body in sources.items() %}<code data-source="{{ kind }}" data-name="{{ 'end' if kind=='vtp' else 'bar' }}.{{ kind }}"{% if kind!='vtu' %} hidden{% endif %}>{{ body|e }}</code>{% endfor %}</pre>
+  </details>
+  <script type="application/json">{{ nodes|tojson }}</script>
+</div>

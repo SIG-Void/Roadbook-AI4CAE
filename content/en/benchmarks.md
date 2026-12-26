@@ -9,6 +9,12 @@ The 13 engineering tasks below cover structures, aerodynamics and internal flow 
 
 Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) · [Square cylinders](#score-wake) · [Bracket](#score-bracket)
 
+<details class="run-trace" id="compare-models">
+<summary>Where can I compare OpenAI, Anthropic and Google on the same task?</summary>
+<p>The <a href="#atlas">three public ATLAS examples</a> show GPT-6.3 Astra, Claude Sonnet 5.5 and Gemini 4 Neon scores under the same rubric for each task. Match the task and model version. The launch failure analysis uses a separate Claude Fable 5.2 attempt.</p>
+<p><a href="#cadagentbench">CADAgentBench</a> reports how often designs pass all required checks. <a href="#foambench">CFDLLMBench V2</a> checks solver completion and field error. Check required outputs, available tools and simulation budgets before comparing scores.</p>
+</details>
+
 [Score a structural task locally](harbor.md)
 
 <h2 id="atlas">ATLAS Mechanical Engineering · Scoring engineering reports</h2>

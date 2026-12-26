@@ -61,7 +61,8 @@ def check():
         assert 'Roadbook AI4PCB' not in doc.get_text() and '/Users/' not in str(doc)
     for lang in LANGUAGES:
         home = main[OUT/('zh' if lang=='zh' else '')/'index.html']
-        assert len(home.select('.trace-downloads a[download]')) == 5
+        archives = {Path(a["href"]).name for a in home.select('.trace-downloads a[download]')}
+        assert archives == {p.name for p in (OUT/'assets').rglob("*.zip")}
         directory = OUT/('zh' if lang=='zh' else '')/'research/benchmarks/index.html'
         order = [node['id'] for node in main[directory].select('article h2')[:4]]
         assert order == ['atlas','cadagentbench','foambench','constitutive']
@@ -92,6 +93,20 @@ def check():
                 for pair in doc.select(".pairs button"):
                     assert {pair["data-left"], pair["data-right"]} <= names
                 assert all(len(el.select("dd")) == 7 and el.select_one("dd:last-child a") for el in profiles)
+            elif page.key == "guide":
+                assert len(doc.select('#bar-view .sample-point')) == 12
+                assert len(doc.select('#bar-view [data-file]')) == 4
+                for source in doc.select('#bar-view details code'):
+                    assert source.text == (OUT/'assets/examples/bar'/source['data-name']).read_text()
+                assert len(doc.select('#bar-view details code')) == 4
+            elif page.key == "screen":
+                data = json.loads(doc.select_one('#shortlist script').string)
+                assert len(data["labels"]) == 16
+                assert len(doc.select('#prediction option')) == len(data["runs"]) == 50
+                assert all(len(r["values"]) == 16 and len(r["neighbors"]) == 5 for r in data["runs"])
+                assert data["runs"][0]["run"] == 472
+                for method, rank in [('knn', 5), ('krr', 2)]:
+                    assert sorted(data["runs"], key=lambda r: r[method])[rank-1]["run"] == 472
             elif page.key == "training":
                 assert len(doc.select(".force-row:not(.force-head)")) == 24
             elif page.key == "papers":
@@ -122,6 +137,9 @@ def downloads():
             return subprocess.check_output([sys.executable, *args], cwd=folder, text=True)
         for name,script in [('tubes','fit'),('racing','balance'),('chn-t1','polar'),('wingbench','replay')]:
             assert run(f'{name}/{script}.py') == (folder/name/'results.csv').read_text()
+        run('bar/solve.py')
+        for name in ['bar.vtu', 'end.vtp']:
+            assert (folder/'bar'/name).read_bytes() == (assets/'examples/bar'/name).read_bytes()
         fixed_cl = csv.DictReader(run('chn-t1/polar.py', '--cl', '0.50').splitlines())
         assert [(row['file'], row['row_1'], row['row_2'], row['CD']) for row in fixed_cl] == [
             ('Re65e5_Ma078.csv', '257', '258', '0.03071776'),

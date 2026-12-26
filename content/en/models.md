@@ -1,4 +1,4 @@
-General-purpose models can use engineering software to edit shapes, generate meshes and run solvers. Surrogate models use past simulations to predict stress, displacement or pressure under new conditions. The [crush force example](training.md) includes instructions for local training.
+General-purpose models can use engineering software to edit shapes, generate meshes and run solvers. Surrogate models use past simulations to predict stress, displacement or pressure under new conditions. The [crush force example](training.md) includes instructions for local training. [Inputs and outputs for 5-NN and kernel ridge](screen.md#surrogate)
 
 ## How do general-purpose models use simulation software?
 

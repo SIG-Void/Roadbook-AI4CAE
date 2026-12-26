@@ -19,13 +19,15 @@ How does a lighter car body change intrusion and acceleration in a frontal impac
 
 ## Reproduce an engineering result
 
-Run these commands from the repository root. The scripts use the Python standard library. Compare each output with its adjacent `results.csv`. The impact task includes a separate verifier.
+Run these commands from the repository root. The bar and drag examples use Python 3.9 or later. The drag script also needs NumPy and regenerates `predictions.csv`.
 
 | Example | Command | Check |
 | --- | --- | --- |
+| [Bar in tension](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/bar.zip) | `python3 assets/examples/bar/solve.py` | [Trace node 11](https://sig-void.github.io/Roadbook-AI4CAE/guide/#node) and check 0.10 mm elongation and 70 MPa stress. |
+| [Drag screening](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/drag-screen.zip) | `python3 assets/examples/drag-screen/train.py` | Train on 400 designs. [Compare prediction errors and rankings for 50 test cars](https://sig-void.github.io/Roadbook-AI4CAE/blog/drag-screening/). |
 | [WingBench A065](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/wingbench.zip) | `python3 assets/examples/wingbench/replay.py` | Inspect 32 online evaluations and the six missing scores. |
 | [CHN-T1 wind tunnel](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/chn-t1.zip) | `python3 assets/examples/chn-t1/polar.py` | Compare three sweeps at similar angles of attack. |
-| [Race cars](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/racing.zip) | `python3 assets/examples/racing/balance.py` | Use the published front share to calculate equivalent CLA at each axle. |
+| [Race cars](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/racing.zip) | `python3 assets/examples/racing/balance.py` | Use the total CLA and the published front share to calculate equivalent CLA at each axle. |
 | [Crash box](https://sig-void.github.io/Roadbook-AI4CAE/assets/harbor/crash-peak.zip) | `python3 assets/harbor/crash-peak/solution/peak.py` | Recover peak loads and their times within the first 6 ms. |
 | [Tube model](https://sig-void.github.io/Roadbook-AI4CAE/assets/examples/tubes.zip) | `python3 assets/examples/tubes/fit.py` | Train on 24 cases and compare errors inside and outside the training range. |
 

@@ -1,0 +1,44 @@
+<VTKFile type="PolyData" version="0.1" byte_order="LittleEndian">
+  <PolyData>
+    <Piece NumberOfPoints="4" NumberOfPolys="1" NumberOfVerts="0" NumberOfLines="0" NumberOfStrips="0">
+      <PointData Vectors="U">
+        <DataArray type="Int32" Name="NodeID" NumberOfComponents="1" format="ascii">
+          9
+          10
+          11
+          12
+        </DataArray>
+        <DataArray type="Float64" Name="U" NumberOfComponents="3" format="ascii">
+          0.1 0 0
+          0.1 -0.003 0
+          0.1 -0.003 -0.003
+          0.1 0 -0.003
+        </DataArray>
+      </PointData>
+      <CellData Scalars="Sxx">
+        <DataArray type="Int32" Name="ElementID" NumberOfComponents="1" format="ascii">
+          2
+        </DataArray>
+        <DataArray type="Float64" Name="Sxx" NumberOfComponents="1" format="ascii">
+          70
+        </DataArray>
+      </CellData>
+      <Points>
+        <DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">
+          100 0 0
+          100 10 0
+          100 10 10
+          100 0 10
+        </DataArray>
+      </Points>
+      <Polys>
+        <DataArray type="Int32" Name="connectivity" NumberOfComponents="1" format="ascii">
+          0 1 2 3
+        </DataArray>
+        <DataArray type="Int32" Name="offsets" NumberOfComponents="1" format="ascii">
+          4
+        </DataArray>
+      </Polys>
+    </Piece>
+  </PolyData>
+</VTKFile>

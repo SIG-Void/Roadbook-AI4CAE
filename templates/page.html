@@ -29,6 +29,10 @@
   <meta property="og:image" content="{{ public_url }}/assets/{{ share_image }}?v={{ versions[share_image] }}">{% endif %}
   <meta property="og:title" content="{{ page.title(lang) }}"><meta property="og:description" content="{{ description }}">
   <script defer src="{{ versioned('site.js') }}"></script>
+  {% if page.key in ('guide', 'screen') %}
+  <link rel="stylesheet" href="{{ versioned('lessons.css') }}">
+  <script defer src="{{ versioned('lessons.js') }}"></script>
+  {% endif %}
 </head>
 <body data-root="{{ root }}" data-locale="{{ lang }}">
 <a class="skip" href="#main">{{ '跳到正文' if zh else 'Skip to content' }}</a>

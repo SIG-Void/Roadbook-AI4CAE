@@ -1,0 +1,75 @@
+/* Keep the engineering examples on the article's existing type scale. */
+.sample-view { margin: 20px 0 26px; font-size: 14px; line-height: 1.65; font-variant-numeric: tabular-nums }
+.sample-view button { border: 0; background: transparent; padding: 8px 13px; color: var(--quiet); border-bottom: 2px solid transparent }
+.sample-view button[aria-pressed=true] { color: var(--link); font-weight: 650; border-color: var(--accent) }
+.sample-view button:hover { color: var(--link) }
+.sample-view select { border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--title); font: inherit; padding: 5px 8px; cursor: pointer; margin-left: 5px }
+.sample-view select:focus-visible { outline: 2px solid var(--accent) }
+.sample-view label { color: var(--title); font-weight: 600 }
+.sample-read, .budget, .rank-caption, .method-title { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; column-gap: 9px; row-gap: 6px }
+.sample-read { padding: 12px 0 }
+.sample-read > span, .rank-detail { font-size: 13px }
+.sample-hint { margin: 10px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.8 }
+.file-switch { display: flex; border-bottom: 1px solid var(--line) }
+.file-switch button { font: 14px/1.65 ui-monospace, monospace }
+.bar-diagram { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line) }
+.bar-diagram .sample-point { cursor: pointer }
+.bar-diagram .sample-point text { font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; fill: #202326 }
+.bar-diagram .sample-point[data-active=true] .node, .sample-point:hover .node { r: 8px; fill: var(--link); stroke: #fff; stroke-width: 3px }
+.sample-point[data-active=true] text { fill: var(--link); font-weight: 700 }
+#bar-view[data-view=inp] .volume { fill: #ccd5d6 }
+#bar-view[data-view=inp] .bar-scale, #bar-view[data-view=vtp] .bar-scale { display: none }
+#bar-view[data-view=vtp] .solid, .bar-diagram .excluded { opacity: .13; pointer-events: none }
+#bar-view .file-line { margin: 0; border: 0; border-radius: 4px; line-height: 1.6; color: var(--title); min-height: 88px; display: flex; align-items: center }
+.raw-jump button { padding: 6px 10px; font-size: 13px; color: var(--link) }
+.raw-jump + pre { margin-top: 6px }
+#bar-view:is([data-view=inp],[data-view=dat]) .raw-jump { display: none }
+#bar-view details pre { position: relative; max-height: 24em; overflow: auto }
+#bar-view details mark { background: #fbdccb; color: #762d10; font-weight: 600 }
+#bar-view details code[hidden] { display: none }
+.file-line code { white-space: pre-wrap; overflow-wrap: anywhere }
+.budget { border-top: 1px solid var(--line); padding-top: 8px }
+.budget output { color: var(--link); margin-left: 6px }
+.budget button { min-width: 38px; font-size: 14px; padding: 7px 9px }
+#keep { display: block; width: 100%; margin: 13px 0; accent-color: var(--accent); cursor: pointer; height: 24px }
+.rank-caption { font-size: 12px; color: var(--quiet); margin-bottom: 10px }
+.rank-caption i, .rank-caption b { display: inline-block; vertical-align: -.04em; width: 7px; height: 12px; background: #5b737b }
+.rank-caption b { background: var(--accent) }
+.rank-results { border-block: 1px solid var(--line) }
+.rank-results section { padding: 14px 0 }
+.rank-results section + section { border-top: 1px solid var(--line) }
+.method-title strong { color: var(--title); font-weight: 650 }
+.method-title span { color: var(--quiet); font-size: 13px }
+.method-title .found { color: var(--link); font-weight: 600 }
+.rank-track { display: grid; grid-template-columns: repeat(50,1fr); column-gap: clamp(1px,.2vw,3px); height: 29px; margin: 11px 0 6px }
+.rank-track i { display: block; background: #e0e5e5 }
+.rank-track i.picked { background: #5b737b }
+.rank-track i.winner { background: var(--accent); margin-block: -3px }
+.rank-track i.winner:not(.picked) { background: var(--paper); border: 1.5px solid var(--accent) }
+#budget-outcome { color: var(--text); font-size: 14px; margin: 16px 0 }
+.cd-grid { display: grid; grid-template-columns: 1.15fr 1fr 1.5fr .55fr; text-align: right; align-items: stretch; border-top: 1px solid var(--line) }
+.cd-grid > div { display: contents }
+.cd-grid span { padding: 10px 5px; border-bottom: 1px solid var(--line); align-content: center }
+.cd-grid span:first-child { text-align: left }
+.cd-grid > div:first-child span { background: var(--layer); color: var(--quiet); font-size: 13px }
+.cd-grid [data-value=ref] span { font-weight: 600; color: var(--title) }
+#shape-inputs { display: grid; grid-template-columns: auto auto; line-height: 1.65; font: 12px ui-monospace,monospace }
+#shape-inputs :is(dt, dd) { margin: 0; padding: 7px 2px; border-bottom: 1px solid var(--line) }
+#shape-inputs dd { text-align: right }
+@media (max-width: 560px) {
+  .sample-view { font-size: 13px }
+  .file-switch button { font-size: 12px; flex: auto; padding: 10px 2px }
+  .bar-diagram .sample-point text { font-size: 23px; stroke-width: 5px }
+  .bar-diagram .sample-point .node { r: 7px }
+  .bar-diagram .sample-point[data-active=true] .node { r: 10px }
+  .bar-diagram .bar-labels { font-size: 21px }
+  .bar-diagram .bar-scale { font-size: 19px }
+  .file-line code { font-size: 11px }
+  #bar-view details code { font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere }
+  .raw-jump button { padding: 7px 4px; font-size: 11px }
+  .rank-detail, .method-title span, .rank-caption, .cd-grid > div:first-child span { font-size: 12px }
+  .rank-track { height: 22px }
+  .cd-grid { grid-template-columns: 1.05fr 1.13fr 1fr .6fr; font-size: 12px }
+  .cd-grid span { padding-inline: 2px }
+  .sample-read > span { font-size: 12px }
+}
