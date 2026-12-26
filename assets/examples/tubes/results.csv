@@ -1,0 +1,13 @@
+split,n,model,mae_kN,max_error_kN,worst_case,predicted_kN,reference_kN,signed_error_kN
+interpolation,8,mean,58.5642,92.4150,cb_t3p5_v110,327.5784,419.9934,-92.4150
+interpolation,8,wall,3.0080,7.0682,cb_t3p0_v030,357.8366,350.7684,7.0682
+interpolation,8,wall+speed,2.7258,6.3983,cb_t2p0_v030,232.2693,238.6676,-6.3983
+speed,8,mean,66.0971,137.2919,cb_t3p5_v160,327.5784,464.8703,-137.2919
+speed,8,wall,32.2786,46.5175,cb_t3p5_v160,418.3528,464.8703,-46.5175
+speed,8,wall+speed,23.2092,36.3143,cb_t3p5_v160,428.5560,464.8703,-36.3143
+thickness,8,mean,153.5597,166.1836,cb_t4p0_v120,327.5784,493.7620,-166.1836
+thickness,8,wall,6.0051,14.8929,cb_t4p0_v120,478.8691,493.7620,-14.8929
+thickness,8,wall+speed,3.1667,9.2245,cb_t4p0_v120,484.5375,493.7620,-9.2245
+speed-unflagged,7,mean,66.8737,137.2919,cb_t3p5_v160,327.5784,464.8703,-137.2919
+speed-unflagged,7,wall,32.5880,46.5175,cb_t3p5_v160,418.3528,464.8703,-46.5175
+speed-unflagged,7,wall+speed,23.6805,36.3143,cb_t3p5_v160,428.5560,464.8703,-36.3143

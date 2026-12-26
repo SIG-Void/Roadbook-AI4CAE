@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#172a3b">
+<style>
+@media (max-width: 480px), (max-width: 980px) and (orientation: portrait) {
+  text { font-size: 33px; paint-order: stroke; stroke: #f7faff; stroke-width: 4px }
+  text[fill="#698096"] { fill: #47617b }
+  .tick-x { transform: translateY(6px) }
+  .tick-y { transform: translateY(4px) }
+  .error-label { transform: translateY(-14px) }
+}
+</style>
+<rect width="960" height="500" fill="#f7faff"/>
+<text x="52" y="56" font-size="26" fill="#172a3b" text-anchor="start">峰值力平均绝对误差 / kN</text>
+<text class="error-label" x="52" y="133" font-size="24" fill="#172a3b" text-anchor="start">区间内新速度</text>
+<path d="M52.00,160.00 890.00,160.00" fill="none" stroke="#dfe7f0" stroke-width="14" stroke-linejoin="round"/>
+<path d="M52.00,160.00 133.77,160.00" fill="none" stroke="#0f62fe" stroke-width="14" stroke-linejoin="round"/>
+<text x="155.774" y="167" font-size="23" fill="#172a3b" text-anchor="start">2.73</text>
+<text class="error-label" x="52" y="251" font-size="24" fill="#172a3b" text-anchor="start">更高速度</text>
+<path d="M52.00,278.00 890.00,278.00" fill="none" stroke="#dfe7f0" stroke-width="14" stroke-linejoin="round"/>
+<path d="M52.00,278.00 748.28,278.00" fill="none" stroke="#0f62fe" stroke-width="14" stroke-linejoin="round"/>
+<text x="770.276" y="285" font-size="23" fill="#172a3b" text-anchor="start">23.21</text>
+<text class="error-label" x="52" y="369" font-size="24" fill="#172a3b" text-anchor="start">更大壁厚</text>
+<path d="M52.00,396.00 890.00,396.00" fill="none" stroke="#dfe7f0" stroke-width="14" stroke-linejoin="round"/>
+<path d="M52.00,396.00 147.00,396.00" fill="none" stroke="#0f62fe" stroke-width="14" stroke-linejoin="round"/>
+<text x="169.001" y="403" font-size="23" fill="#172a3b" text-anchor="start">3.17</text>
+</svg>

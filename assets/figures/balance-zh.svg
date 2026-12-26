@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#172a3b">
+<style>
+@media (max-width: 480px), (max-width: 980px) and (orientation: portrait) {
+  text { font-size: 33px; paint-order: stroke; stroke: #f7faff; stroke-width: 4px }
+  text[fill="#698096"] { fill: #47617b }
+  .tick-x { transform: translateY(6px) }
+  .tick-y { transform: translateY(4px) }
+  .error-label { transform: translateY(-14px) }
+}
+</style>
+<rect width="960" height="500" fill="#f7faff"/>
+<text x="72" y="66" font-size="26" fill="#0f62fe" text-anchor="start">前轴</text>
+<text x="888" y="66" font-size="26" fill="#172a3b" text-anchor="end">后轴</text>
+<text x="72" y="141" font-size="25" fill="#172a3b" text-anchor="start">MY-25</text>
+<path d="M72.00,178.00 439.20,178.00" fill="none" stroke="#0f62fe" stroke-width="36" stroke-linejoin="round"/>
+<path d="M442.20,178.00 888.00,178.00" fill="none" stroke="#9fb1c5" stroke-width="36" stroke-linejoin="round"/>
+<text x="72" y="234" font-size="25" fill="#0f62fe" text-anchor="start">45.0%</text>
+<text x="888" y="234" font-size="25" fill="#172a3b" text-anchor="end">55.0%</text>
+<text x="72" y="308" font-size="25" fill="#172a3b" text-anchor="start">YY16-EVO</text>
+<path d="M72.00,345.00 481.63,345.00" fill="none" stroke="#0f62fe" stroke-width="36" stroke-linejoin="round"/>
+<path d="M484.63,345.00 888.00,345.00" fill="none" stroke="#9fb1c5" stroke-width="36" stroke-linejoin="round"/>
+<text x="72" y="401" font-size="25" fill="#0f62fe" text-anchor="start">50.2%</text>
+<text x="888" y="401" font-size="25" fill="#172a3b" text-anchor="end">49.8%</text>
+<path d="M480.00,98.00 480.00,413.00" fill="none" stroke="#455e77" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="480" y="456" font-size="22" fill="#698096" text-anchor="middle">50%</text>
+</svg>

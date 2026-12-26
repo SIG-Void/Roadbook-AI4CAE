@@ -1,0 +1,2 @@
+assets/examples/**/*.csv -text
+assets/harbor/**/* -text

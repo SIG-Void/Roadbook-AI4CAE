@@ -1,0 +1,15 @@
+## Suggest a resource
+
+Share papers, datasets, model weights or [runnable benchmark tasks](harbor.md). Include the original link, a file to open and a result to check. For corrections, identify the page and include supporting evidence. Add the case ID when applicable.
+
+[Open a pull request](https://github.com/SIG-Void/Roadbook-AI4CAE/compare) · [Suggest a change](https://github.com/SIG-Void/Roadbook-AI4CAE/issues) · [Contributors](https://github.com/SIG-Void/Roadbook-AI4CAE/graphs/contributors)
+
+<h2 id="collaborate">Research and benchmarking</h2>
+
+- **Develop CAE benchmarks.** Structural and fluid mechanics specialists can propose tasks, define deliverables, set scoring rules and review model submissions. [What do current benchmarks test?](benchmarks.md)
+- **Improve how language models run simulations.** Engineers and model teams can study a design change together. Can the model identify load directions, adjust boundary conditions and verify the results?
+- **Request custom CAE training data.** Describe the engineering files, action logs and reference solutions you need. Include the intended uses and acceptance criteria. [How to check simulation data](data-procurement.md)
+
+## Contact
+
+[Open the SIGVoid partnership form](https://sigvoid-ai.feishu.cn/share/base/form/shrcnL7Fo0bpUvDImVMsUv9m5rd). Mention CAE and describe the engineering problem and the proposed collaboration.

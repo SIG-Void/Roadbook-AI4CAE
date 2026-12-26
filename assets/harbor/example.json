@@ -1,0 +1,12 @@
+{
+  "slug": "crash-peak", "archive": "crash-peak.zip", "platform": "Linux · Python 3.13",
+  "summary": {
+    "zh": "两根方管的压板速度相同，壁厚相差 0.5 mm。用碰撞界面的冲量记录恢复压溃力，提交两条曲线的峰值与时刻。",
+    "en": "The two tubes differ in wall thickness by 0.5 mm. Recover both peak forces and their times from the impulse records."
+  },
+  "dependencies": [
+    {"name": "Harbor 0.25.0", "url": "https://pypi.org/project/harbor/0.25.0/", "description":{"zh":"分别运行作答和评分容器。","en":"Runs the agent and verifier in separate containers."}},
+    {"name": "Docker", "url": "https://docs.docker.com/get-started/", "description":{"zh":"构建并启动 Python 容器。","en":"Builds and starts the Python containers."}},
+    {"name": "Mendeley Data", "url": "https://data.mendeley.com/datasets/995pmsk2b2/3", "description":{"zh":"题包内已含公开数据的节选。","en":"The ZIP includes excerpts from the public dataset."}}
+  ]
+}
