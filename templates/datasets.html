@@ -1,0 +1,45 @@
+{% macro profile(r) %}
+<details class="dataset-profile" data-code="{{ r.code }}" data-name="{{ r.name }}">
+  <summary><span>{{ r.name }} · </span>{{ '样本和训练条件' if zh else 'Sample and training details' }}</summary>
+  <dl>
+    <dt>{{ '规模' if zh else 'Size' }}</dt><dd>{{ r.size }}</dd>
+    <dt>{{ '文件格式' if zh else 'Files' }}</dt><dd>{{ r.formats }}</dd>
+    <dt>{{ '求解或试验' if zh else 'Method' }}</dt><dd>{{ r.method }}</dd>
+    <dt>{{ '许可' if zh else 'License' }}</dt><dd>{{ r.license }}</dd>
+    <dt>{{ '获取条件' if zh else 'Access' }}</dt><dd>{{ {'open': ('公开下载', 'Public download'), 'gated': ('需注册或申请', 'Account or request'), 'pending': ('待发布', 'Pending release')}[r.access][0 if zh else 1] }}</dd>
+    <dt>{{ '训练与验证' if zh else 'Study setup' }}</dt><dd>{{ r.training }}{% if r.timing %} <a href="{{ r.timing }}">{{ '耗时出处' if zh else 'Timing source' }}</a>{% endif %}</dd>
+    <dt>{{ '样本预览' if zh else 'Sample' }}</dt><dd>{{ r.sample }} <a href="{{ r.source }}">{{ '查看来源' if zh else 'Source' }} ↗</a></dd>
+  </dl>
+</details>
+{% endmacro %}
+{% if record is defined %}{{ profile(record) }}
+{% else %}
+<div class="dataset-compare" hidden>
+  <div class="pairs">
+    {% for left,right,label in [
+      ('DoE135','SHIFT-Crash','碰撞' if zh else 'Crash'),
+      ('DeepJEB','DeepJEB++','支架' if zh else 'Brackets'),
+      ('DDACS','RDDAC','冲压' if zh else 'Stamping'),
+      ('DrivAerRim','DrivAerML','风阻' if zh else 'Drag'),
+      ('SuperWing','HiLiftAeroML','机翼' if zh else 'Wings')
+    ] %}
+      <button type="button" data-left="{{ left }}" data-right="{{ right }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div class="pair-choice">
+    {% for side in ['左侧' if zh else 'Left', '右侧' if zh else 'Right'] %}
+    <select aria-label="{{ side ~ '数据集' if zh else side ~ ' dataset' }}">
+      {% set default = ['DoE135', 'SHIFT-Crash'][loop.index0] %}
+      {% for title,items in groups %}
+      <optgroup label="{{ title }}">
+        {% for r in items %}<option data-code="{{ r.code }}" value="{{ r.name }}"{% if default==r.name %} selected{% endif %}>{{ r.name }}</option>{% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+    {% endfor %}
+  </div>
+  <div class="pair-results" aria-live="polite"></div>
+  <p class="field-note">{{ '训练耗时对应论文列出的模型、硬件和训练轮次。其余条目列出可核对的数据划分或验证条件。' if zh else 'Times apply to the cited model, hardware and training run. Other entries list available splits or validation conditions.' }}</p>
+</div>
+<noscript>{{ '展开下方任一数据集即可查看样本、许可和训练条件。' if zh else 'Expand any dataset below to inspect samples, licensing and training conditions.' }}</noscript>
+{% endif %}

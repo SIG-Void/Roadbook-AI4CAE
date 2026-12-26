@@ -1,4 +1,4 @@
-How does a lighter body change intrusion and acceleration in a frontal crash? When does a new wing shape reduce drag? Roadbook AI4CAE draws on [automotive and aerospace engineering in China](cases.md) to explore **AI for structural mechanics and fluid dynamics** through papers, benchmarks, datasets and tools.
+[Geely](cases.md#geely) used neural networks to select panel thicknesses. [COMAC](cases.md#comac) tested a fuselage panel in compression.<br>[Frame impact](workflow.md#impact) · [Airfoil flow](wing.md#airfoil) · [Wing box stress](wing.md#wingbox) · [Prediction errors](training.md#comparison)
 
 <h2 id="downloads">Agent records and engineering examples</h2>
 
@@ -24,13 +24,15 @@ How does a lighter body change intrusion and acceleration in a frontal crash? Wh
 
 ## Selected AI × CAE benchmarks
 
-Calculate ground clearance in the [ATLAS wind tunnel](benchmarks.md#atlas-meche-wind-tunnel-cfd). Design a [CADAgentBench nose wheel fork](benchmarks.md#design-nose-wheel-fork) with opposing loads at its bores. Check a wake in [CFDLLMBench V2](benchmarks.md#foambench) or predict material behavior in [Terminal-Bench Science](benchmarks.md#inelastic-constitutive-discovery).
+An [ATLAS Mechanical Engineering](benchmarks.md#score-launch) submission omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork with the landing load reversed.
+
+A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but omitted both square cylinders. In [Terminal-Bench Science](benchmarks.md#score-bracket), four brackets passed the strength checks and still scored zero overall.
 
 [Explore 13 engineering tasks and their scoring rules →](benchmarks.md)
 
 ## Selected AI × CAE papers
 
-- [Vehicle body lightweighting](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The body lost 7.5 kg. In simulation, frontal intrusion fell by 1.9 mm and acceleration rose by 2.0 g. [Prediction and verification](cases.md#geely)
+- [Vehicle body lightweighting](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The body lost 7.5 kg. In simulation, frontal intrusion fell by 1.9 mm and acceleration rose by 2.0 g. [Prediction and verification](cases.md#geely)
 - [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, node position error reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
 - [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) tracks drag along a vehicle. Engineers can locate steep increases, examine the local pressure and flow, and choose a surface to modify. [Compare 904 rims](rims.md)
 - [WingBench](https://arxiv.org/abs/2611.28418) (2026) limits how many flow simulations an agent can request. Each wing needs a lift-to-drag ratio at three Mach numbers. [Scoring](benchmarks.md#wingbench)
@@ -39,23 +41,23 @@ Calculate ground clearance in the [ATLAS wind tunnel](benchmarks.md#atlas-meche-
 
 ## Where to start
 
-| Engineering question | Start here | Try it |
+| Engineering task | Method | Example or tool |
 | --- | --- | --- |
-| Who checks what after a rear wing change? | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
-| Does a completed run give a reliable answer? | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
-| Which data can train a surrogate? | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |
-| Can an agent handle a structural problem? | [Finite element tasks](benchmarks.md#cadworld) | [Run the Harbor example](harbor.md) |
-| How can AI fit into an existing workflow? | [Agents and plugins](agents.md) | [Match software to files](tools.md) |
+| Calculate wing loads and support deflection | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
+| Review an agent’s simulation | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
+| Select training data for a surrogate | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |
+| Test structural modeling skills | [Finite element tasks](benchmarks.md#cadworld) | [Run the Harbor example](harbor.md) |
+| Connect AI to simulation software | [Agents and plugins](agents.md) | [Match software to files](tools.md) |
 
 ## Reading paths
 
-### Where should the body shape change?
+<h3 id="where-should-the-body-shape-change">Front panel changes and vehicle drag</h3>
 
-[IM Motors and EIT](cases.md#im) used predicted flow fields to identify regions for further analysis. [Mazda and OpenAI](mazda.md) traced added rear drag to a change at the nose. Together, the cases illustrate when to check the entire vehicle.
+[IM Motors and its partners](cases.md#im) use predicted flow fields to locate drag sources before running full vehicle simulations. [Mazda and OpenAI](mazda.md) reduced local total pressure loss at the nose by 12.8%. Added rear drag exceeded the saving at the front.
 
-### How do you validate a structural prediction?
+<h3 id="how-do-you-validate-a-structural-prediction">Panel buckling and failure</h3>
 
-In [COMAC’s test](cases.md#comac), the panel buckled at 1,264 kN and failed at 1,492 kN. Use 1,264 kN to check a buckling prediction. [Simulation data quality](data-procurement.md) shows how to trace outputs to inputs, operating conditions and measurements.
+[COMAC’s panel](cases.md#comac) buckled at 1,264 kN and failed at 1,492 kN. The first slope change at gauge B-8 gives the reference buckling load of 1,264 kN. [Check the test conditions and measurements](data-procurement.md)
 
 ## Engineering blog
 

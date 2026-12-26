@@ -60,12 +60,18 @@
     </section>{% endfor %}
     {% if repo %}<a class="rail-note" href="{{ repo }}/compare">{{ '在 GitHub 上提交 PR' if zh else 'Open a pull request' }} ↗</a>{% else %}<a class="rail-note" href="{{ href('about') }}#collaborate">{{ '参与项目' if zh else 'Contribute' }} ↗</a>{% endif %}
   </nav></aside>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1"{% if page.key=="home" %} class="landing"{% endif %}>
     <header class="heading {{ 'home' if page.key=='home' else '' }}">
       <div class="kicker">{{ 'AN OPEN MAP OF AI & CAE' if page.key=='home' else page.group }}{% if count %}<span>{{ count }} {{ {'benchmarks': ('项评测', 'benchmarks'), 'papers': ('篇论文', 'papers'), 'data': ('个数据集', 'datasets')}.get(page.key, ('项资源', 'resources'))[0 if zh else 1] }}</span>{% endif %}</div>
       <h1>{{ page.title(lang) }}</h1>
       {% if page.key=='home' %}
-        {% if updated %}<p class="date"><time datetime="{{ updated.isoformat() }}">{% if zh %}更新于 {{ updated.year }} 年 {{ updated.month }} 月 {{ updated.day }} 日。{% else %}Updated {{ updated.strftime('%B') }} {{ updated.day }}, {{ updated.year }}.{% endif %}</time></p>{% endif %}
+        {% if updated %}<time class="date" datetime="{{ updated.isoformat() }}">{{ '更新于' if zh else 'Updated' }} {{ updated.strftime('%Y.%m.%d') }}</time>{% endif %}
+        <nav class="shortcuts" aria-label="{{ '快速访问' if zh else 'Quick links' }}">
+          <a href="#downloads">{{ '算例下载' if zh else 'Examples' }}</a>
+          <a href="{{ href('benchmarks') }}">{{ '13 道评测题' if zh else '13 tasks' }}</a>
+          <a href="{{ href('papers') }}#reading">{{ '重点论文' if zh else 'Top papers' }}</a>
+          <a href="{{ href('data') }}#compare">{{ '数据集对比' if zh else 'Compare data' }}</a>
+        </nav>
       {% elif page.key != 'benchmarks' %}<p class="deck">{% if intro_html %}{{ intro_html|safe }}{% else %}{{ description }}{% endif %}</p>{% endif %}
     </header>
     {% if page.key != 'home' %}{{ outline() }}{% endif %}

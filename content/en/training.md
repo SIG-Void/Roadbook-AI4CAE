@@ -1,6 +1,8 @@
-Fit a linear model to 24 tube simulations. Use wall thickness and plate speed to predict peak force. This CPU example requires Python 3.9 or later.
+A linear model trained on 24 runs predicts peak crush force from wall thickness and platen speed. Mean absolute error reaches 3.17 kN for thicker walls and 23.21 kN at higher speeds.
 
 ## Run the experiment
+
+Training and testing run on a CPU with Python 3.9 or later.
 
 1. Download [the data, script and expected output](../../assets/examples/tubes.zip). Extract the archive and enter `tubes`.
 2. Run `python3 fit.py`.
@@ -18,7 +20,7 @@ The training set covers four wall thicknesses (2.0, 2.5, 3.0 and 3.5 mm). Each t
 | Speed extrapolation | Four training values | 140 and 160 km/h | What happens at higher speeds? |
 | Thickness extrapolation | 4.0 mm | Six training speeds plus 30 and 110 km/h | What happens with thicker walls? |
 
-`fit.py` selects 48 named conditions and leaves the mesh study in the source table. It retains one `OK-FLAG` row for the main comparison and checks its effect separately.
+`fit.py` selects 48 named conditions and leaves the mesh study in the source table. The higher-speed split includes one flagged case, `cb_t2p0_v160`. The two-input model has a mean absolute error of 23.21 kN across eight cases and 23.68 kN across the seven unflagged cases.
 
 **How can you verify all 48 peaks?** Download `data/fe_inputs.zip` from the authors’ dataset. Place the archive in `tubes`. Run `python3 fit.py --check-peaks fe_inputs.zip`. The script recovers force from the axial contact impulse in each T01 record. It calculates plate travel from speed and the time at the end of each interval.
 
@@ -26,7 +28,7 @@ With travel limited to each case’s `L_W0_mm`, all 48 peaks match the table wit
 
 ## Compare three predictions
 
-Take the absolute difference between prediction and simulation for each case. Average the differences within each test set. All values are in kN. Smaller values indicate better agreement.
+Take the absolute difference between prediction and simulation for each case. Average the differences within each test set. Adding platen speed reduces error at higher speeds from 32.28 to 23.21 kN. All values are in kN.
 
 | Test | Training mean | Wall only | Wall and speed |
 | --- | ---: | ---: | ---: |
@@ -35,5 +37,11 @@ Take the absolute difference between prediction and simulation for each case. Av
 | Thicker wall | 153.56 | 6.01 | **3.17** |
 
 The last model fits `peak = intercept + a × thickness + b × speed`. The grid includes every combination of training speeds and wall thicknesses. This lets the script estimate slopes separately after centering both inputs. Recheck this condition when changing the split.
+
+<h2 id="comparison">Compare predictions with simulations</h2>
+
+At 3.5 mm and 160 km/h, the model predicts 428.56 kN. The simulation gives 464.87 kN, a difference of 36.31 kN. Signed error equals prediction minus simulation. Both bar scales run from 0 to 500 kN.
+
+<div data-figure="predictions"></div>
 
 [Inspect the largest errors](limits.md) · [Check the input records](data-procurement.md)

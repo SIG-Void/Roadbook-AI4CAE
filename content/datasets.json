@@ -1,0 +1,507 @@
+{
+  "https://data.mendeley.com/datasets/995pmsk2b2/3": {
+    "name": {
+      "zh": "AA6061-T6 方管",
+      "en": "AA6061-T6 tubes"
+    },
+    "size": {
+      "zh": "48 组压溃工况，另有 4 例网格对照",
+      "en": "48 crush cases and 4 mesh checks"
+    },
+    "formats": "CSV, RAD",
+    "method": "OpenRadioss",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "方管示例用 24 例训练。插值、速度和壁厚外推各测 8 例。",
+      "en": "The tube example trains on 24 cases and tests 8 each for interpolation, higher speed and thicker walls."
+    },
+    "sample": {
+      "zh": "cb_t2p0_v060 的壁厚为 2 mm，速度为 60 km/h，峰值力为 236.0701 kN。",
+      "en": "Case cb_t2p0_v060 has a 2 mm wall and a speed of 60 km/h. Peak force is 236.0701 kN."
+    },
+    "source": "https://github.com/SIG-Void/Roadbook-AI4CAE/blob/main/assets/examples/tubes/p366_48_all.csv"
+  },
+  "https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/tree/main/Car_Crash": {
+    "name": "GeoPT · Car-Crash",
+    "size": {
+      "zh": "131 个 VTK 文件",
+      "en": "131 VTK files"
+    },
+    "formats": "VTK, JSON",
+    "method": "OpenRadioss",
+    "license": "MIT",
+    "access": "open",
+    "training": {
+      "zh": "论文用 100 例训练、30 例测试。公开目录分别有 97 和 34 个 VTK 文件。",
+      "en": "The paper reports 100 training and 30 test cases. The folders contain 97 and 34 VTK files."
+    },
+    "sample": {
+      "zh": "sim_000 的 rotation_angle_deg 为 −45°。对应 VTK 给出各单元的峰值等效应力。",
+      "en": "For sim_000, rotation_angle_deg = −45°. The matching VTK gives peak von Mises stress per element."
+    },
+    "source": "https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/blob/01d8d735affe62ee111f449bab98a8bace5d0703/Car_Crash/simulations_info_train.json"
+  },
+  "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash": {
+    "name": "SHIFT-Crash",
+    "size": {
+      "zh": "约 5,200 次整车正碰",
+      "en": "About 5,200 frontal crashes"
+    },
+    "formats": "VTP, STL, JSON",
+    "method": "OpenRadioss 2024.1",
+    "license": "CC BY-NC 4.0",
+    "access": "gated",
+    "training": {
+      "zh": "每例 13 帧位移。应力标签从第 10 ms 开始，共 12 帧。",
+      "en": "Each case has 13 displacement frames. Stress labels start at 10 ms and cover 12 frames."
+    },
+    "sample": {
+      "zh": "数据卡示例 yaris_x00001 的前纵梁厚 1.2 mm，屈服强度为 400 MPa。",
+      "en": "The card shows yaris_x00001 with front rails 1.2 mm thick and a yield strength of 400 MPa."
+    },
+    "source": "https://huggingface.co/datasets/luminary-shift/SHIFT-Crash#paramsjson"
+  },
+  "https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135": {
+    "name": "DoE135",
+    "size": {
+      "zh": "135 次防撞梁撞柱",
+      "en": "135 bumper beam impacts"
+    },
+    "formats": "d3plot, RAD, JSON, CSV",
+    "method": "OpenRadioss",
+    "license": "CC BY-NC 4.0",
+    "access": "open",
+    "training": {
+      "zh": "CrashDefNet 用 108 例训练 CDN-B135。单张 RTX A4000 训练 25 轮耗时 7.3 小时。",
+      "en": "CrashDefNet trained CDN-B135 on 108 cases for 25 epochs in 7.3 hours on one RTX A4000."
+    },
+    "sample": {
+      "zh": "run4 的 Vel_X 为 −5 m/s，Thickness_Factor 为 0.7，柱直径为 254 mm。",
+      "en": "In run4, Vel_X = −5 m/s, Thickness_Factor = 0.7 and the pole diameter is 254 mm."
+    },
+    "source": "https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/blob/main/RAW_DATA/summary.csv",
+    "timing": "https://arxiv.org/html/2612.18233v1"
+  },
+  "https://github.com/Mohamedelrefaie/CarCrashNet": {
+    "name": "CarCrashNet",
+    "size": {
+      "zh": "14,742 次部件碰撞，825 次整车碰撞",
+      "en": "14,742 component and 825 vehicle crashes"
+    },
+    "formats": "VTKHDF",
+    "method": "OpenRadioss",
+    "license": {
+      "zh": "待公布",
+      "en": "Pending"
+    },
+    "access": "pending",
+    "training": {
+      "zh": "论文对质检后的 Yaris 算例按 8∶1∶1 划分训练、验证和测试集，测试集有 50 例。",
+      "en": "The paper splits screened Yaris runs 80/10/10 for training, validation and testing, with 50 test runs."
+    },
+    "sample": {
+      "zh": "仓库展示 Yaris 两种求解器的对照回放。撞柱算例的柱直径为 100 至 500 mm。",
+      "en": "The repository compares Yaris replays from two solvers. Beam tests vary pole diameter from 100 to 500 mm."
+    },
+    "source": "https://github.com/Mohamedelrefaie/CarCrashNet"
+  },
+  "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB": {
+    "name": "DeepJEB",
+    "size": {
+      "zh": "2,138 个发动机支架",
+      "en": "2,138 engine brackets"
+    },
+    "formats": "STEP, FEM, CSV, HDF5",
+    "method": "OptiStruct",
+    "license": "ODC-By 1.0",
+    "access": "open",
+    "training": {
+      "zh": "随机划分用 1,924 件训练、214 件测试。另有按形状和性能划分的清单。",
+      "en": "The random split has 1,924 training and 214 test parts. Other splits use shape or performance."
+    },
+    "sample": {
+      "zh": "Scalar.tar.gz 中的支架 10_30 有 158,221 个节点，质量为 0.643966 kg。",
+      "en": "In Scalar.tar.gz, bracket 10_30 has 158,221 nodes and a mass of 0.643966 kg."
+    },
+    "source": "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB/blob/main/Scalar.tar.gz"
+  },
+  "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB-PP": {
+    "name": "DeepJEB++",
+    "size": {
+      "zh": "15,360 个发动机支架",
+      "en": "15,360 engine brackets"
+    },
+    "formats": "OBJ, NPZ, CSV",
+    "method": {
+      "zh": "TetGen + 共轭梯度法",
+      "en": "TetGen + conjugate gradient"
+    },
+    "license": "ODC-By 1.0",
+    "access": "open",
+    "training": {
+      "zh": "按母体支架配对分组，13,361 件训练、1,999 件测试。",
+      "en": "Grouping by parent pair gives 13,361 training and 1,999 test parts."
+    },
+    "sample": {
+      "zh": "012-015-diag_xz_mm_IS02 的 mass_g 约为 238.61，体积约为 53,861.84 mm³。",
+      "en": "For 012-015-diag_xz_mm_IS02, mass_g is about 238.61 and volume is about 53,861.84 mm³."
+    },
+    "source": "https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB-PP/blob/main/deepjebpp_labels.csv"
+  },
+  "https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset": {
+    "name": {
+      "zh": "跨声速机翼",
+      "en": "Transonic Wings"
+    },
+    "size": {
+      "zh": "2,471 个常规样本，另有 3 个分布外样本",
+      "en": "2,471 standard and 3 out-of-distribution cases"
+    },
+    "formats": "VTK, VTU, HDF5, JSON",
+    "method": "ADflow + TACS",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "论文随机分配约 80% 的常规样本训练，验证和测试各约 10%。论文报告，各模型在 A100 集群上训练约需 9 至 116 秒。",
+      "en": "The study randomly assigned about 80% of standard samples to training and 10% each to validation and testing. The authors report about 9 to 116 seconds across models on an A100 cluster."
+    },
+    "sample": {
+      "zh": "0001 的马赫数为 0.85371，迎角为 2.716°，阻力系数为 0.029575。",
+      "en": "Case 0001 has Mach 0.85371, an angle of attack of 2.716° and a drag coefficient of 0.029575."
+    },
+    "source": "https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset/tree/main/dataset/0001",
+    "timing": "https://arxiv.org/html/2610.36442v1#S5"
+  },
+  "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-4801": {
+    "name": "DDACS",
+    "size": {
+      "zh": "32,466 次拉深与切边仿真",
+      "en": "32,466 drawing and cutting simulations"
+    },
+    "formats": "HDF5, CSV",
+    "method": "LS-DYNA",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "按 split 列划分，训练约占 80%，验证和测试各约 10%。",
+      "en": "The split column assigns about 80% to training and 10% each to validation and testing."
+    },
+    "sample": {
+      "zh": "258864.h5 的板厚为 0.99 mm，压边力为 250,000 N。",
+      "en": "In 258864.h5, sheet thickness is 0.99 mm and blankholder force is 250,000 N."
+    },
+    "source": "https://ddacs.readthedocs.io/en/stable/hdf5-structure/"
+  },
+  "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-5589": {
+    "name": "RDDAC",
+    "size": {
+      "zh": "18 类工况，9,000 次试验",
+      "en": "9,000 experiments in 18 categories"
+    },
+    "formats": "HDF5, CSV",
+    "method": {
+      "zh": "实物冲压与激光扫描",
+      "en": "Press tests and laser scanning"
+    },
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "按工况分层，7,200 例训练，验证和测试各 900 例。",
+      "en": "The stratified split gives 7,200 training, 900 validation and 900 test cases."
+    },
+    "sample": {
+      "zh": "0000.h5 属于验证集。参数表中压边力为 100 kN，平均冲头温度为 20.2 °C。",
+      "en": "0000.h5 is a validation case. The table lists 100 kN blankholder force and a mean punch temperature of 20.2 °C."
+    },
+    "source": "https://rddac.readthedocs.io/en/latest/process-parameters/"
+  },
+  "https://huggingface.co/datasets/BeyondXia1212/DrivAerRim": {
+    "name": "DrivAerRim",
+    "size": {
+      "zh": "904 款轮辋，同一车身",
+      "en": "904 rims on one body"
+    },
+    "formats": "STL, VTP, VTU, CSV",
+    "method": "STAR-CCM+ 2506 · RANS",
+    "license": "CC BY-NC 4.0",
+    "access": "open",
+    "training": {
+      "zh": "最大训练集 720 例，验证、测试各 92 例。",
+      "en": "The largest split has 720 training, 92 validation and 92 test cases."
+    },
+    "sample": {
+      "zh": "Rim0265 的整车 Cd 为 0.2334，左前车轮总成 Cd_FL 为 0.0116。",
+      "en": "Rim0265 has Cd = 0.2334 for the vehicle and Cd_FL = 0.0116 for the front left wheel assembly."
+    },
+    "source": "https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/blob/main/NumData/Force_Coefficients_Combined.csv"
+  },
+  "https://huggingface.co/datasets/neashton/drivaerml": {
+    "name": "DrivAerML",
+    "size": {
+      "zh": "500 个外形，484 例公开",
+      "en": "500 shapes, 484 public cases"
+    },
+    "formats": "STEP, STL, VTP, VTU, CSV",
+    "method": "OpenFOAM v2212 · RANS–LES",
+    "license": "CC BY-SA 4.0",
+    "access": "open",
+    "training": {
+      "zh": "full 划分用 400 例训练、34 例验证、50 例测试。PMRT 另用 48 例测试划分。R512 在单张 H100 上只预测 Cd 时训练约 1 小时，同时预测速度场约 4 小时。",
+      "en": "The full split has 400 training, 34 validation and 50 test cases. PMRT used a different split with 48 test cases. R512 trained on one H100 in about 1 hour for drag alone and 4 hours with velocity fields."
+    },
+    "sample": {
+      "zh": "run 1 按本车迎风面积计算，cd = 0.3035117，cl = 0.06772802。",
+      "en": "For run 1, cd = 0.3035117 and cl = 0.06772802 using the car’s own frontal area."
+    },
+    "source": "https://huggingface.co/datasets/neashton/drivaerml/blob/main/force_mom_all.csv",
+    "timing": "https://arxiv.org/html/2509.17182v1#S4.T3"
+  },
+  "https://github.com/Mohamedelrefaie/DrivAerNet": {
+    "name": "DrivAerNet++",
+    "size": {
+      "zh": "8,150 个设计，8,121 个阻力标签",
+      "en": "8,150 designs, 8,121 drag labels"
+    },
+    "formats": "STL, VTK, CSV",
+    "method": "OpenFOAM · RANS",
+    "license": "CC BY-NC 4.0",
+    "access": "open",
+    "training": {
+      "zh": "公开清单按设计划分，训练 5,819 例、验证 1,148 例、测试 1,154 例。论文另用 5,600 例训练 GCNN，4 张 A100 80 GB 跑 100 轮用时 49 小时。",
+      "en": "The public split has 5,819 training, 1,148 validation and 1,154 test IDs. The paper used 5,600 training cases. GCNN took 49 hours for 100 epochs on four 80 GB A100 GPUs."
+    },
+    "sample": {
+      "zh": "阻力表首行 ID 为 F_D_WM_WW_0001，Drag_Value 约为 0.275833。",
+      "en": "The first row pairs ID F_D_WM_WW_0001 with Drag_Value ≈ 0.275833."
+    },
+    "source": "https://www.dropbox.com/scl/fi/2rtchqnpmzy90uwa9wwny/DrivAerNetPlusPlus_Cd_8k_Updated.csv?rlkey=vjnjurtxfuqr40zqgupnks8sn&st=6dx1mfct&dl=1",
+    "timing": "https://arxiv.org/html/2406.09624v2#S5.T4"
+  },
+  "https://github.com/DrivAerStar/DrivAerStar": {
+    "name": "DrivAerStar",
+    "size": {
+      "zh": "论文共 12,000 例，下列为公开子集",
+      "en": "12,000 cases in the paper, public subset below"
+    },
+    "formats": "VTK, CSV",
+    "method": "STAR-CCM+ · RANS",
+    "license": "CC BY-NC-SA 4.0",
+    "access": "open",
+    "training": {
+      "zh": "公开子集的 train.csv 列出 1,200 例，test.csv 列出 50 例。",
+      "en": "The public subset lists 1,200 cases in train.csv and 50 in test.csv."
+    },
+    "sample": {
+      "zh": "训练清单首项 vtk_E/00000.vtk 为二进制 POLYDATA，含 370,118 个点。",
+      "en": "The first training file, vtk_E/00000.vtk, contains binary POLYDATA with 370,118 points."
+    },
+    "source": "https://huggingface.co/datasets/drivaerstar/DrivAerStar-Review/blob/main/vtk_E/00000.vtk"
+  },
+  "https://huggingface.co/datasets/andreacenzato/Ground-Wing": {
+    "name": "Ground-Wing",
+    "size": {
+      "zh": "194 种翼形，770 次仿真",
+      "en": "194 wing geometries, 770 simulations"
+    },
+    "formats": "VTP, VTU, CSV, YAML",
+    "method": "STAR-CCM+ 2310.01 · RANS",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "按翼形分层，训练 547 例、验证 72 例、测试 71 例。",
+      "en": "The stratified split groups cases by geometry, with 547 training, 72 validation and 71 test cases."
+    },
+    "sample": {
+      "zh": "测试例 0158_3030 的前后离地高度均为 30 mm，SCxav = 0.1347364。",
+      "en": "Test case 0158_3030 has front and rear ride heights of 30 mm and SCxav = 0.1347364."
+    },
+    "source": "https://huggingface.co/datasets/andreacenzato/Ground-Wing/blob/main/dataset_composition/run_db.csv"
+  },
+  "https://doi.org/10.5281/zenodo.21422698": {
+    "name": "CHN-T1",
+    "size": {
+      "zh": "33 条有效极曲线，35 个 CSV 文件",
+      "en": "33 valid polars, 35 CSV files"
+    },
+    "formats": "CSV",
+    "method": {
+      "zh": "欧洲跨声速风洞",
+      "en": "European Transonic Windtunnel"
+    },
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "风洞验证覆盖马赫数 0.20 至 0.90。",
+      "en": "Wind tunnel measurements cover Mach 0.20 to 0.90."
+    },
+    "sample": {
+      "zh": "Re65e5_Ma078.csv 中，迎角 2.64302° 时，CL 为 0.499655，CD 为 0.0307。",
+      "en": "At 2.64302° incidence, Re65e5_Ma078.csv gives CL = 0.499655 and CD = 0.0307."
+    },
+    "source": "https://zenodo.org/records/21422698/files/Re65e5_Ma078.csv?download=1"
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12391523/": {
+    "name": "AeroFlowData",
+    "size": {
+      "zh": "近 40 个模型，超过 500 个算例",
+      "en": "Nearly 40 models and over 500 cases"
+    },
+    "formats": "Tecplot, OpenFOAM, OpenCFD",
+    "method": {
+      "zh": "SA-IDDES, SST-IDDES, 风洞试验",
+      "en": "SA-IDDES, SST-IDDES, wind tunnel"
+    },
+    "license": {
+      "zh": "按平台条款",
+      "en": "Portal terms"
+    },
+    "access": "gated",
+    "training": {
+      "zh": "论文表 7 列出 CHN-T1 的 4 个仿真工况。",
+      "en": "Table 7 lists four CHN-T1 simulation cases."
+    },
+    "sample": {
+      "zh": "马赫数均为 0.70。迎角 5° 时，Re 为 3.565×10⁶。迎角 6° 时，Re 为 6.48×10⁶。",
+      "en": "At Mach 0.70, Re is 3.565×10⁶ at 5° incidence and 6.48×10⁶ at 6°."
+    },
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12391523/#Tab7"
+  },
+  "https://www.nssdc.ac.cn/nssdc_zh/html/task/cfd.html": {
+    "name": {
+      "zh": "国家数值风洞",
+      "en": "NSSDC CFD"
+    },
+    "size": {
+      "zh": "87 个标模算例",
+      "en": "87 reference cases"
+    },
+    "formats": {
+      "zh": "按算例提供",
+      "en": "Varies by case"
+    },
+    "method": {
+      "zh": "CFD 与试验",
+      "en": "CFD and experiments"
+    },
+    "license": {
+      "zh": "按平台条款",
+      "en": "Portal terms"
+    },
+    "access": "gated",
+    "training": {
+      "zh": "验证库含低速 18 例、亚跨声速 26 例、高速 43 例。",
+      "en": "The database covers 18 low-speed, 26 subsonic or transonic and 43 high-speed cases."
+    },
+    "sample": {
+      "zh": "查 CHN-T1 的几何和网格时，低速选第 3 例，亚跨声速选第 72 例。",
+      "en": "For CHN-T1, select case 3 for low speed or case 72 for subsonic and transonic flow."
+    },
+    "source": "https://www.nssdc.ac.cn/nssdc_zh/html/task/cfd.html"
+  },
+  "https://huggingface.co/datasets/yunplus/SuperWing": {
+    "name": "SuperWing",
+    "size": {
+      "zh": "4,239 种机翼，28,856 组流场",
+      "en": "4,239 wings, 28,856 flow fields"
+    },
+    "formats": "NPY, DAT, Parquet",
+    "method": "ADflow · RANS",
+    "license": "CC BY-SA 4.0",
+    "access": "open",
+    "training": {
+      "zh": "training_samples_index.txt 列出 25,985 个训练样本。",
+      "en": "The file training_samples_index.txt lists 25,985 training samples."
+    },
+    "sample": {
+      "zh": "index.npy 首行的外形和工况编号均为 0，迎角为 9.37249°，马赫数为 0.751997。",
+      "en": "The first row of index.npy gives shape 0, condition 0, an angle of attack of 9.37249° and Mach 0.751997."
+    },
+    "source": "https://huggingface.co/datasets/yunplus/SuperWing/blob/main/index.npy"
+  },
+  "https://huggingface.co/datasets/nvidia/HiLiftAeroML": {
+    "name": "HiLiftAeroML",
+    "size": {
+      "zh": "180 种构型，各 10 个迎角",
+      "en": "180 geometries, 10 angles of attack each"
+    },
+    "formats": "VTU, NPY, STEP, STL, CSV",
+    "method": "Fidelity Charles · WMLES",
+    "license": "CC BY 4.0",
+    "access": "open",
+    "training": {
+      "zh": "full 划分用 1,260 例训练、180 例验证、360 例测试。",
+      "en": "The full split has 1,260 training, 180 validation and 360 test cases."
+    },
+    "sample": {
+      "zh": "force_mom_all.csv 中，LHC001 在迎角 4° 时的 CL 为 1.383878，CD 为 0.149698。",
+      "en": "For LHC001 at 4° incidence, force_mom_all.csv gives CL = 1.383878 and CD = 0.149698."
+    },
+    "source": "https://huggingface.co/datasets/nvidia/HiLiftAeroML/blob/main/force_mom_all.csv"
+  },
+  "https://github.com/weixian001/TandemFoilSet--ICLR2026": {
+    "name": "TandemFoilSet",
+    "size": {
+      "zh": "单翼型 3,952 例，串列翼型 4,152 例",
+      "en": "3,952 single and 4,152 tandem airfoil cases"
+    },
+    "formats": "OpenFOAM, Pickle",
+    "method": "OpenFOAM",
+    "license": "CC BY-NC 4.0",
+    "access": "open",
+    "training": {
+      "zh": "论文默认按 8∶1∶1 划分训练、验证和测试集，外推实验另行划分。",
+      "en": "The authors use an 80/10/10 split for training, validation and testing. Extrapolation tests use separate splits."
+    },
+    "sample": {
+      "zh": "巡航数据分为三部分。第一份 cruise_randomFields_mgn_Part1.pickle 大小为 6.02 GB。",
+      "en": "The first of three cruise files, cruise_randomFields_mgn_Part1.pickle, contains 6.02 GB."
+    },
+    "source": "https://researchdata.ntu.edu.sg/file.xhtml?fileId=262611"
+  },
+  "https://huggingface.co/datasets/psetinek/multi-fidelity-airfoil": {
+    "name": "Multi-fidelity Airfoil",
+    "size": {
+      "zh": "1,627 个算例，各 11 档网格",
+      "en": "1,627 cases, 11 mesh levels each"
+    },
+    "formats": "HDF5, CSV",
+    "method": "OpenFOAM v2506 · simpleFoam",
+    "license": "ODbL",
+    "access": "open",
+    "training": {
+      "zh": "论文表 22 中，Transolver 在 A100 80 GB 上训练 42 次，平均每次约 8.9 小时。",
+      "en": "Table 22 reports about 8.9 hours per run across 42 Transolver training runs on an A100 80 GB."
+    },
+    "sample": {
+      "zh": "00001/10.h5 有 280,130 个网格单元，CL 为 0.002741678，CD 为 0.01061745。",
+      "en": "The file 00001/10.h5 has 280,130 cells, CL = 0.002741678 and CD = 0.01061745."
+    },
+    "source": "https://huggingface.co/datasets/psetinek/multi-fidelity-airfoil/blob/main/00001/10.h5",
+    "timing": "https://arxiv.org/html/2610.17221v1"
+  },
+  "https://huggingface.co/datasets/nvidia/AeroZoo": {
+    "name": "AeroZoo",
+    "size": {
+      "zh": "3,816 例，标准评测采用 2,816 例",
+      "en": "3,816 cases, 2,816 in the standard benchmark"
+    },
+    "formats": "TAR, domain.pdmsh, JSON",
+    "method": "OpenFOAM 14 · RANS",
+    "license": {
+      "zh": "CC BY 4.0，Zero-to-CAD 零件适用 Apache 2.0",
+      "en": "CC BY 4.0, Apache 2.0 for Zero-to-CAD parts"
+    },
+    "access": "open",
+    "training": {
+      "zh": "full 划分从 mean_stable 样本中选 2,011 例训练、290 例验证、515 例测试。ISLA 使用 v1.2 的 interior / full 划分，在 4 张 GB300 或 GB200 上训练 250 轮合计 113 GPU 小时，含验证与存档。",
+      "en": "The full split uses 2,011 training, 290 validation and 515 test cases from the mean_stable subset. ISLA used v1.2 interior / full. A 250-epoch run on four GB300 or GB200 GPUs consumed 113 GPU-hours including validation and checkpoints."
+    },
+    "sample": {
+      "zh": "index.json 中，seed 为 0 的样本有 5,874,816 个网格单元，solution_quality 为 mean_stable。",
+      "en": "In index.json, the sample with seed 0 has 5,874,816 cells and solution_quality = mean_stable."
+    },
+    "source": "https://huggingface.co/datasets/nvidia/AeroZoo/blob/main/index.json",
+    "timing": "https://arxiv.org/html/2611.17141v3#A4.SS6.SSS0.Px1"
+  }
+}

@@ -1,19 +1,19 @@
-The same linear model gave a mean absolute error of **3.17 kN** for 4.0 mm walls at 20 to 120 km/h. At 140 and 160 km/h, the error averaged **23.21 kN** for the four training thicknesses from 2.0 to 3.5 mm.
+The linear model made larger errors at speeds above its training range. At 140 and 160 km/h, mean absolute error reached **23.21 kN** across the four training thicknesses from 2.0 to 3.5 mm. For 4.0 mm walls at 20 to 120 km/h, it was **3.17 kN**.
 
 ## Test two directions with one model
 
-[Download 48 cases and code](../../assets/examples/tubes.zip). The model uses thickness and speed to predict peak force. Training speeds reach 120 km/h. All three tests use the same coefficients. [Training split](training.md)
+[Download 48 cases and code](../../assets/examples/tubes.zip). The model predicts peak force from wall thickness and crush speed. The maximum speed in the [training set](training.md) was 120 km/h. Interpolation and both extrapolation tests use the same fitted coefficients.
 
 ![Prediction errors for three sets of cases](../../assets/figures/error-en.svg "Each set has eight cases. OpenRadioss simulations supply the reference values.")
 
-**The model underestimated peak force by 36.31 kN at 3.5 mm and 160 km/h.** Find the `wall+speed` row for `speed` in `results.csv`. The largest error occurred in `cb_t3p5_v160`. The model predicted 428.56 kN. The simulation gave 464.87 kN. The `signed_error_kN` column gives the prediction minus the simulation value.
+**The largest error occurred at 3.5 mm and 160 km/h.** In `results.csv`, filter for `split = speed` and `model = wall+speed`. Find case `cb_t3p5_v160`. The model predicted 428.56 kN against 464.87 kN in simulation, an underestimate of 36.31 kN. The `signed_error_kN` column gives the prediction minus the simulation value.
 
-Repeat the simulation for high-speed designs with predictions just below the force limit. Consider the design margin and the cost of a wrong decision when choosing how many designs to check.
+An underestimate can admit a design that exceeds the force limit. Prioritize high-speed cases with predictions just below the limit for simulation. The design margin and consequences of misclassification determine how many cases warrant another check.
 
 ## Does a flagged run explain the error?
 
-For `cb_t2p0_v160`, the authors recorded a 5.90% reaction discrepancy and marked it `OK-FLAG`. Removing it gives a mean absolute error of 23.68 kN over seven cases. High speeds remain the difficult region.
+The authors flagged `cb_t2p0_v160` as `OK-FLAG` after a 5.90% discrepancy in the reaction force check. Excluding that case raised the mean absolute error from 23.21 kN to 23.68 kN across the remaining seven cases.
 
 ## Which cases would help next?
 
-Add training simulations between the previous speed limit and the target. Reserve a separate set of high speeds for testing. Compare errors on the same cases before and after adding data. The present study varies wall thickness and speed. A new material or section needs its own test.
+Add simulations between the highest training speed and the target speed. Reserve a separate set of high-speed cases for testing. Compare errors on those same cases before and after retraining. This experiment varies wall thickness and speed. A change in material or cross section requires a separate test set.

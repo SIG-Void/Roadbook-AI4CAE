@@ -68,9 +68,36 @@ def check():
         first_table = main[directory].select_one('article table')
         tasks = {a['href'][1:] for a in first_table.select('a[href^="#"]')} - set(order)
         assert len(tasks) == 13 and tasks <= ids[directory]
-        for row in json.loads((OUT/f'search-{lang}.json').read_text()):
+        search = json.loads((OUT/f'search-{lang}.json').read_text())
+        for row in search:
             link = urlsplit(row['url'])
             assert not link.fragment or unquote(link.fragment) in ids[OUT/link.path/'index.html'], row
+        links = {unquote(row['url']) for row in search}
+        for page in PAGES:
+            page_path = OUT/page.folder(lang)/'index.html'
+            doc = main[page_path]
+            for detail in doc.select("article details[id]:not(.inline-toc)"):
+                assert page.folder(lang) + "/#" + detail["id"] in links, detail["id"]
+            for group in doc.select('.field'):
+                controls = group.select("input")
+                assert len(controls) == len(group.select(".field-panel"))
+                assert len(group.select("input[checked]")) == 1
+                assert [el["id"] for el in controls] == [el["for"] for el in group.select("label")]
+            if page.key == "data":
+                profiles = doc.select('.dataset-profile')
+                names = {el["data-name"] for el in profiles}
+                assert len(names) == len(profiles)
+                for select in doc.select(".pair-choice select"):
+                    assert names == {opt["value"] for opt in select.select("option")}
+                for pair in doc.select(".pairs button"):
+                    assert {pair["data-left"], pair["data-right"]} <= names
+                assert all(len(el.select("dd")) == 7 and el.select_one("dd:last-child a") for el in profiles)
+            elif page.key == "training":
+                assert len(doc.select(".force-row:not(.force-head)")) == 24
+            elif page.key == "papers":
+                assert 8 <= len(doc.select(".paper-pick")) <= 10
+            elif page.key == "benchmarks":
+                assert len(doc.select(".run-trace[id]")) >= 4
     assert not missing, missing
     for page in PAGES:
         pair = [main[OUT/page.folder(lang)/'index.html'] for lang in LANGUAGES]

@@ -1,8 +1,8 @@
-The input files, run scripts and results help identify the tools for an engineering project. To repeat a simulation, also record the software version, units and boundary conditions.
+Identify the software from the solver inputs, run scripts and results. Before rerunning a case, match the original software version, units and boundary conditions.
 
 ## Geometry and meshing
 
-- [FreeCAD](https://www.freecad.org/) opens `.FCStd` projects. Locate the part, materials, fixed faces and loads in the model tree. [CADWorld](benchmarks.md#cadworld) includes a 200 N load case.
+- [FreeCAD](https://www.freecad.org/) opens `.FCStd` projects. Locate the part, materials, fixed faces and loads in the model tree. [CADWorld](benchmarks.md#cadworld) requires a 200 N force on a specified face in one task.
 - [Gmsh](https://gmsh.info/doc/texinfo/gmsh.html) uses `.geo` for geometry and meshing commands. The `.msh` file holds the mesh. Verify physical groups for inlets, walls and loaded faces after export.
 
 ## Structural mechanics

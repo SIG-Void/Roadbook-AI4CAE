@@ -1,19 +1,84 @@
-Can a model predict how a design change affects drag? Compare its prediction with simulation, then check the simulation against wind tunnel measurements under matching conditions.
+After Geely reduced body mass, simulated intrusion rose at one side impact point and fell at another. The model predicted the opposite change at both points. In WingBench, two search methods achieved similar mean lift-to-drag ratios. One produced valid designs in four of ten runs and the other in all ten.
 
-| Research question | First experiment | Comparison |
-| --- | --- | --- |
-| Can a model follow an entire crash? | [14 CrashDefNet tests](benchmarks.md#crashdefnet) | Compare average and final position errors, then check peak force. |
-| Does pressure prediction transfer to new body styles? | [CarBench across vehicle classes](benchmarks.md#carbench) | Compare two models on the same cars, then change the held-out class. |
-| Can tunnel data improve wing pressure predictions? | [NASA CRM at held-out angles](#nasa-crm) | Compare raw interpolation, registered interpolation and model correction against the same measurements. |
-| Can a lighter part withstand additional loads? | [100 CADAgentBench designs](benchmarks.md#cadagentbench) | Compare feasibility on public and held-out loads for the same designs. |
+<h2 id="reading">Ten selected papers</h2>
+
+<details class="paper-pick" id="pick-geely">
+<summary><b>Geely body panels</b> · The model predicted the wrong direction of change at two side impact points</summary>
+<p>At point 4, the original intrusion was 38.7 mm. The model predicted 37.6 mm after the panel changes. A full vehicle simulation gave 39.1 mm, an increase of 0.4 mm.</p>
+<p>Point 1 also changed in the opposite direction. The model predicted an increase from 58.0 to 58.4 mm. Simulation gave 57.0 mm. Find each point in Figure 4. In Table 4, subtract the baseline from each prediction and each simulation result. Compare the signs.</p>
+<p><a href="https://doi.org/10.3969/j.issn.1674-8484.2025.01.003">Figure 4 and Table 4</a> · <a href="cases.md#geely">Frontal impact results</a></p>
+</details>
+
+<details class="paper-pick" id="pick-crashdefnet">
+<summary><b>CrashDefNet</b> · Smoother force histories and deeper penetration into the rigid pole</summary>
+<p>The authors compared CDN-B135 with CDN-B135-RT, which trains on four consecutive steps. Across 14 pole impacts, the root mean square deviation in force from its 10 ms moving average fell from 4.7 to 2.4 kN. The simulation gave 3.1 kN.</p>
+<p>Average the maximum penetration into the rigid pole across the runs. It rose from 5.1 to 7.2 mm. The test combined familiar geometries and load conditions in new ways.</p>
+<p><a href="https://arxiv.org/html/2612.18233v1#S5.T6">Table 6</a> · <a href="https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/tree/main/RAW_DATA/TEST">14 test runs</a> · <a href="https://github.com/stofe94/crash-def-net/tree/main/examples/bumper_beam_doe">Training and rollout settings</a></p>
+</details>
+
+<details class="paper-pick" id="pick-transonic-wing">
+<summary><b>Transonic wings</b> · Surface pressure and wing box failure predictions on new geometries</summary>
+<p>The authors compared predictions of the wing box failure index on the in-distribution test set. Across ten random seeds, median R² was 0.8339 for the autoencoder and 0.7641 for proper orthogonal decomposition.</p>
+<p>On the new wing in Figure 9, the models captured local pressure features but struggled with the failure distribution. The authors assessed all three cases outside the training distribution visually.</p>
+<p><a href="https://arxiv.org/html/2610.36442v1#S5.F9">Figure 9</a> · <a href="wing.md#wingbox">Wing box stress</a> · <a href="https://github.com/ComputationalDesignLab/transonic-wing-aerostruct-data/blob/main/runscript_struct_auto_nirom.py">Autoencoder script</a> · <a href="https://github.com/ComputationalDesignLab/transonic-wing-aerostruct-data/blob/main/runscript_struct_pod_nirom.py">POD script</a></p>
+</details>
+
+<details class="paper-pick" id="pick-pfem">
+<summary><b>PFEM</b> · Effect of initial displacement on Newton iteration counts</summary>
+<p>The authors varied geometry, material and boundary conditions across 150 hyperelastic Cook’s membrane cases. At a relative error of 10⁻³, zero initial displacement required 8.38 Newton iterations on average. Starting from the neural prediction required 1.55.</p>
+<p>Table 1 counts only the prediction in the reported 0.122 seconds for PFEM. Include the subsequent finite element solve when comparing total time. Find the first iteration where the relative displacement error <code>rel_err</code> reaches 10⁻³. The script applies <code>--tol</code> to the residual norm.</p>
+<p><a href="https://arxiv.org/html/2601.03086v3#S5.T1">Table 1</a> · <a href="https://arxiv.org/html/2601.03086v3#S5.F18">Figure 18</a> · <a href="https://github.com/yizheng-wang/PFEM/blob/08e1d5668728bf44f1a923481e957f08b8bf8164/practical_problems/Hyper_cook/cook_PINO_transolver_finetune.py">Newton comparison script</a></p>
+</details>
+
+<details class="paper-pick" id="pick-cadagentbench">
+<summary><b>CADAgentBench</b> · Of 98 designs that passed the public checks, 70 passed the additional load cases</summary>
+<p>Of 100 GPT-6.1 Sol designs, 98 passed the visible load cases. After the judges added held-out cases to the same designs, 70 passed. Table 8 shows that 28 of the 30 failures had passed every visible check.</p>
+<p>The 310 extra cases mainly increase loads by 10% or change their direction or location. Count each design once and require it to pass every applicable case.</p>
+<p><a href="https://arxiv.org/html/2612.06015v1#A4.T8">Table 8</a> · <a href="https://arxiv.org/html/2612.06015v1#A2.SS3">Load variations</a> · <a href="https://github.com/cadagentbench/cadagentbench">Tasks and scoring code</a></p>
+</details>
+
+<details class="paper-pick" id="pick-drivaerrim">
+<summary><b>DrivAerRim</b> · Four turbulence models overestimated drag savings from front wheel deflectors</summary>
+<p>Tongji University and Chalmers compared four turbulence models with Volvo wind tunnel tests. For closed rims, RKE and LagEB both predicted a drag coefficient reduction of about 0.006, close to the measured change.</p>
+<p>Front wheel deflectors reduced the measured coefficient by 0.007. All four models overestimated the benefit. RKE came closest at about 0.010 and LagEB predicted about 0.014. The validation car had a detailed underbody. The 904 public simulations used a smooth one.</p>
+<p><a href="https://arxiv.org/html/2611.08842v1#Sx2.F1">Underbody geometry</a> · <a href="https://arxiv.org/html/2611.08842v1#Sx5.F10">Design changes</a> · <a href="https://arxiv.org/html/2611.08842v1#Sx5.F11">Wind tunnel results in Figure 11</a></p>
+</details>
+
+<details class="paper-pick" id="pick-carbench">
+<summary><b>CarBench</b> · Paired pressure predictions on 1,154 vehicle shapes</summary>
+<p>The authors compared surface pressure predictions for 1,154 cars. The original AB-UPT checkpoint beat TransolverLarge on 88.6% of them. Their mean relative L2 errors differed by 0.0099.</p>
+<p>The authors kept each car’s predictions together and resampled cars within body styles 10,000 times. The 95% confidence interval for the gap was 0.0082 to 0.0115. It measures variation across test samples after a single training run.</p>
+<p><a href="https://arxiv.org/html/2512.07847v2#Sx2.T1">Table 1</a> · <a href="https://arxiv.org/html/2512.07847v2#Sx2.SSx7">Paired comparison</a> · <a href="https://github.com/Mohamedelrefaie/CarBench">Evaluation code and checkpoints</a></p>
+</details>
+
+<details class="paper-pick" id="pick-crm">
+<summary><b>NASA CRM</b> · Effects of spatial alignment and model correction on wing pressure predictions</summary>
+<p>The authors mapped wind tunnel measurements from pressure-sensitive paint onto the computational mesh before learning a correction. At Mach 0.85 and 1.5° incidence, registration alone raised interpolation R² by 0.106. The model added 0.094.</p>
+<p>At 3°, the respective gains were 0.101 and 0.196. Subtract adjacent R² values in Table 2 to recover each gain. Both tests measure interpolation at held-out angles on one geometry.</p>
+<p><a href="https://arxiv.org/html/2609.04267v1#S3.T2">Table 2</a> · <a href="https://arxiv.org/html/2609.04267v1#A1.F4">Registration in Figure 4</a> · <a href="https://huggingface.co/datasets/luminary-shift/WING">Pretraining simulations</a></p>
+</details>
+
+<details class="paper-pick" id="pick-wingbench">
+<summary><b>WingBench</b> · Similar mean lift-to-drag ratios, six more valid recommendations in ten runs</summary>
+<p>At a target lift coefficient of 0.41, each run allowed 32 CFD queries. CMA-ES without feedback selected from a fixed candidate pool. It returned valid recommendations in four of ten runs, with a mean lift-to-drag ratio of 33.22.</p>
+<p>Using feedback to generate candidates yielded ten valid recommendations in ten runs, averaging 33.04. Both averages cover successful runs only. Filter for <code>task=nominal</code> and <code>checkpoint=32</code>. Count deliveries by method, then average <code>ld</code> for successful rows.</p>
+<p><a href="https://arxiv.org/html/2611.28418v2#S6.F3">Figure 3</a> · <a href="https://github.com/davidxia3/wingbench/blob/main/data/recommendations.csv">Recommendations by run</a></p>
+</details>
+
+<details class="paper-pick" id="pick-cfd-forge">
+<summary><b>CFD Forge</b> · Mean drag drifted by 0.075% as lateral force oscillations grew</summary>
+<p>In the final assessment window for flow past a cube, mean drag coefficient was 1.412. Drift stayed below the 2% limit. Mean absolute lateral force in the second half was 2.10 times the first, above the limit of 1.25.</p>
+<p>The authors applied these checks retrospectively to a separate run and classified the flow as still developing. Use the 500 samples with 59.98 &lt; t ≤ 79.98. Split at dimensionless time 69.98, including that instant in the second interval. Average the absolute values of <code>fz</code> in each interval.</p>
+<p><a href="https://arxiv.org/html/2610.14104v1#S5.F8">Figure 8</a> · <a href="https://github.com/aakashoza31/physics-constrained-cfd-agent/blob/main/cases/cube/drifting_wake/reference/force_history.json">Force history</a> · <a href="https://github.com/aakashoza31/physics-constrained-cfd-agent/blob/main/evidence/cube/drifting_wake/evidence/stationarity.json">Recorded decision</a></p>
+</details>
 
 ## Vehicle structures and crash simulation
 
-- [Body panel thickness](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2025.01.003 "Multidisciplinary design optimization of a vehicle body for lightweight based on a neural network surrogate model") (2025) — Zhejiang University and Geely used a neural network to select body panel thicknesses. Table 4 reports a 7.5 kg mass reduction. Simulated frontal intrusion fell 1.9 mm below the original and exceeded the prediction by 1.6 mm. [Compare the three results](cases.md#geely)
-- [Side curtain airbag deployment](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2026.03.003 "Machine learning-based method for predicting the performance of automotive side curtain airbags") (2026) — Autoliv’s Shanghai team trained separate models for inflation volume and deployed shape using simulation data. Compare the predicted and reference outlines. In 93.3% of test samples, the intersection over union exceeded 0.8.
+- [Body panel thickness](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003 "Multidisciplinary design optimization of a vehicle body for lightweight based on a neural network surrogate model") (2025) — Zhejiang University and Geely used a neural network to select body panel thicknesses. Table 4 reports a 7.5 kg mass reduction. Simulated frontal intrusion fell 1.9 mm below the original and exceeded the prediction by 1.6 mm. [Compare the three results](cases.md#geely)
+- [Side curtain airbag deployment](https://doi.org/10.3969/j.issn.1674-8484.2026.03.003 "Machine learning-based method for predicting the performance of automotive side curtain airbags") (2026) — Autoliv’s Shanghai team trained separate models for inflation volume and deployed shape using simulation data. Compare the predicted and reference outlines. In 93.3% of test samples, the intersection over union exceeded 0.8.
 - [CrashDefNet](https://arxiv.org/abs/2612.18233 "CrashDefNet: Autoregressive Crash Prediction on Finite Element Meshes with Contact and Material State in the Loop") (December 2026 preprint) — The model predicts bumper beam deformation and stress every 2 ms. Table 5 reports 26.1 MPa root mean square error in von Mises stress for single steps and 99.9 MPa across the rollout. [135 simulations](data.md#openradioss-doe135) · [Model code](https://github.com/stofe94/crash-def-net) · [Test replay](benchmarks.md#crashdefnet)
 - [Crashtral](https://arxiv.org/abs/2612.04257 "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation") (December 2026 preprint) — With ten Pickup 3 training cases, relative L2 displacement error on the test set reached 5.3% after fine-tuning and 11.4% from scratch. During fine-tuning of the M model, half of each batch came from the eight pretraining vehicles. [Figure 11 and training setup](https://arxiv.org/html/2612.04257v1#S5.F11) · [Weight release plans](models.md#crashtral)
-- [CarCrashNet](https://arxiv.org/abs/2605.07098 "CarCrashNet: A Large-Scale Dataset and Hierarchical Neural Solver for Data-Driven Structural Crash Simulation") (2026) — The study covers bumper beams striking a pole and crashes of three vehicle models. The neural solver predicts deformation by component. Start with the Yaris comparison of OpenRadioss, LS-DYNA and physical tests. [Results and release status](https://github.com/Mohamedelrefaie/CarCrashNet)
+- [CarCrashNet](https://arxiv.org/abs/2605.07098 "CarCrashNet: A Large-Scale Dataset and Hierarchical Neural Solver for Data-Driven Structural Crash Simulation") (2026) — The study covers bumper beams striking a pole and crashes of three vehicle models. The neural solver predicts deformation by component. The Yaris case compares OpenRadioss results with LS-DYNA simulations and physical tests. [Results and release status](https://github.com/Mohamedelrefaie/CarCrashNet)
 - [Side pole impact](https://arxiv.org/abs/2605.11784 "Crash Assessment via Mesh-Based Graph Neural Networks and Physics-Aware Attention") (2026) — How much cabin space remains after a side pole impact? Across 25 vehicle test cases, the best hybrid model achieved a time-averaged root mean square error of 3.20 mm. Side views reveal local deformation patterns.
 - [GeoPT](https://arxiv.org/abs/2602.20399 "GeoPT: Scaling Physics Simulation via Lifted Geometric Pre-Training") (2026) — The Car-Crash task varies the impact angle on one vehicle geometry. The target is each element’s maximum 2D von Mises stress over the entire crash. Figure 19 shows the field at 26.93°. [Crash data](https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/tree/main/Car_Crash)
 
@@ -35,7 +100,7 @@ Can a model predict how a design change affects drag? Compare its prediction wit
 
 - [CADAgentBench](https://arxiv.org/abs/2612.06015 "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows") (2026) — Agents design parts for specified loads and interfaces or remove mass from existing designs. They can run a solver during design. An independent verifier then applies additional load cases. [Tasks and scoring](https://github.com/cadagentbench/cadagentbench)
 - [PFEM](https://arxiv.org/abs/2601.03086 "Pretrain Finite Element Method: A Pretraining and Warm-start Framework for PDEs via Physics-Informed Neural Operators") (2026) — A neural operator initializes a finite element solver. Compare predicted and zero initial displacements on perforated plates with identical meshes, loads and stopping criteria. Then examine Newton iterations on the nonlinear Cook membrane. [Data generation and training](models.md#pfem)
-- [FEM-Bench v2](https://arxiv.org/abs/2611.21176 "Scientific Coding with Large Language Models: Evidence from Finite Element Analysis") (2026) — The study tests two skills separately. Can a model implement a finite element method? Can its tests detect defective implementations? The 17 tasks cover nonlinearity, loading history and structural dynamics. [Evaluation code](https://github.com/erfanhamdi/FEM-Bench-v2)
+- [FEM-Bench v2](https://arxiv.org/abs/2611.21176 "Scientific Coding with Large Language Models: Evidence from Finite Element Analysis") (2026) — The authors score the correctness of finite element implementations and the ability of generated tests to detect defects separately. The 17 tasks cover nonlinearity, loading history and structural dynamics. [Evaluation code](https://github.com/erfanhamdi/FEM-Bench-v2)
 - [CADWorld](https://arxiv.org/abs/2609.16251 "CADWorld: Computer-Use Benchmark for Long-Horizon Computer-Aided Design") (2026) — Agents operate the FreeCAD interface. In the 200 N example, the verifier checks both the saved analysis objects and the exported values. These checks help isolate errors in model setup and export. [200 N task](https://github.com/Zdong104/CADWORLD/blob/main/evaluation_examples/examples/fem/freecad-fem-001.json)
 - [VFEAgent](https://arxiv.org/abs/2605.28978 "VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis") (2026) — The system reads a diagram and text. It records nodes, connectivity, materials, supports and loads before writing a simulation script. Check the direction and location of each force against the diagram.
 

@@ -1,4 +1,4 @@
-At 60 km/h, the simulated **peak force in the first 6 ms** rose by 62.25 kN, about 26.4%. Wall thickness increased from 2.0 to 2.5 mm. The external dimensions stayed the same.
+At 60 km/h, increasing the wall thickness from 2.0 to 2.5 mm raised the simulated **peak force in the first 6 ms** by 62.25 kN. This increase was about 26.4%. Both tubes had the same external dimensions.
 
 ## Force at the moving plate
 
@@ -6,13 +6,13 @@ At 60 km/h, the simulated **peak force in the first 6 ms** rose by 62.25 kN, abo
 
 ![Crushing force over time for two tube walls](../../assets/figures/force-en.svg "Interface force during the first 6 ms. The dots mark the peaks.")
 
-A crash box absorbs energy as it deforms. The area under a force–displacement curve measures work over that stroke. Peak force tells you the highest load during the interval. A design team can limit this peak while comparing energy absorption. [Mazda’s crash box](mazda.md#crash)
+A crash box absorbs energy as it deforms. The area under the force–displacement curve gives the work done by the plate over that stroke. Designers can compare energy absorption at a common limit on peak force transmitted to the body. [Mazda’s crash box](mazda.md#crash)
 
 ## Recover force from impulse
 
-[Download the data and code](../../assets/harbor/crash-peak.zip). Extract the archive. Run `python3 solution/peak.py` in `crash-peak`. Each input file has 600 samples of time and cumulative axial impulse.
+[Download the data and code](../../assets/harbor/crash-peak.zip). Extract the archive. Run `python3 solution/peak.py` in `crash-peak`. Each input file contains 600 rows. The columns `time_s` and `impulse_z_Ns` record sample time and cumulative contact impulse along the Z axis.
 
-Divide each impulse change by the actual time interval to obtain an average force. Compression has a negative sign in these records. Reverse the sign and divide by 1,000 to convert N to kN. Use the end of the interval as its timestamp.
+Divide each change in impulse by the elapsed time to obtain the average force for that interval. Compression has a negative sign in these records. Reverse the sign and divide by 1,000 to convert N to kN. The script reports the largest interval average and the time when that interval ended.
 
 | Wall | Peak in the first 6 ms | Interval end |
 | --- | ---: | ---: |
@@ -23,6 +23,6 @@ Divide each impulse change by the actual time interval to obtain an average forc
 
 The first intervals last 10.0683 μs and 10.0808 μs respectively. Assuming a fixed 10 μs step changes the forces. Both peaks match `PCF_raw_kN` for `cb_t2p0_v060` and `cb_t2p5_v060` in [the case table](../../assets/examples/tubes/p366_48_all.csv).
 
-**The stroke range also matters.** Over the full records, the 2.0 mm tube reaches 878.12 kN after 199.83 mm of travel. The 2.5 mm tube reaches 529.23 kN after 187.83 mm. Use the same stroke range to compare the two walls.
+**The ranking reverses over the full records.** The 2.0 mm tube reached 878.12 kN after 199.83 mm of travel. The 2.5 mm tube reached 529.23 kN after 187.83 mm. Use the same stroke range to compare wall thicknesses.
 
 [Check four values in Harbor](harbor.md) · [Train a model to predict the peak](training.md)

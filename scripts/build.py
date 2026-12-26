@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import posixpath
+import runpy
 import re
 import shutil
 import subprocess
@@ -95,6 +96,37 @@ def slug(text):
     return re.sub(r"[^\w\-]+", "-", text.casefold()).strip("-") or "section"
 
 
+def add_comparison(doc, lang):
+    facts = json.loads((ROOT / "content/datasets.json").read_text())
+    template = ENV.get_template("datasets.html")
+    groups = []
+    for heading in doc.select("h2:not(#compare)"):
+        items = []
+        for li in heading.find_next_sibling("ul").select("li"):
+            record = {k: v[lang] if isinstance(v, dict) else v
+                      for k, v in facts.pop(li.a["href"]).items()}
+            record.setdefault("timing", "")
+            record["code"] = hashlib.sha256(li.a["href"].encode()).hexdigest()[:10]
+            items.append(record)
+            card = template.render(zh=lang == "zh", record=record)
+            li.append(BeautifulSoup(card, "html.parser"))
+        groups.append((heading.get_text(strip=True), items))
+    if facts:
+        raise ValueError(f"Unmatched dataset records: {list(facts)}")
+    controls = template.render(zh=lang == "zh", groups=groups)
+    doc.find(id="compare").insert_after(BeautifulSoup(controls, "html.parser"))
+
+
+def tube_predictions():
+    # Use exactly the model and split shipped in the downloadable experiment.
+    experiment = runpy.run_path(str(ROOT / "assets/examples/tubes/fit.py"))
+    split = experiment["split"]
+    rows = list(experiment["load"]())
+    predict = experiment["fit"]([(t, v, y) for t, v, y, _ in rows if split(t, v) == "train"])["wall+speed"]
+    return {key: sorted((t, int(v), predict(t, v), y) for t, v, y, _ in rows if split(t, v) == key)
+            for key in ("speed", "thickness", "interpolation")}
+
+
 def read_page(page, lang, figure_versions):
     source = ROOT / "content" / lang / (page.key + ".md")
     doc = BeautifulSoup(MARKDOWN(source.read_text()), "html.parser")
@@ -112,6 +144,18 @@ def read_page(page, lang, figure_versions):
         target = BY_KEY[Path(link.path).stem]
         other = "zh" if link.path.startswith("../zh/") else lang
         a["href"] = page_link(target, other, page.folder(lang)) + ("#" + link.fragment if link.fragment else "")
+
+    for slot in doc.select("[data-figure]"):
+        key = slot["data-figure"]
+        def figure(name):
+            return relative(page.folder(lang), "assets/figures/" + name) + "?v=" + figure_versions[name]
+        if key == "predictions":
+            html = ENV.get_template("predictions.html").render(zh=lang == "zh", results=tube_predictions())
+        else:
+            # max(x) - min(x) over the 9,314 deformed nodes, run 54, in mm.
+            html = ENV.get_template("fields.html").render(key=key, zh=lang == "zh", figure=figure,
+                        lengths=["1,439.7", "1,279.2", "1,082.2", "900.0", "681.5"])
+        slot.replace_with(BeautifulSoup(html, "html.parser"))
 
     for image in doc.select("p > img:only-child"):
         caption = image.attrs.pop("title", "")
@@ -186,11 +230,17 @@ def read_page(page, lang, figure_versions):
             task = row.td.a.get_text(strip=True)
             row["id"] = task.casefold().replace("_","-")
             search.append({"label": task, "text": row.get_text(" ", strip=True), "anchor": row["id"]})
+    for detail in doc.select("details[id]"):
+        search.append({"label": detail.summary.get_text(" ", strip=True),
+                       "text": " ".join(p.get_text(" ", strip=True) for p in detail.select("p")),
+                       "anchor": detail["id"]})
     for h in doc.select("h2,h3"):
         chunks = []
         for sibling in h.next_siblings:
             if sibling.name in ("h2", "h3"):
                 break
+            if sibling.name == "details" and sibling.has_attr("id"):
+                continue
             if sibling.name and (page.key not in CATALOG or sibling.name != "ul"):
                 chunks.append(sibling.get_text(" ", strip=True))
         entry = {"label": h.get_text(strip=True), "text": " ".join(chunks), "anchor": h["id"]}
@@ -199,7 +249,14 @@ def read_page(page, lang, figure_versions):
         search.append(entry)
     search.append({"label": page.title(lang), "text": description, "anchor": ""})
     count = sum(h["level"] == "h2" for h in headings) if page.key == "benchmarks" else len(entries)
-    return dict(body=str(doc), headings=headings, count=count, description=description, intro_html=intro_html,
+    if page.key == "data":
+        add_comparison(doc, lang)
+        for profile in doc.select(".dataset-profile"):
+            profile["id"] = "sample-" + profile["data-code"]
+            search.append({"label": profile["data-name"] + (" · 样本" if lang == "zh" else " · Sample"),
+                           "text": profile.dl.get_text(" ", strip=True), "anchor": profile["id"]})
+    views = {v["id"] for v in doc.select(".field[id], .field input[id]")}
+    return dict(body=str(doc), view_ids=views, headings=headings, count=count, description=description, intro_html=intro_html,
                 search=search, resource_sources=resource_sources)
 
 
@@ -266,6 +323,7 @@ def build():
             other = content["en" if lang == "zh" else "zh", page.key]
             other_ids = {entry["anchor"] for entry in other["search"] if entry["anchor"]}
             fragments = {entry["anchor"]: entry["anchor"] for entry in data["search"] if entry["anchor"] in other_ids}
+            fragments.update({key: key for key in sorted(data["view_ids"] & other["view_ids"])})
             translated_sources = {source: anchor for anchor, source in other["resource_sources"].items()}
             for anchor, source in data["resource_sources"].items():
                 if source in translated_sources:

@@ -1,14 +1,20 @@
-翼型是机翼的二维截面。做成三维机翼后，翼展方向的载荷分布、翼尖流动和结构变形都会影响设计。升阻比还随飞行工况改变。
+翼型描述机翼的二维截面。比较两片机翼的升阻比，还要给定马赫数和升力条件。沿翼展变化的载荷、翼尖流动和翼盒变形都会影响结果。
 
 ## 从二维截面到整片机翼
 
-哈尔滨工业大学、上海人工智能实验室和上海飞机设计研究院等单位的 [AFBench](https://hitcslj.github.io/afbench/) 收录 20 万个翼型。可以给定几何与气动条件，要求模型生成截面，或者拖动局部控制点修改外形。把几个截面沿翼展排开时，还要指定弦长、扭转和后掠。
+哈尔滨工业大学、上海人工智能实验室和上海飞机设计研究院等单位的 [AFBench](https://hitcslj.github.io/afbench/) 收录 20 万个翼型。模型根据几何和气动条件生成翼型，也能按指定的控制点修改局部轮廓。把几个截面沿翼展排开时，还要指定弦长、扭转和后掠。
 
-[WingBench](benchmarks.md#wingbench) 使用 38 个参数描述机翼。每个候选方案都要在指定升力条件下计算三个马赫数的升阻比，再取几何平均值。能否在全部工况下得到有效解，直接影响一版设计能否计分。
+OpenFOAM 算例 00001 中，翼型和来流条件保持不变。网格从 7,442 个节点加密到 179,668 个节点后，升力系数从 −0.00503 变为 +0.00274。两个值都接近零，方向判断却相反。
+
+<div data-figure="airfoil"></div>
+
+<div class="field-note">来流 63.087 m/s，迎角 −3.437°。颜色和等值线表示速度大小。两幅全景图共用色标。根据 Setinek 等人的 <a href="https://huggingface.co/datasets/psetinek/multi-fidelity-airfoil/tree/main/00001">OpenFOAM 算例 00001</a> 绘制，数据采用 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> 许可。</div>
+
+[WingBench](benchmarks.md#wingbench) 使用 38 个参数描述机翼。每个候选方案都要在指定升力条件下计算三个马赫数的升阻比，再取几何平均值。三个工况都有有效解，方案才能计分。
 
 ## 用 CHN-T1 的风洞数据核对工况
 
-[CHN-T1](https://doi.org/10.5281/zenodo.21422698) 是中国大型飞机标准模型。下面使用该模型的风洞测量值。读数对应试验中的整机模型，WingBench 另有自己的机翼和算例。
+[CHN-T1](https://doi.org/10.5281/zenodo.21422698) 是中国大型飞机标准模型。WingBench 评估单独的机翼，CHN-T1 风洞试验测量整机的升力和阻力。每次扫描固定马赫数，记录迎角变化时的气动力。
 
 ![CHN-T1 两档马赫数下的迎角与升力系数曲线](../../assets/figures/lift-zh.svg "从两次风洞扫描中截取 −4° 到 6° 的读数。圆点标出迎角 1.9° 到 2.1° 内的平均值。")
 
@@ -38,6 +44,18 @@
 
 ## 气动结果怎样传给结构工程师？
 
-把翼面压力映射到结构网格，核对映射前后的合力和相对翼根的力矩。结构工程师再用机翼的材料、蒙皮厚度和连接条件计算翼尖挠度与翼盒应力。[机翼算例 0001](https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset/tree/main/dataset/0001) 提供了可以配对阅读的表面数据与结构结果。
+气动工程师把翼面压力映射到结构网格，核对映射前后的合力和相对翼根的力矩。结构工程师根据材料、蒙皮厚度和连接条件计算翼尖挠度与翼盒应力。[机翼算例 0001](https://huggingface.co/datasets/computationaldesignlab/transonic-wing-aerostruct-dataset/tree/main/dataset/0001) 的翼面压力与翼盒应变对应同一飞行工况。
+
+在马赫数 0.854、迎角 2.716° 的工况下，翼盒中面的等效应力峰值出现在翼根附近。竖向位移在翼尖附近达到最大值 437.7 mm。
+
+<div data-figure="wingbox"></div>
+
+<div class="field-note">Koratikere 等人，<a href="https://arxiv.org/html/2610.36442v1">跨声速机翼研究，表 4</a>。据公开的 TACS 节点结果绘制，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。颜色取单元四个节点的平均值，几何保持原形。</div>
+
+<details class="run-trace">
+<summary>怎样复核这张应力图？</summary>
+<p>在 <code>structural_solution.vtk</code> 中读取中面应变 <code>ex0</code>、<code>ey0</code> 和工程剪应变 <code>exy0</code>。按铝合金的线弹性平面应力关系计算三个应力分量。弹性模量取 70 GPa，泊松比取 0.3。</p>
+<p>每个节点的等效应力为 √(σₓ² − σₓσᵧ + σᵧ² + 3τₓᵧ²)。节点最大值约为 99.2 MPa。若要检查蒙皮上下表面的应力，还要计入弯曲。</p>
+</details>
 
 [中国工业案例中的试验对照](cases.md#comac) · [原始测量与数据说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893747/)

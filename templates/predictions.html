@@ -1,0 +1,23 @@
+<div class="field forecast" id="predictions" role="group" aria-label="{{ '测试集' if zh else 'Test split' }}">
+  {% for group, rows in results.items() %}
+    {% set name = (['速度外推','壁厚外推','插值'] if zh else ['New speeds','Thicker walls','Interpolation'])[loop.index0] %}
+    <input type="radio" name="split" id="split-{{ group }}" {{ 'checked' if loop.first else '' }}>
+    <label for="split-{{ group }}">{{ name }}</label>
+    <div class="field-panel">
+      <div class="force-row force-head">
+        <span>mm · km/h</span>
+        <span>{{ '预测' if zh else 'Model' }} <small>kN</small></span>
+        <span>{{ '仿真' if zh else 'FEA' }} <small>kN</small></span>
+        <span>{{ '偏差' if zh else 'Error' }} <small>kN</small></span>
+      </div>
+      {% for wall,speed,model,fea in rows %}
+      <div class="force-row">
+        <span>{{ wall }} · {{ speed }}</span>
+        <span style="--force: {{ model/5 }}%">{{ '%.2f'|format(model) }}</span>
+        <span style="--force: {{ fea/5 }}%">{{ '%.2f'|format(fea) }}</span>
+        <span>{{ '%+.2f'|format(model-fea) }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

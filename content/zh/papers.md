@@ -1,19 +1,84 @@
-车身改形后，模型能算准阻力变化吗？用同一工况的仿真结果检查模型，再用风洞实测检查仿真。
+吉利车身减重后，整车仿真中两个侧碰测点的侵入量一增一减，模型对这两处的预测都与仿真结果相反。WingBench 的两种搜索方法得到的平均升阻比相近。在各自的 10 轮搜索中，一种方法有 4 轮给出有效方案，另一种方法每轮都给出了有效方案。
 
-| 研究问题 | 先读哪组实验 | 比较什么 |
-| --- | --- | --- |
-| 碰撞预测能跟上整个变形过程吗？ | [CrashDefNet 的 14 组测试](benchmarks.md#crashdefnet) | 对比全程和末步的位置误差，再看受力峰值。 |
-| 换车身后，表面压力还预测得准吗？ | [CarBench 跨车型测试](benchmarks.md#carbench) | 固定同一批测试车，比较两种模型，再换车身类别。 |
-| 风洞数据能修正翼面压力预测吗？ | [NASA CRM 留出迎角实验](#nasa-crm) | 用同一组实测值检查直接插值、配准后插值和模型校正。 |
-| 轻量化方案能承受额外载荷吗？ | [CADAgentBench 的 100 道设计题](benchmarks.md#cadagentbench) | 对同一批设计依次检查公开工况和预留工况。 |
+<h2 id="reading">10 篇重点论文</h2>
+
+<details class="paper-pick" id="pick-geely">
+<summary><b>吉利车身减重</b> · 两个侧碰测点的侵入量变化与预测方向相反</summary>
+<p>浙江大学与吉利的研究中，侧碰第 4 个测点的原始侵入量为 38.7 mm。优化模型预测降到 37.6 mm，整车仿真复核得到 39.1 mm，比原方案多 0.4 mm。</p>
+<p>第 1 个测点的变化也与预测相反。原方案为 58.0 mm，模型预测增至 58.4 mm，仿真验证降至 57.0 mm。按图 4 找到测点，再把表 4 的优化值和验证值分别减去基础值，比较两次计算的符号。</p>
+<p><a href="https://doi.org/10.3969/j.issn.1674-8484.2025.01.003">图 4 与表 4</a> · <a href="cases.md#geely">正碰结果对照</a></p>
+</details>
+
+<details class="paper-pick" id="pick-crashdefnet">
+<summary><b>CrashDefNet</b> · 受力曲线更平滑，节点穿入刚性柱更深</summary>
+<p>作者用同一组 14 次撞柱仿真比较两种训练方法。与 CDN-B135 相比，用连续 4 步训练的 CDN-B135-RT 将车体受力的波动从 4.7 kN 降到 2.4 kN。这里用相对 10 ms 滑动均值的均方根偏差衡量波动，仿真参考值为 3.1 kN。</p>
+<p>逐例找出节点穿入刚性柱的最大深度，再取平均，结果从 5.1 mm 增至 7.2 mm。测试使用训练中已有的几何，考查的是工况的新组合。</p>
+<p><a href="https://arxiv.org/html/2612.18233v1#S5.T6">表 6</a> · <a href="https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/tree/main/RAW_DATA/TEST">14 组测试数据</a> · <a href="https://github.com/stofe94/crash-def-net/tree/main/examples/bumper_beam_doe">训练与预测配置</a></p>
+</details>
+
+<details class="paper-pick" id="pick-transonic-wing">
+<summary><b>跨声速机翼</b> · 新翼形上的表面压力与翼盒失效指标预测</summary>
+<p>作者用 10 个随机种子分别训练模型，再在同分布测试集上比较结果。预测翼盒失效指标分布时，自编码器的决定系数 R² 中位数为 0.8339，本征正交分解模型为 0.7641。</p>
+<p>换成训练范围外的翼形，模型仍能捕捉局部压力特征，翼盒失效指标的预测却出现明显偏差。图 9 展示了第一个新翼形。作者对 3 个新算例只做了图形对照。</p>
+<p><a href="https://arxiv.org/html/2610.36442v1#S5.F9">图 9</a> · <a href="wing.md#wingbox">查看翼盒应力</a> · <a href="https://github.com/ComputationalDesignLab/transonic-wing-aerostruct-data/blob/main/runscript_struct_auto_nirom.py">自编码器脚本</a> · <a href="https://github.com/ComputationalDesignLab/transonic-wing-aerostruct-data/blob/main/runscript_struct_pod_nirom.py">本征正交分解脚本</a></p>
+</details>
+
+<details class="paper-pick" id="pick-pfem">
+<summary><b>PFEM</b> · 位移初值对牛顿迭代次数的影响</summary>
+<p>在 150 个超弹性 Cook 膜算例中，几何、材料和边界条件同时变化。相对误差达到 10⁻³ 时，从零位移开始平均需要 8.38 次牛顿迭代，从神经算子预测的位移开始需要 1.55 次。</p>
+<p>表 1 的 PFEM 耗时 0.122 秒只计入模型预测。比较总耗时时，还要计入后续有限元求解。复算时查找位移相对误差 <code>rel_err</code> 首次达到 10⁻³ 的迭代步。脚本参数 <code>--tol</code> 控制的是残差范数。</p>
+<p><a href="https://arxiv.org/html/2601.03086v3#S5.T1">表 1</a> · <a href="https://arxiv.org/html/2601.03086v3#S5.F18">图 18</a> · <a href="https://github.com/yizheng-wang/PFEM/blob/08e1d5668728bf44f1a923481e957f08b8bf8164/practical_problems/Hyper_cook/cook_PINO_transolver_finetune.py">两种初值的对照脚本</a></p>
+</details>
+
+<details class="paper-pick" id="pick-cadagentbench">
+<summary><b>CADAgentBench</b> · 98 件通过公开工况的设计中，70 件通过预留工况</summary>
+<p>GPT-6.1 Sol 提交的 100 件设计中，98 件通过了公开工况。评分器对同一批设计增加预留工况后，70 件通过。按表 8 复算，最终失败的 30 件中，有 28 件通过了全部公开检查。</p>
+<p>作者共设置 310 组预留工况，主要把载荷增加 10%，或改变方向和作用位置。复核时应按每件设计是否通过全部工况计数。</p>
+<p><a href="https://arxiv.org/html/2612.06015v1#A4.T8">表 8</a> · <a href="https://arxiv.org/html/2612.06015v1#A2.SS3">预留载荷规则</a> · <a href="https://github.com/cadagentbench/cadagentbench">题目与评分程序</a></p>
+</details>
+
+<details class="paper-pick" id="pick-drivaerrim">
+<summary><b>DrivAerRim</b> · 4 种湍流模型都高估了前轮导流板的减阻效果</summary>
+<p>同济大学与查尔姆斯理工大学用沃尔沃风洞试验核对 4 种湍流模型。封闭轮辋后，RKE 和 LagEB 都预测整车阻力系数下降约 0.006，与实测接近。</p>
+<p>加装前轮导流板时，实测降幅为 0.007。4 种模型都高估了降幅，RKE 最接近实测值，约为 0.010，LagEB 约为 0.014。图 11 的验证车采用详细底板，公开的 904 个算例采用光滑底板。</p>
+<p><a href="https://arxiv.org/html/2611.08842v1#Sx2.F1">底板构型</a> · <a href="https://arxiv.org/html/2611.08842v1#Sx5.F10">两组改形</a> · <a href="https://arxiv.org/html/2611.08842v1#Sx5.F11">图 11 风洞对照</a></p>
+</details>
+
+<details class="paper-pick" id="pick-carbench">
+<summary><b>CarBench</b> · 1,154 个车身外形的表面压力预测对比</summary>
+<p>作者在 1,154 个车身外形上逐车比较表面压力预测。采用原作者权重的 AB-UPT 在 88.6% 的外形上比 TransolverLarge 更准确。两者的平均相对 L2 误差相差 0.0099。</p>
+<p>作者按车身类型分层，保留两种模型对同一车辆的配对结果，重复抽样 10,000 次。差值的 95% 置信区间为 0.0082 至 0.0115，只反映单次训练后测试样本变化的影响。</p>
+<p><a href="https://arxiv.org/html/2512.07847v2#Sx2.T1">表 1</a> · <a href="https://arxiv.org/html/2512.07847v2#Sx2.SSx7">配对统计方法</a> · <a href="https://github.com/Mohamedelrefaie/CarBench">评测代码与权重说明</a></p>
+</details>
+
+<details class="paper-pick" id="pick-crm">
+<summary><b>NASA CRM</b> · 测点配准和模型校正对翼面压力预测精度的影响</summary>
+<p>研究团队把风洞压敏漆数据映射到计算网格，再训练模型修正预测。马赫数为 0.85、迎角为 1.5° 时，单靠配准就让插值结果的 R² 提高 0.106。模型校正又提高了 0.094。</p>
+<p>迎角改为 3°，两步的增量分别为 0.101 和 0.196。用表 2 后一列的 R² 减去前一列即可复算。两组测试都在同一构型上留出迎角，检验迎角插值。</p>
+<p><a href="https://arxiv.org/html/2609.04267v1#S3.T2">表 2</a> · <a href="https://arxiv.org/html/2609.04267v1#A1.F4">图 4 配准流程</a> · <a href="https://huggingface.co/datasets/luminary-shift/WING">预训练仿真数据</a></p>
+</details>
+
+<details class="paper-pick" id="pick-wingbench">
+<summary><b>WingBench</b> · 平均升阻比相近，10 轮搜索中的有效推荐相差 6 次</summary>
+<p>目标升力系数为 0.41 时，每轮搜索可查询 32 次 CFD 结果。CMA-ES 先生成一批候选方案。固定候选集且忽略 CFD 反馈时，10 轮中有 4 轮给出有效推荐，平均升阻比约为 33.22。</p>
+<p>用 CFD 反馈生成新候选后，10 轮都有有效推荐，平均升阻比为 33.04。两项均值只统计有效推荐。在原始记录中筛选 <code>task=nominal</code>、<code>checkpoint=32</code>，按方法统计成功次数，再对成功行的 <code>ld</code> 求平均。</p>
+<p><a href="https://arxiv.org/html/2611.28418v2#S6.F3">图 3</a> · <a href="https://github.com/davidxia3/wingbench/blob/main/data/recommendations.csv">逐轮推荐记录</a></p>
+</details>
+
+<details class="paper-pick" id="pick-cfd-forge">
+<summary><b>CFD Forge</b> · 平均阻力漂移 0.075%，侧向力振幅仍在增长</summary>
+<p>立方体绕流计算的最后一个检查窗口内，平均阻力系数为 1.412，漂移低于 2% 的限值。把窗口分为两半，后半段侧向力绝对值的均值是前半段的 2.10 倍，超过 1.25 的限值。</p>
+<p>作者事后检查这次独立计算，将流动判为仍在发展。复算时选取 59.98 &lt; t ≤ 79.98 的 500 个点。以无量纲时间 69.98 为界，将该时刻归入后段。对 <code>fz</code> 取绝对值，再分段求均值。</p>
+<p><a href="https://arxiv.org/html/2610.14104v1#S5.F8">图 8</a> · <a href="https://github.com/aakashoza31/physics-constrained-cfd-agent/blob/main/cases/cube/drifting_wake/reference/force_history.json">力的时间历程</a> · <a href="https://github.com/aakashoza31/physics-constrained-cfd-agent/blob/main/evidence/cube/drifting_wake/evidence/stationarity.json">判定记录</a></p>
+</details>
 
 ## 汽车结构与碰撞
 
-- [车身板厚与轻量化](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2025.01.003 "基于神经网络代理模型的车身多学科轻量化优化设计")（2025） — 浙江大学与吉利用神经网络筛选板厚，再用整车仿真复核。表 4 中，车身减轻 7.5 kg，正碰侵入量比原方案少 1.9 mm，比优化时预测的多 1.6 mm。[原方案、预测与复算](cases.md#geely)
-- [侧气帘展开形状](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2026.03.003 "基于机器学习的汽车侧气帘性能预测方法")（2026） — 奥托立夫上海团队用仿真数据分别预测充气体积和展开轮廓。看展开图时，把预测区域与参考区域叠加。测试集中，93.3% 的样本交并比大于 0.8。
+- [车身板厚与轻量化](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003 "基于神经网络代理模型的车身多学科轻量化优化设计")（2025） — 浙江大学与吉利用神经网络筛选板厚，再用整车仿真复核。表 4 中，车身减轻 7.5 kg，正碰侵入量比原方案少 1.9 mm，比优化时预测的多 1.6 mm。[原方案、预测与复算](cases.md#geely)
+- [侧气帘展开形状](https://doi.org/10.3969/j.issn.1674-8484.2026.03.003 "基于机器学习的汽车侧气帘性能预测方法")（2026） — 奥托立夫上海团队用仿真数据分别预测充气体积和展开轮廓。看展开图时，把预测区域与参考区域叠加。测试集中，93.3% 的样本交并比大于 0.8。
 - [CrashDefNet](https://arxiv.org/abs/2612.18233 "CrashDefNet: Autoregressive Crash Prediction on Finite Element Meshes with Contact and Material State in the Loop")（2026 年 12 月，预印本） — 防撞梁撞柱时，模型每隔 2 ms 预测一次变形和应力。表 5 中，等效应力的均方根误差从单步预测的 26.1 MPa 增至连续预测全程的 99.9 MPa。[135 组仿真](data.md#openradioss-doe135) · [模型代码](https://github.com/stofe94/crash-def-net) · [碰撞回放](benchmarks.md#crashdefnet)
 - [Crashtral](https://arxiv.org/abs/2612.04257 "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation")（2026 年 12 月，预印本） — 用 10 个 Pickup 3 训练算例，微调后的测试集位移相对 L2 误差为 5.3%，同架构从头训练为 11.4%。微调 M 版模型时，每批有一半样本来自预训练用过的 8 款车型。[图 11 与微调设置](https://arxiv.org/html/2612.04257v1#S5.F11) · [权重发布计划](models.md#crashtral)
-- [CarCrashNet](https://arxiv.org/abs/2605.07098 "CarCrashNet: A Large-Scale Dataset and Hierarchical Neural Solver for Data-Driven Structural Crash Simulation")（2026） — 从防撞梁撞柱到三款车型的整车碰撞，模型分部件预测变形。可从 Yaris 算例读起，核对作者怎样用碰撞试验和 LS-DYNA 结果检查 OpenRadioss 的计算。 [成绩与数据发布状态](https://github.com/Mohamedelrefaie/CarCrashNet)
+- [CarCrashNet](https://arxiv.org/abs/2605.07098 "CarCrashNet: A Large-Scale Dataset and Hierarchical Neural Solver for Data-Driven Structural Crash Simulation")（2026） — 从防撞梁撞柱到三款车型的整车碰撞，模型分部件预测变形。在 Yaris 算例中，作者用碰撞试验和 LS-DYNA 结果检查 OpenRadioss 的计算。 [成绩与数据发布状态](https://github.com/Mohamedelrefaie/CarCrashNet)
 - [整车侧柱碰撞](https://arxiv.org/abs/2605.11784 "Crash Assessment via Mesh-Based Graph Neural Networks and Physics-Aware Attention")（2026） — 车辆侧面撞柱后，乘员舱还剩多少空间？在 25 个整车测试样本上，表现最好的混合模型按时间平均的均方根误差为 3.20 mm。论文还用侧视图检查局部变形。
 - [GeoPT](https://arxiv.org/abs/2602.20399 "GeoPT: Scaling Physics Simulation via Lifted Geometric Pre-Training")（2026） — 固定车身几何，改变碰撞角度。模型预测每个单元在整个碰撞过程中达到的最大二维 von Mises 等效应力。图 19 给出了 26.93° 工况的应力分布。 [碰撞数据](https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/tree/main/Car_Crash)
 
@@ -35,7 +100,7 @@
 
 - [CADAgentBench](https://arxiv.org/abs/2612.06015 "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows")（2026） — 智能体按载荷和安装接口设计零件，也可以给已有零件减重。设计时能反复调用求解器。提交后，独立评分器再用预留载荷检查结构。 [题目与评分程序](https://github.com/cadagentbench/cadagentbench)
 - [PFEM](https://arxiv.org/abs/2601.03086 "Pretrain Finite Element Method: A Pretraining and Warm-start Framework for PDEs via Physics-Informed Neural Operators")（2026） — 神经算子给出位移初值，有限元求解器继续迭代。在带孔板上，用相同网格、载荷和停止条件比较零初值与预测初值，再用非线性 Cook 膜算例检查牛顿迭代。[数据生成和训练代码](models.md#pfem)
-- [FEM-Bench v2](https://arxiv.org/abs/2611.21176 "Scientific Coding with Large Language Models: Evidence from Finite Element Analysis")（2026） — 作者分开考查两件事。模型能否写出正确的有限元程序？模型设计的测试能否发现错误实现？17 道题涉及非线性、加载历史和结构动力学。 [评测框架](https://github.com/erfanhamdi/FEM-Bench-v2)
+- [FEM-Bench v2](https://arxiv.org/abs/2611.21176 "Scientific Coding with Large Language Models: Evidence from Finite Element Analysis")（2026） — 作者分别评估模型编写的有限元程序是否正确，以及模型生成的测试能否检出程序错误。17 道题涉及非线性、加载历史和结构动力学。 [评测框架](https://github.com/erfanhamdi/FEM-Bench-v2)
 - [CADWorld](https://arxiv.org/abs/2609.16251 "CADWorld: Computer-Use Benchmark for Long-Horizon Computer-Aided Design")（2026） — 智能体通过 FreeCAD 界面完成有限元分析。以 200 N 受力题为例，评分器同时检查保存的工程对象和导出的数值，能定位建模与结果导出两个环节的问题。 [200 N 受力题](https://github.com/Zdong104/CADWORLD/blob/main/evaluation_examples/examples/fem/freecad-fem-001.json)
 - [VFEAgent](https://arxiv.org/abs/2605.28978 "VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis")（2026） — 输入结构图和文字条件。系统先把节点、连接关系、材料、支承和载荷写成结构化记录，再生成仿真脚本。审查时可以逐项核对力的方向和作用位置。
 

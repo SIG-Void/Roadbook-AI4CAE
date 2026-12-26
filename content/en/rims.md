@@ -2,14 +2,14 @@ Rim0589 had the lowest wheel-region drag among 904 designs. It tied for 314th on
 
 ## Which designs make both shortlists?
 
-The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. We ranked the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) twice, starting with the lowest coefficients.
+The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. Each ranking uses the 90th lowest drag coefficient in the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) as its cutoff.
 
 | Ranking | Drag coefficient at rank 90 | Designs including ties |
 | --- | ---: | ---: |
 | Wheel region | 0.0662 | 97 |
 | Complete vehicle | 0.2385 | 92 |
 
-**The two lists share 39 designs.** Testing only those 97 wheel-region selections would miss 53 of the 92 vehicle targets. Keep the vehicle target at CD ≤ 0.2385. How many targets can a wider screen recover?
+**The two lists share 39 designs.** Testing only the 97 designs with the lowest wheel-region drag would miss 53 of the 92 vehicle targets. The slider changes the wheel-region cutoff while keeping the vehicle target at CD ≤ 0.2385.
 
 <div id="rim-selection" hidden>
 <label for="region-rank">Wheel-region rank cutoff</label>
@@ -19,7 +19,7 @@ The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers c
 <div class="rim-counts" aria-live="polite"></div>
 </div>
 
-In this dataset, a wheel-region cutoff at rank 511 captures all 92 targets. Ties bring the shortlist to **527 designs**. To compare surrogates, fix the target and count missed designs at the same simulation budget.
+A wheel-region cutoff at rank 511 retains all 92 targets. Including ties brings the total to **527 designs**. To compare surrogate models, count missed designs at the same vehicle drag target and simulation budget.
 
 ## Compare two rims
 
@@ -41,7 +41,7 @@ python3 rims.py
 python3 rims.py --rank 180 --target 90
 ```
 
-The second run moves the wheel-region cutoff to rank 180 and keeps the vehicle cutoff at rank 90. Including ties, 196 designs capture 59 of the 92 targets.
+The second command sets the wheel-region cutoff to rank 180 and keeps the vehicle cutoff at rank 90. Including ties, 196 designs qualify and 59 of them meet the vehicle drag target.
 
 ## Check the result against a wind tunnel
 

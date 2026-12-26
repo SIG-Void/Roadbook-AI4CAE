@@ -6,9 +6,9 @@ Share papers, datasets, model weights or [runnable benchmark tasks](harbor.md). 
 
 <h2 id="collaborate">Research and benchmarking</h2>
 
-- **Develop CAE benchmarks.** Structural and fluid mechanics specialists can propose tasks, define deliverables, set scoring rules and review model submissions. [What do current benchmarks test?](benchmarks.md)
-- **Improve how language models run simulations.** Engineers and model teams can study a design change together. Can the model identify load directions, adjust boundary conditions and verify the results?
-- **Request custom CAE training data.** Describe the engineering files, action logs and reference solutions you need. Include the intended uses and acceptance criteria. [How to check simulation data](data-procurement.md)
+- **Develop CAE benchmarks.** Structural and fluid mechanics specialists can propose tasks, define deliverables, set scoring rules and review model submissions. [Current benchmark tasks](benchmarks.md)
+- **Improve how language models run simulations.** Engineers and model teams can select one design change. They can then check how the model identifies load directions, adjusts boundary conditions and verifies results.
+- **Request custom CAE training data.** Describe the engineering files, action logs and reference solutions you need. Include the intended uses and acceptance criteria. [Simulation data acceptance checks](data-procurement.md)
 
 ## Contact
 

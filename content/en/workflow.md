@@ -1,4 +1,4 @@
-When a Formula Student car gets a new rear wing, aerodynamicists check drag and downforce. Structural engineers check how far its supports bend. Both teams can work from the same geometry revision.
+After a rear wing change, aerodynamicists calculate drag and downforce on the car. Structural engineers use the loads from that geometry revision to check clearance as the supports bend.
 
 ![Wing loads and deflection of the support at its mount](../../assets/figures/load-en.svg "The sketch shows the vertical load component. It transfers to O as force F and moment M. Dashes mark the original position. Displacement δ is exaggerated.")
 
@@ -30,8 +30,16 @@ Finite element analysis (FEA) divides the support into connected elements. The m
 3. Refine the mesh near holes and fillets. Check reactions, deflection direction and the location of maximum displacement.
 4. Compare displacement and stress on two meshes. If peak stress keeps rising, inspect concentrated loads, sharp corners and restraint edges.
 
+## Which part of the frame deforms first?
+
+A static analysis gives deflection under a specified load. Impact analysis tracks deformation over time. Here, a kart hits a rigid wall at 29.53 m/s. The copper front tube folds inward. By 30 ms the rear lifts, and projected length falls from 1,439.7 to 681.5 mm. Both crushing and rotation contribute.
+
+<div data-figure="impact"></div>
+
+<div class="field-note">Kneifl and Fehr, <a href="https://doi.org/10.18419/DARUS-3789">LS-DYNA kart crash</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Zero-based run 54. Five samples from the time array show the 9,314 displaced nodes at the same scale. Copper tracks the same front section.</div>
+
 ## Where can AI help?
 
-[Simulation agents](agents.md) write configurations, run solvers and use logs to diagnose failures. [Surrogates](models.md) estimate new cases from past results and help shortlist designs. Engineers can rerun candidates in the original solver and review inputs and acceptance criteria.
+For several mounting heights, [surrogates](models.md) predict drag and downforce from earlier simulations. For shortlisted designs, [simulation agents](agents.md) prepare solver inputs, run the solver and diagnose errors from logs. Engineers verify the geometry revision, support loads and clearance after deflection.
 
 [Screening at IM Motors](cases.md#im) · [Load cases at Changan](cases.md#changan) · [Review a design change](design-review.md)

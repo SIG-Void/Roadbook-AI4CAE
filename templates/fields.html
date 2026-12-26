@@ -1,0 +1,37 @@
+{% if key == 'airfoil' %}
+  {% set label = '速度场' if zh else 'Flow speed' %}
+  {% set fields = [
+    ('foil-10', '精网格' if zh else 'Fine mesh', '179,668 个节点' if zh else '179,668 nodes', '10.h5', 'm/s', 100),
+    ('foil-00', '粗网格' if zh else 'Coarse mesh', '7,442 个节点' if zh else '7,442 nodes', '00.h5', 'm/s', 100),
+    ('foil-mesh', '前缘放大' if zh else 'Leading edge', '前缘三角网格' if zh else 'Leading-edge triangles', '00.h5', 'm/s', 100)
+  ] %}
+{% elif key == 'wingbox' %}
+  {% set label = '翼盒有限元分析' if zh else 'Wing box finite elements' %}
+  {% set fields = [
+    ('box-stress', '等效应力' if zh else 'Stress', '中面膜应力' if zh else 'Mid-surface membrane stress', 'von Mises', 'MPa', 100),
+    ('box-deflection', '竖向位移' if zh else 'Displacement', '竖向位移' if zh else 'Vertical displacement', 'w', 'mm', 450),
+    ('box-mesh', '结构网格' if zh else 'Mesh', '3,378 个节点 · 3,600 个四边形单元' if zh else '3,378 nodes · 3,600 quadrilaterals', 'TACS', '', 0)
+  ] %}
+{% else %}
+  {% set label = '撞墙过程' if zh else 'Wall impact' %}
+  {% set fields = [] %}
+  {% for t in ('0', '7.5', '15', '22.5', '30') %}
+    {% set _ = fields.append(('impact-' ~ loop.index0, t ~ ' ms', ('车架沿纵轴的投影长度' if zh else 'Projected length along x') ~ ' · ' ~ lengths[loop.index0] ~ ' mm', ('第 ' ~ (25 * loop.index0) ~ ' 帧' if zh else 'Frame ' ~ (25 * loop.index0)), '', 0)) %}
+  {% endfor %}
+{% endif %}
+<div class="field" id="{{ key }}" role="group" aria-label="{{ label }}">
+  {% for file,tab,desc,spec,unit,scale in fields %}
+    {% set url = figure(file ~ '.webp') %}
+    <input type="radio" name="{{ key }}" id="{{ key }}-{{ loop.index }}" {{ 'checked' if loop.first else '' }}>
+    <label for="{{ key }}-{{ loop.index }}">{{ tab }}</label>
+    <figure class="field-panel">
+      <a href="{{ url }}" aria-label="{{ ('查看大图' if zh else 'Full size') ~ ' · ' ~ label ~ ' · ' ~ tab }}">
+        <img src="{{ url }}" width="1500" height="{{ 750 if key=='impact' else 610 }}" alt="{{ label }} · {{ tab }} · {{ desc }}" loading="lazy">
+      </a>
+      <figcaption>
+        <span>{{ desc }} <span class="notation">{{ spec }}</span></span>
+        {% if unit %}<span class="scale">0 <i></i> {{ scale }} {{ unit }}</span>{% endif %}
+      </figcaption>
+    </figure>
+  {% endfor %}
+</div>

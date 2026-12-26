@@ -144,7 +144,7 @@ dialog::backdrop { background: rgb(32 35 38 / 32%); backdrop-filter: blur(3px) }
   .menu-open .rail { visibility: visible; transform: none; transition-delay: 0s }
   .menu-open .scrim { display: block; position: fixed; inset: var(--header) 0 0; background: rgb(32 35 38 / 12%); border: 0; z-index: 10 }
   .menu-open { overflow: hidden }
-  main { padding-top: 30px } h1 { font-size: 28px } .home h1 { font-size: 43px }
+  main { padding-top: 30px } h1 { font-size: 28px } .home h1 { font-size: clamp(33px, 10.8vw, 43px) }
   .kicker { font-size: 10px }
   article { font-size: 14px } article h2 { font-size: 20px; margin-top: 31px }
   .cover { margin: 21px 0; border-radius: 6px }
@@ -247,3 +247,109 @@ html:has(dialog[open]) { overflow: hidden }
 .rim-bar { height: 14px; background: var(--line) }
 .rim-bar::before { display: block; content: ""; height: 100%; width: var(--share); background: var(--accent) }
 .rim-counts { margin-top: 9px; font-size: 14px }
+
+/* The diagram keeps its full viewport in the zoom link. */
+.landing { padding-top: 25px }
+.landing .heading { position: relative; margin-bottom: 15px }
+.home .kicker { margin-bottom: 10px }
+.home h1 { margin: 0 0 5px }
+.home .date { position: absolute; top: -2px; right: 0; margin: 0; font-size: 11px }
+.shortcuts { display: flex; flex-wrap: wrap; align-items: center; line-height: 1.5; font-size: 14px; font-weight: 500 }
+.shortcuts a { padding-block: 3px; white-space: nowrap }
+.shortcuts a:hover { text-decoration: underline; text-underline-offset: 4px }
+.shortcuts a + a::before { display: inline-block; content: ""; height: .85em; border-left: 1px solid var(--line); margin: 0 16px; vertical-align: -.03em }
+.landing .cover { margin: 0 0 16px; background: white }
+.landing .cover img { aspect-ratio: 2.17; object-fit: cover }
+.landing #downloads { margin: 18px 0 12px; padding-top: 0 }
+@media (max-width: 800px) {
+  .landing { padding-top: 22px }
+  .shortcuts { font-size: 13px }
+  .shortcuts a + a::before { margin: 0 clamp(5px,2.4vw,14px) }
+  .landing .cover img { aspect-ratio: 2 }
+}
+@media (max-width: 374px) {
+  .home .date { font-size: 10px }
+  .shortcuts { font-size: 12px }
+  .shortcuts a + a::before { margin: 0 3px }
+}
+.paper-pick { border-bottom: 1px solid var(--line) }
+.paper-pick:first-of-type { border-top: 1px solid var(--line) }
+.paper-pick summary, .run-trace summary { list-style: none; position: relative; padding-right: 26px; cursor: pointer }
+.paper-pick summary { padding-block: 15px; line-height: 1.7 }
+.paper-pick summary b { font-weight: 650; color: var(--title) }
+.paper-pick summary::-webkit-details-marker, .run-trace summary::-webkit-details-marker { display: none }
+.paper-pick summary::after, .run-trace summary::after { content: "+"; color: var(--link); font-size: 20px; font-weight: 400; position: absolute; right: 4px; top: 50%; transform: translateY(-50%) }
+:is(.paper-pick,.run-trace)[open] summary::after { content: "−" }
+:is(.paper-pick,.run-trace) summary:hover, .paper-pick[open] summary b { color: var(--link) }
+.paper-pick p { margin: 0 0 12px; font-size: 14px; line-height: 1.85 }
+.run-trace p { margin: 12px 0 4px }
+.papers #reading { margin-top: 14px }
+
+/* Scientific views share a fixed frame and use native radio controls. */
+.field { display: flex; flex-wrap: wrap; position: relative; margin: 24px 0 0; font-size: 14px; line-height: 1.55; font-variant-numeric: tabular-nums }
+.field input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px }
+.field label { padding: 9px 14px; color: var(--quiet); cursor: pointer; border-bottom: 2px solid transparent; text-align: center }
+.field label:hover { color: var(--link) }
+.field input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px }
+.field input:checked + label { color: var(--link); font-weight: 600; border-color: var(--accent) }
+.field-panel { display: none; flex: 0 0 100%; order: 1; margin: 0; min-width: 0; border-block: 1px solid var(--line) }
+.field input:checked + label + .field-panel { display: block }
+.field-panel a { display: block; cursor: zoom-in }
+.field-panel img { display: block; width: 100%; height: auto; background: #f8f9f8 }
+.field-panel figcaption { display: flex; justify-content: space-between; align-items: center; gap: 5px 10px; flex-wrap: wrap; padding: 10px 0; font-size: 13px }
+.field-panel .notation { color: var(--quiet); margin-left: 8px; font-size: 12px }
+.field-note { color: var(--quiet); font-size: 12px; line-height: 1.8; margin: 9px 0 24px }
+.scale { display: flex; align-items: center; gap: 9px; font-size: 12px }
+.scale i { width: clamp(110px,13vw,168px); height: 7px; background: linear-gradient(90deg,#1c313b,#375866,#638791,#9fb3b2,#d5d3b9,#f8d080,#f0a147,#dd6829,#b43219,#76130f) }
+#airfoil .scale i { background: linear-gradient(90deg,#162831,#213942,#2b4853,#3f636c,#55757d,#759397,#b5c5bd,#f0d298,#f19a42,#ce501d,#741e14) }
+.forecast { margin-bottom: 23px }
+.force-row { display: grid; grid-template-columns: 1fr 1.55fr 1.55fr .85fr; gap: 3%; padding: 9px 4px; text-align: right }
+.force-row + .force-row { border-top: 1px solid var(--line) }
+.force-head { font-size: 13px; font-weight: 600 }
+.force-row span:first-child { text-align: left }
+.force-row span[style] { position: relative; padding-bottom: 7px; color: var(--title) }
+.force-row span[style]::before { position: absolute; inset: auto auto 0 0; height: 4px; width: var(--force); content: ""; background: var(--accent) }
+.force-row span[style]:nth-child(3)::before { background: #62767e }
+@media (max-width: 560px) {
+  .field { font-size: 13px }
+  .field label { flex: auto; padding-inline: 3px }
+  .field-panel figcaption { font-size: 12px }
+  .force-row { grid-template-columns: 1.08fr 1fr 1fr .92fr; gap: 2%; font-size: 12px }
+  .force-head small { font-size: 10px }
+}
+
+#compare { margin-top: 18px; margin-bottom: 8px }
+.pairs { display: flex; gap: 18px; margin-bottom: 14px; flex-wrap: wrap }
+.pairs button { border: 0; background: none; border-bottom: 2px solid transparent; padding: 6px 2px; color: var(--quiet); font-size: 14px }
+.pairs button[aria-pressed=true] { border-color: var(--accent); color: var(--link); font-weight: 600 }
+.pairs button:hover { color: var(--link) }
+.pair-choice, .pair-results dl, .dataset-profile dl { display: grid; grid-template-columns: 98px repeat(2, minmax(0,1fr)); column-gap: 17px; margin: 0; line-height: 1.6; font-size: 14px }
+.pair-choice select:first-child { grid-column: 2 }
+.pair-choice select { background: var(--paper); color: var(--title); font: inherit; font-weight: 600; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; cursor: pointer }
+.pair-choice select:hover { border-color: var(--border-strong) }
+.pair-choice select:focus-visible { outline: 2px solid var(--link) }
+.pair-results dl { margin-top: 12px; border-bottom: 1px solid var(--line) }
+.pair-results :is(dt,dd), .dataset-profile :is(dt,dd) { margin: 0; padding-block: 9px; border-top: 1px solid var(--line) }
+.pair-results dt, .dataset-profile dt { color: var(--quiet); font-size: 13px }
+.dataset-profile { margin: 7px 0 25px; font-size: 13px }
+.dataset-profile summary { cursor: pointer; font-weight: 550; color: var(--link) }
+.dataset-profile dl { margin-top: 10px; grid-template-columns: 98px minmax(0,1fr); font-size: 13px }
+.dataset-profile:not([open]) summary span { display: none }
+.dataset-profile summary:hover { color: var(--link-hover) }
+@media (max-width: 590px) {
+  .pairs { justify-content: space-between; gap: 6px }
+  .pairs button { font-size: 13px; padding-inline: 0 }
+  .pair-choice, .pair-results dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 14px; font-size: 13px }
+  .pair-choice select { padding-inline: 4px }
+  .pair-choice select:first-child { grid-column: 1 }
+  .pair-results dt { grid-column: 1/-1; padding: 6px 0 1px; font-size: 12px; font-weight: 550 }
+  .pair-results dd { padding: 2px 0 7px; border: 0 }
+  .dataset-profile dl { grid-template-columns: 69px minmax(0,1fr); gap: 0 8px }
+}
+.dataset-profile dd a, .pair-results dd a { white-space: nowrap }
+.pair-results dd:last-child a, .pair-results dd:nth-last-child(2) a { white-space: normal }
+
+@media (max-width: 360px) {
+  .pair-choice { column-gap: 8px }
+  .pair-choice select { font-size: 11.5px; padding-inline: 1px }
+}

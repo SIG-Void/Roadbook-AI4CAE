@@ -1,4 +1,4 @@
-Recover the peak force and its time from the first 6 ms of each impact record. The file browser contains the task, input data, reference solution and verifier.
+Find the peak force and its time in the first 6 ms of each of two simulated impacts. The archive includes the English task description, input data, reference solution and verifier.
 
 ## Run locally
 
@@ -18,6 +18,6 @@ harbor run -p ./crash-peak -a oracle
 harbor run -p ./crash-peak -a nop
 ~~~
 
-In two container trials, the reference solution passed all four checks and scored 1. The empty submission scored 0. Each run records the results in `verifier/checks.json`. Absolute tolerances are 0.01 kN and 0.0001 ms. [Force traces and calculation](crush.md)
+The `oracle` trial passed all four numerical checks and scored 1. The `nop` trial submitted no results and scored 0. Each run records the results in `verifier/checks.json`. The absolute tolerances are 0.01 kN for force and 0.0001 ms for time. [Force traces and calculation](crush.md)
 
 ## Task files
