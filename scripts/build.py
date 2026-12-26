@@ -239,14 +239,10 @@ def build():
         if analytics_token and not re.fullmatch(r"[a-fA-F0-9]{32}", analytics_token):
             raise ValueError("Expected a 32-character hexadecimal Cloudflare Web Analytics site token")
     OUT.mkdir(exist_ok=True)
-    published_example = OUT / "assets/harbor"
-    if published_example.is_dir():
-        shutil.rmtree(published_example)
-    shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
-    # Older builds copied the Markdown downloads here. Drop those generated files on rebuild.
-    legacy_downloads = OUT / "source"
-    if legacy_downloads.is_dir():
-        shutil.rmtree(legacy_downloads)
+    published = OUT / "assets"
+    if published.is_dir():
+        shutil.rmtree(published)
+    shutil.copytree(ROOT / "assets", published, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__", "*.pyc"))
     (OUT / ".nojekyll").touch()
     template = ENV.get_template("page.html")
     redirect_template = ENV.get_template("redirect.html")

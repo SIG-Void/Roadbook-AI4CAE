@@ -22,6 +22,9 @@
   {% if public_url %}<link rel="canonical" href="{{ public_url }}/{{ folder + '/' if folder else '' }}">
   {% for language in ['zh','en'] %}<link rel="alternate" hreflang="{{ 'zh-CN' if language == 'zh' else 'en' }}" href="{{ public_url }}/{{ page.folder(language) + '/' if page.folder(language) else '' }}">{% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ public_url }}/{{ page.route + '/' if page.route else '' }}">
+  <meta property="og:url" content="{{ public_url }}/{{ folder + '/' if folder else '' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ brand }}">
   {% set share_image = workflow_image %}
   <meta property="og:image" content="{{ public_url }}/assets/{{ share_image }}?v={{ versions[share_image] }}">{% endif %}
   <meta property="og:title" content="{{ page.title(lang) }}"><meta property="og:description" content="{{ description }}">
