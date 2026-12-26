@@ -110,7 +110,8 @@ function field(tag, text) {
 }
 
 function normalizeSearch(value) {
-  return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return value.normalize("NFKC").toLocaleLowerCase().replace(/·/g, " ").replace(/(\d)\.(?=\d)/g, "$1·")
+    .replace(/[^\p{L}\p{N}·]+/gu, " ").replace(/·/g, ".").trim();
 }
 
 function updateResults() {
@@ -153,7 +154,9 @@ function updateResults() {
     link.append(field("small", item.page), field("strong", item.label));
     if (item.paper_title) link.append(field("cite", item.paper_title));
     if (item.text) {
-      const first = item.text.toLocaleLowerCase().indexOf(words[0]);
+      const content = item.text.toLocaleLowerCase();
+      const fullMatch = content.indexOf(query.value.trim().toLocaleLowerCase());
+      const first = fullMatch >= 0 ? fullMatch : content.indexOf(words[0]);
       const start = Math.max(0, first - 32);
       const excerpt = (start ? "…" : "") + item.text.slice(start, start + 135) +
         (item.text.length > start + 135 ? "…" : "");
@@ -202,6 +205,7 @@ dialog.addEventListener("click", event => {
     if (link.pathname === location.pathname && link.search === location.search && link.hash) {
       const section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       if (section) requestAnimationFrame(() => {
+        if (section.matches("details")) section.open = true;
         section.tabIndex = -1;
         section.focus({preventScroll: true});
         section.scrollIntoView({block: "start", behavior: "instant"});
@@ -266,8 +270,32 @@ if (!zh && location.hash) {
     }
   }
 }
-updateAlternateLink();
-window.addEventListener("hashchange", updateAlternateLink);
+// Shared links, search results and language switches restore the matching view.
+function restoreView() {
+  updateAlternateLink();
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (target?.matches("details[id]")) target.open = true;
+  if (target?.matches(".field input")) target.checked = true;
+}
+function rememberView(id) {
+  const next = new URL(location.href);
+  next.hash = id;
+  history.replaceState(history.state, "", next);
+  updateAlternateLink();
+}
+restoreView();
+window.addEventListener("hashchange", restoreView);
+document.querySelectorAll("article details[id]:not(.inline-toc)").forEach(detail => {
+  detail.addEventListener("toggle", () => {
+    if (detail.open) rememberView(detail.id);
+    else if (location.hash === "#" + detail.id) rememberView("");
+  });
+});
+document.querySelectorAll(".field input").forEach(input => {
+  input.addEventListener("change", () => rememberView(input.id));
+});
 
 // Cumulative [designs selected, vehicle targets retained] for each tied group.
 // Regenerate with rims.py --curve using the table linked in the article.
@@ -289,4 +317,60 @@ if (rimSelection) {
   slider.addEventListener("input", drawSelection);
   drawSelection();
   rimSelection.hidden = false;
+}
+
+const comparison = document.querySelector(".dataset-compare");
+if (comparison) {
+  const choices = [...comparison.querySelectorAll("select")];
+  const pairs = [...comparison.querySelectorAll("button")];
+  const table = comparison.querySelector(".pair-results");
+  const profiles = new Map([...document.querySelectorAll(".dataset-profile")].map(profile =>
+    [profile.dataset.name, profile]));
+  function compare(changed) {
+    const [a, b] = choices.map(control => control.value);
+    const selected = [profiles.get(a), profiles.get(b)];
+    choices.forEach((control, n) => {
+      for (const option of control.options) option.disabled = option.value === choices[1 - n].value;
+    });
+    pairs.forEach(button => button.setAttribute("aria-pressed",
+      String(button.dataset.left === a && button.dataset.right === b)));
+    const facts = selected.map(profile => [...profile.querySelectorAll("dd")]);
+    const grid = document.createElement("dl");
+    selected[0].querySelectorAll("dt").forEach((term, i) => {
+      grid.append(term.cloneNode(true), facts[0][i].cloneNode(true), facts[1][i].cloneNode(true));
+    });
+    const links = selected.map(profile => {
+      const link = document.createElement("a");
+      link.href = "#" + encodeURIComponent(profile.closest("li").id);
+      link.textContent = profile.dataset.name + " ↓";
+      const cell = document.createElement("dd");
+      cell.append(link);
+      return cell;
+    });
+    const title = document.createElement("dt");
+    title.textContent = zh ? "使用说明" : "Read more";
+    grid.append(title, ...links);
+    table.replaceChildren(grid);
+    const codes = selected.map(profile => profile.dataset.code).join("-");
+    alternatePage.searchParams.set("sets", codes);
+    if (changed) {
+      const url = new URL(location.href);
+      url.searchParams.set("sets", codes);
+      if (url.protocol !== "file:") history.replaceState(history.state, "", url);
+      rememberView("compare");
+    } else updateAlternateLink();
+  }
+  choices.forEach(control => control.addEventListener("change", compare));
+  pairs.forEach(button => button.addEventListener("click", () => {
+    choices[0].value = button.dataset.left;
+    choices[1].value = button.dataset.right;
+    compare(true);
+  }));
+  const saved = new URL(location.href).searchParams.get("sets")?.split("-");
+  if (saved?.length === 2 && saved[0] !== saved[1]) {
+    const options = choices.map((control, i) => [...control.options].find(o => o.dataset.code === saved[i]));
+    if (options.every(Boolean)) options.forEach(option => option.selected = true);
+  }
+  compare(false);
+  comparison.hidden = false;
 }
