@@ -37,11 +37,20 @@ IM Motors, Shenzhen TenFong Technology and Eastern Institute of Technology, Ning
 
 <h2 id="comac">When did the COMAC fuselage panel start to buckle?</h2>
 
-Engineers from COMAC Shanghai Aircraft Manufacturing, Southern University of Science and Technology, and Beihang University tested a thick composite fuselage panel in compression. A stringer stiffens the panel along the fuselage. As the load increased, the skin beneath the stringer lost stability and bent locally. This was the onset of buckling. [Journal of Beijing University of Aeronautics and Astronautics, 2025, Tables 3 and 4](https://bhxb.buaa.edu.cn/bhzk/cn/article/doi/10.13700/j.bh.1001-5965.2022.0991)
+Engineers from COMAC Shanghai Aircraft Manufacturing, Southern University of Science and Technology, and Beihang University tested a thick composite fuselage panel in compression. A stringer stiffens the panel along the fuselage. As the load increased, the skin beneath the stringer lost stability and bent locally. This was the onset of buckling.
 
-**The test recorded two loads.** The panel began to buckle at 1,264 kN and failed at 1,492 kN. Use 1,264 kN as the reference for the predicted onset of buckling.
+**Which curve first showed buckling?** [Figure 6 and Table 3](https://bhxb.buaa.edu.cn/bhzk/cn/article/doi/10.13700/j.bh.1001-5965.2022.0991) show the first change in slope on the load–strain curve for gauge B-8 at 1,264 kN. The curves for B-5 and B-10 changed slope at 1,324 kN and 1,331 kN, respectively. The team used the earliest change to identify the buckling load. The panel continued to carry load until it failed at 1,492 kN.
 
-Linear finite element analysis predicted 1,370 kN, about 8.4% above the measured load. Nonlinear analysis predicted 1,319 kN, about 4.4% above it. Both analyses overestimated the load at which this panel began to buckle.
+Use 1,264 kN as the reference to recalculate the relative errors in Table 4. A positive error indicates an overestimate. A negative error indicates an underestimate.
+
+| Method | Predicted buckling load | Relative error |
+| --- | ---: | ---: |
+| Linear finite element analysis | 1,370 kN | +8.4% |
+| Nonlinear finite element analysis | 1,319 kN | +4.4% |
+| Engineering calculation before correction | 1,624 kN | +28.5% |
+| Engineering calculation after correction | 1,255 kN | −0.7% |
+
+The team used this test and its analysis to correct the engineering method. The corrected result was 9 kN below the measured load for this panel. Assessing accuracy on other panels requires independent tests.
 
 <h2 id="chn-t1">Which CHN-T1 wind tunnel data can validate drag?</h2>
 

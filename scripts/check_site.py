@@ -95,6 +95,12 @@ def downloads():
             return subprocess.check_output([sys.executable, *args], cwd=folder, text=True)
         for name,script in [('tubes','fit'),('racing','balance'),('chn-t1','polar'),('wingbench','replay')]:
             assert run(f'{name}/{script}.py') == (folder/name/'results.csv').read_text()
+        fixed_cl = csv.DictReader(run('chn-t1/polar.py', '--cl', '0.50').splitlines())
+        assert [(row['file'], row['row_1'], row['row_2'], row['CD']) for row in fixed_cl] == [
+            ('Re65e5_Ma078.csv', '257', '258', '0.03071776'),
+            ('Re65e5_Ma078R.csv', '256', '257', '0.03062968'),
+            ('Re65e5_Ma085.csv', '267', '268', '0.05990135'),
+        ]
         table = folder/'tubes/p366_48_all.csv'
         assert hashlib.sha256(table.read_bytes()).hexdigest()=='79ef175f6a62b248a13760a2043d4db10f3d33c519d604014984cf2b068a75b7'
         data=json.loads(run('crash-peak/solution/peak.py'))

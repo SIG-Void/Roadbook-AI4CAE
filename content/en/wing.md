@@ -20,7 +20,21 @@ An airfoil describes a two-dimensional section. On a wing, the spanwise loads, t
 | `Re65e5_Ma078R.csv` | 6 | 2.003° | 0.40253 | 0.02660 | 15.13 |
 | `Re65e5_Ma085.csv` | 5 | 2.006° | 0.32899 | 0.03832 | 8.59 |
 
-The mean unit Reynolds number was 6.48 × 10⁶ m⁻¹ in each window. Both sweeps near Mach 0.78 gave a lift-to-drag ratio of 15.13 to two decimal places. Near Mach 0.85, CL fell and CD rose, giving a ratio of 8.59. This comparison holds the angle range fixed. For a comparison at equal lift coefficient, find a common CL on both curves.
+The mean unit Reynolds number was 6.48 × 10⁶ m⁻¹ in each window. Both sweeps near Mach 0.78 gave a lift-to-drag ratio of 15.13 to two decimal places. Near Mach 0.85, CL fell and CD rose, giving a ratio of 8.59.
+
+<h2 id="fixed-cl">How much does the drag coefficient change at a fixed lift coefficient?</h2>
+
+Near 2°, mean CL ranged from 0.32899 to 0.40253 across the three sweeps. Run `python3 polar.py --cl 0.50` to compare drag at the same CL. [Section 3.2.1 of the CHN-T1 study](https://www.mdpi.com/2226-4310/13/9/797) uses CL = 0.50 as a cruise reference. The table gives results calculated from the three CSV files. The header counts as row 1.
+
+| File | Source rows | Angle of attack | CD | CL/CD |
+| --- | ---: | ---: | ---: | ---: |
+| `Re65e5_Ma078.csv` | 257–258 | 2.645° | 0.03072 | 16.28 |
+| `Re65e5_Ma078R.csv` | 256–257 | 2.642° | 0.03063 | 16.32 |
+| `Re65e5_Ma085.csv` | 267–268 | 3.828° | 0.05990 | 8.35 |
+
+In the first file, rows 257 and 258 give CL values of 0.499655 and 0.505483. The script uses linear interpolation between these rows to find the angle and CD at CL = 0.50. It divides CL by the unrounded CD.
+
+Near Mach 0.85, the model needed about 1.18° more angle of attack than in the first sweep to reach the same CL. The drag coefficient increased by about 0.02918.
 
 ## How do loads reach a structural model?
 

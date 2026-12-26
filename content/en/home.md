@@ -31,7 +31,8 @@ Calculate ground clearance in the [ATLAS wind tunnel](benchmarks.md#atlas-meche-
 ## Selected AI × CAE papers
 
 - [Vehicle body lightweighting](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The body lost 7.5 kg. In simulation, frontal intrusion fell by 1.9 mm and acceleration rose by 2.0 g. [Prediction and verification](cases.md#geely)
-- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) tracks drag along a vehicle. Engineers can locate steep increases, examine the local pressure and flow, and choose a surface to modify.
+- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, node position error reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
+- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) tracks drag along a vehicle. Engineers can locate steep increases, examine the local pressure and flow, and choose a surface to modify. [Compare 904 rims](rims.md)
 - [WingBench](https://arxiv.org/abs/2611.28418) (2026) limits how many flow simulations an agent can request. Each wing needs a lift-to-drag ratio at three Mach numbers. [Scoring](benchmarks.md#wingbench)
 
 [Browse all papers →](papers.md)
@@ -58,6 +59,6 @@ In [COMAC’s test](cases.md#comac), the panel buckled at 1,264 kN and failed at
 
 ## Engineering blog
 
-[Crash forces](crush.md) · [Aerodynamic balance](race.md) · [Wing tests](wing.md) · [Mazda and OpenAI](mazda.md) · [All engineering notes →](blog.md)
+[Crash forces](crush.md) · [Wheel drag](rims.md) · [Aerodynamic balance](race.md) · [Wing tests](wing.md) · [Mazda and OpenAI](mazda.md) · [All engineering notes →](blog.md)
 
 [Contribute and collaborate →](about.md)

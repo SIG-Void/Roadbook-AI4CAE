@@ -216,12 +216,12 @@ html:has(dialog[open]) { overflow: hidden }
 .benchmarks > table:first-child td:nth-child(2) a, .benchmarks > table:first-child td strong { white-space: nowrap }
 
 @media (max-width: 560px) {
-  :is(.benchmarks > table:first-child, .data-procurement > table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  :is(.benchmarks > table:first-child, .data-procurement > table), :is(.benchmarks > table:first-child, .data-procurement > table) :is(tbody, tr, td) { display: block; width: 100%; min-width: 0 }
-  :is(.benchmarks > table:first-child, .data-procurement > table) tr { border-top: 1px solid var(--line); padding: 12px 0 }
-  :is(.benchmarks > table:first-child, .data-procurement > table) td { padding: 3px 0; border: 0 }
-  :is(.benchmarks > table:first-child, .data-procurement > table) td:first-child { font-size: 15px; font-weight: 650; padding-bottom: 5px }
-  :is(.benchmarks > table:first-child, .data-procurement > table) td:not(:first-child)::before { content: attr(data-label) " "; margin-right: 4px; font-size: 11px; color: var(--quiet) }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table), :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) :is(tbody, tr, td) { display: block; width: 100%; min-width: 0 }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) tr { border-top: 1px solid var(--line); padding: 12px 0 }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) td { padding: 3px 0; border: 0 }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) td:first-child { font-size: 15px; font-weight: 650; padding-bottom: 5px }
+  :is(.benchmarks > table:first-child, .papers > table:first-child, .data-procurement > table) td:not(:first-child)::before { content: attr(data-label) " "; margin-right: 4px; font-size: 11px; color: var(--quiet) }
 }
 .run-trace { border-block: 1px solid var(--line); padding: 11px 0; margin: 18px 0 }
 .run-trace summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--title) }
@@ -239,3 +239,11 @@ html:has(dialog[open]) { overflow: hidden }
   .workflow-pair { display: block }
   .workflow-pair figure + figure { margin-top: 18px }
 }
+
+#rim-selection { margin: 23px 0; padding: 18px 0; border-block: 1px solid var(--line); font-variant-numeric: tabular-nums }
+#rim-selection label { color: var(--title); font-weight: 600 }
+#rim-selection output { float: right; color: var(--link); font-weight: 650 }
+#region-rank { width: 100%; margin: 9px 0 16px; display: block; accent-color: var(--link); cursor: pointer; height: 26px }
+.rim-bar { height: 14px; background: var(--line) }
+.rim-bar::before { display: block; content: ""; height: 100%; width: var(--share); background: var(--accent) }
+.rim-counts { margin-top: 9px; font-size: 14px }

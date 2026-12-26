@@ -2,7 +2,7 @@
 
 ## 在零件上施加载荷
 
-- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — **复核已有有限元分析。** 求解前先保存工程副本。插件会清除所选分析的旧结果。启动插件后，用 `run_fem_analysis` 调用 CalculiX。检查返回的 `applied_loads`，核对固定面、受力面、力的大小和方向，再读最大等效应力和位移。悬臂梁示例将 100 N 端部载荷下的计算结果与梁理论对照。 [接口说明](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [悬臂梁示例](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD 受力分析评测](benchmarks.md#cadworld)
+- [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp) — **复核已有有限元分析。** 求解前先保存工程副本。插件会清除所选分析的旧结果。启动插件后，用 `run_fem_analysis` 调用 CalculiX。检查返回的 `applied_loads`，核对固定面、受力面、力的大小和方向，再读最大等效应力和位移。例如，在 FreeCAD 原生脚本中写 `ConstraintForce.Force = 1000`，实际载荷为 1 N。要施加 1,000 N，请写 `"1000 N"`。插件的创建和编辑接口要求显式单位，已有工程仍需核对。悬臂梁示例将 100 N 端部载荷下的计算结果与梁理论对照。 [接口说明](https://github.com/neka-nat/freecad-mcp/blob/main/docs/tools.md#fem-analysis) · [悬臂梁示例](https://github.com/neka-nat/freecad-mcp/blob/main/examples/cantilever_fem.py) · [FreeCAD 受力分析评测](benchmarks.md#cadworld)
 
 - [AgentFEM MCP](https://github.com/haoming-luo/agentfem-mcp) — **从模板建立结构分析。** 本地需要 AgentFEM 运行环境。用 `create_project` 建立项目，打开 `case.py` 核对模型。用 `validate_project` 检查输入，再用 `submit_run` 提交计算。`get_result_summary` 返回结果摘要和检查状态。 [线弹性算例](https://haoming-luo.github.io/agentfem/examples/ai_assisted_fem/)
 

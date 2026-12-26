@@ -25,4 +25,4 @@ A crash box behind the bumper folds on impact. Mazda wanted to absorb more energ
 
 OpenAI reported nearly twice the energy absorption in simulation at the same peak force and lower mass. [Practice with public tube data](crush.md) from an independent study.
 
-[Design screening at IM Motors](cases.md#im) · [Vehicle drag research](papers.md#unidrag)
+[Rank 904 rims by local and total drag](rims.md) · [Design screening at IM Motors](cases.md#im) · [Vehicle drag research](papers.md#unidrag)

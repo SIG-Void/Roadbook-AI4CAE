@@ -134,11 +134,17 @@ Submit `response.json`. The [verifier](https://github.com/harbor-framework/termi
 
 **Compare models on the same vehicle and metric.** GeoTransolver achieves a position RMSE of 21.773 mm on the Yaris. The difference is just 0.004 mm. The authors consider the models effectively tied on this measure. The [repository](https://github.com/Mohamedelrefaie/CarCrashNet) lists scores and release plans.
 
+<h3 id="crashdefnet">CrashDefNet · Can the model predict peak force when a bumper beam hits a pole?</h3>
+
+Test trajectory 127 in the [replay](https://stofe94.github.io/crash-def-net/results/bumper-beam-doe/) corresponds to [`run4`](https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135/blob/main/RAW_DATA/TEST/run4.zip) in the dataset. The [nominal geometry](https://arxiv.org/html/2612.18233v1#S2) uses 70% of the original thickness for all four shell properties. The beam and a 500 kg rigid body move at 5 m/s toward a fixed pole. The center of the beam strikes the pole. Following [Figure 10](https://arxiv.org/html/2612.18233v1#S5.F10), multiply the rigid body mass by its longitudinal acceleration. Take the maximum of the 10 ms moving average. [Supplementary Table S2](https://arxiv.org/html/2612.18233v1#Sx1.T2) lists both peaks. OpenRadioss gives **21 kN**. The model predicts **29 kN**.
+
+The authors split [135 simulations](https://huggingface.co/datasets/stofe94/OpenRadioss-BumperBeam-DoE135) into 108 training, 13 validation and 14 test cases. Each test combines values of geometry, speed, thickness and pole position that appeared separately in training. The model starts from the undeformed structure. Each prediction supplies the input for the next 2 ms step. [Table 5 of the preprint](https://arxiv.org/html/2612.18233v1#S5.T5) reports the root mean square of the 3D distance between predicted and simulated node positions. Across 14 tests, this error averages **11.5 mm** over 50 steps and reaches **18.6 mm** at step 50.
+
 <h2 id="fem-bench-v2">FEM-Bench v2 · Can the model test the code it writes?</h2>
 
 **Models write finite element functions and tests in separate tasks.** The 17 problems include plasticity, plate bending and structural dynamics. A successful test must accept the reference implementation and reject every designated faulty version.
 
-[Table 4](https://arxiv.org/html/2611.21176v1) averages five independent trials per task and weights the 17 tasks equally. Each trial allows one generation without execution feedback. Claude Fable 5.1 achieved **87.1%** function correctness and **49.9%** test success. GPT-6 Astra achieved **82.4%** and **82.6%** respectively. The [repository](https://github.com/erfanhamdi/FEM-Bench-v2) contains the framework and 33 earlier tasks. Full reproduction also requires the authors’ private tasks and experimental results.
+[Equations 2 and 3](https://arxiv.org/html/2611.21176v1#S3.SS3) describe test scoring. Each function submission passes or fails. Each test submission scores the fraction of successful cases, with zero for an empty submission. Average five trials per task and then the 17 task scores. [Table 4](https://arxiv.org/html/2611.21176v1#A1.T4) allows one generation per trial without execution feedback. Claude Fable 5.1 achieved **87.1%** function correctness and **49.9%** test success. GPT-6 Astra achieved **82.4%** and **82.6%** respectively. The [repository](https://github.com/erfanhamdi/FEM-Bench-v2) contains the framework and 33 earlier tasks. Full reproduction also requires the authors’ private tasks and experimental results.
 
 <h2 id="cadfem-bench">CADFEM-Bench · Did the solver return the first buckling mode?</h2>
 
@@ -150,7 +156,17 @@ Submit `response.json`. The [verifier](https://github.com/harbor-framework/termi
 
 **The model receives car geometry and predicts pressure at surface points.** Eleven models share the same DrivAerNet++ test vehicles. Compare side views and wheel pressures on the [project page](https://web.mit.edu/decode/www/carbench/). Then inspect the cross-category tests.
 
-[Tables 1 and 11](https://arxiv.org/html/2512.07847v2#Sx2.T1) compare two sets of AB-UPT weights on 1,154 test shapes. The original authors’ weights give a relative L2 error of **0.1358**. The CarBench team’s retrained model gives **0.1539**. This metric measures pressure error across the field. Lower values indicate closer agreement. [Evaluation code and checkpoint notes](https://github.com/Mohamedelrefaie/CarBench)
+[Table 1](https://arxiv.org/html/2512.07847v2#Sx2.T1) and [Table 11](https://arxiv.org/html/2512.07847v2#Ax1.T11) compare two sets of AB-UPT weights on 1,154 test shapes. The original authors’ weights give a relative L2 error of **0.1358**. The CarBench team’s retrained model gives **0.1539**. This metric measures pressure error across the field. Lower values indicate closer agreement. [Evaluation code and checkpoint notes](https://github.com/Mohamedelrefaie/CarBench)
+
+**Train on two body styles and predict pressure on a third.** In the [first three rows of Table 2](https://arxiv.org/html/2512.07847v2#Sx2.T2), the authors use 80% of the shapes from two styles for training. They use 20% for validation. They reserve the entire third style for testing and apply both models directly, without fine-tuning. The last two columns give the relative L2 error in surface pressure.
+
+| Training styles | Test style | Training shapes | Test shapes | Transolver | Transolver++ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Fastback and notchback | Estateback | 5,388 | 1,386 | 0.2391 | 0.2182 |
+| Estateback and fastback | Notchback | 5,374 | 1,403 | 0.1725 | 0.1729 |
+| Estateback and notchback | Fastback | 2,231 | 5,332 | 0.4894 | 0.4988 |
+
+**Choose a baseline from the row for your target style.** For estatebacks, start with Transolver++ because it has the lower error. For notchbacks, the difference is only 0.0004. Compare inference times on your hardware. For fastbacks, both errors approach 0.5 and the training set is the smallest. To isolate the effect of body style, repeat the comparison with equal training set sizes.
 
 <h2 id="aerozoo">AeroZoo · What changes when the boundary conditions change?</h2>
 

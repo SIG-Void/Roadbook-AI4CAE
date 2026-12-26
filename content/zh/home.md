@@ -31,7 +31,8 @@
 ## AI × CAE 论文精选
 
 - [车身板厚与轻量化](https://www.journalase.com/CN/10.3969/j.issn.1674-8484.2025.01.003)（2025）吉利团队用神经网络筛选板厚组合。整车仿真显示，车身减轻 7.5 kg，正碰侵入量减少 1.9 mm，正碰加速度增加 2.0 g。[对照原方案、预测与复算](cases.md#geely)
-- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)（ICML 2026）把整车阻力沿车长展开。工程师能看到阻力在哪一段增加最快，再结合压力和流场判断该改哪块曲面。
+- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5)（2026 年 12 月，预印本）从初始形状连续预测防撞梁撞柱的 50 个时间步。14 组测试中，节点位置误差在第 50 步达到 18.6 mm。[回放撞击过程，核对受力峰值](benchmarks.md#crashdefnet)
+- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)（ICML 2026）把整车阻力沿车长展开。工程师能看到阻力在哪一段增加最快，再结合压力和流场判断该改哪块曲面。[对比 904 款轮辋的局部和整车阻力](rims.md)
 - [WingBench](https://arxiv.org/abs/2611.28418)（2026）给智能体有限的气动计算次数。智能体要选择哪些机翼送去求解，在三个马赫数下检查升阻比。[评测方法](benchmarks.md#wingbench)
 
 [查看全部论文 →](papers.md)
@@ -58,6 +59,6 @@
 
 ## 工程博客
 
-[吸能盒压溃力](crush.md) · [赛车气动平衡](race.md) · [机翼与风洞](wing.md) · [马自达与 OpenAI](mazda.md) · [查看全部工程博客 →](blog.md)
+[吸能盒压溃力](crush.md) · [轮辋与整车风阻](rims.md) · [赛车气动平衡](race.md) · [机翼与风洞](wing.md) · [马自达与 OpenAI](mazda.md) · [查看全部工程博客 →](blog.md)
 
 [贡献资料与合作 →](about.md)

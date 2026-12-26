@@ -62,14 +62,14 @@
   </nav></aside>
   <main id="main" tabindex="-1">
     <header class="heading {{ 'home' if page.key=='home' else '' }}">
-      <div class="kicker">{{ 'AN OPEN MAP OF AI & CAE' if page.key=='home' else page.group }}{% if count %}<span>{{ count }} {{ ('项评测' if zh else 'benchmarks') if page.key == 'benchmarks' else ('项资源' if zh else 'resources') }}</span>{% endif %}</div>
+      <div class="kicker">{{ 'AN OPEN MAP OF AI & CAE' if page.key=='home' else page.group }}{% if count %}<span>{{ count }} {{ {'benchmarks': ('项评测', 'benchmarks'), 'papers': ('篇论文', 'papers'), 'data': ('个数据集', 'datasets')}.get(page.key, ('项资源', 'resources'))[0 if zh else 1] }}</span>{% endif %}</div>
       <h1>{{ page.title(lang) }}</h1>
       {% if page.key=='home' %}
         {% if updated %}<p class="date"><time datetime="{{ updated.isoformat() }}">{% if zh %}更新于 {{ updated.year }} 年 {{ updated.month }} 月 {{ updated.day }} 日。{% else %}Updated {{ updated.strftime('%B') }} {{ updated.day }}, {{ updated.year }}.{% endif %}</time></p>{% endif %}
       {% elif page.key != 'benchmarks' %}<p class="deck">{% if intro_html %}{{ intro_html|safe }}{% else %}{{ description }}{% endif %}</p>{% endif %}
     </header>
     {% if page.key != 'home' %}{{ outline() }}{% endif %}
-    <article{% if page.key in ('benchmarks', 'data-procurement') %} class="{{ page.key }}"{% endif %}>
+    <article{% if page.key in ('papers', 'benchmarks', 'data-procurement') %} class="{{ page.key }}"{% endif %}>
       {% if page.key=='home' %}
       {% set cover = versioned(workflow_image) %}
       <a class="cover" href="{{ cover }}" aria-label="{{ '查看机翼结构与气动分析大图' if zh else 'View the full-size wing analysis diagram' }}">

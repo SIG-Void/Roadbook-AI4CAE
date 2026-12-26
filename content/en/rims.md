@@ -1,0 +1,52 @@
+Rim0589 had the lowest wheel-region drag among 904 designs. It tied for 314th on vehicle drag. Rim0265 had the lowest vehicle drag and ranked fourth in the wheel region.
+
+## Which designs make both shortlists?
+
+The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. We ranked the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) twice, starting with the lowest coefficients.
+
+| Ranking | Drag coefficient at rank 90 | Designs including ties |
+| --- | ---: | ---: |
+| Wheel region | 0.0662 | 97 |
+| Complete vehicle | 0.2385 | 92 |
+
+**The two lists share 39 designs.** Testing only those 97 wheel-region selections would miss 53 of the 92 vehicle targets. Keep the vehicle target at CD ≤ 0.2385. How many targets can a wider screen recover?
+
+<div id="rim-selection" hidden>
+<label for="region-rank">Wheel-region rank cutoff</label>
+<output for="region-rank"></output>
+<input id="region-rank" type="range" min="1" max="904" value="90">
+<div class="rim-bar" aria-hidden="true"></div>
+<div class="rim-counts" aria-live="polite"></div>
+</div>
+
+In this dataset, a wheel-region cutoff at rank 511 captures all 92 targets. Ties bring the shortlist to **527 designs**. To compare surrogates, fix the target and count missed designs at the same simulation budget.
+
+## Compare two rims
+
+| Rim | Wheel-region CD | Vehicle CD |
+| --- | ---: | ---: |
+| Rim0589 | 0.0578 | 0.2409 |
+| Rim0265 | 0.0616 | 0.2334 |
+
+Switching from Rim0589 to Rim0265 increases wheel-region CD by 0.0038 and reduces vehicle CD by 0.0075. Plot the two columns in `Cd_Accumulated_Combined.csv` against distance along the body. Check surface pressure where the cumulative drag curves diverge.
+
+[Figure 1 and Table 3](https://arxiv.org/html/2611.08842v1#Sx3.T3) define the components. The [authors’ script](https://github.com/Beyond0619/DrivAerRim/blob/2fa74d5246bfdc3bd141e729dff23d9b07150b97/Codes/plot_rim_aero_analysis.py#L308-L318) sums signed contributions from the wheel assembly, wheelhouse and suspension at both left wheels. Double the sum to include the right side. Ventilation drag from torque has separate columns. Read vehicle drag from `Cd`.
+
+## Reproduce the rankings
+
+Save the [original coefficient table ↓](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/resolve/5785345d66b63409df6057cf94635a2a5f129b2a/NumData/Force_Coefficients_Combined.csv) and the <a href="../../assets/examples/rims.py" download>Python script ↓</a> in one directory. The original table uses [CC BY-NC 4.0](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim#license-and-provenance). Both rankings include all ties at the published precision.
+
+```bash
+python3 rims.py
+python3 rims.py --rank 180 --target 90
+```
+
+The second run moves the wheel-region cutoff to rank 180 and keeps the vehicle cutoff at rank 90. Including ties, 196 designs capture 59 of the 92 targets.
+
+## Check the result against a wind tunnel
+
+All 904 simulations used a smooth underbody in open-road conditions at 140 km/h and zero yaw. The researchers averaged the last 500 iterations of each steady simulation. The separate validation setup used a [detailed underbody, restraint posts and a five-belt ground system](https://arxiv.org/html/2611.08842v1#Sx2.F1). In the [wind tunnel comparison in Figure 11](https://arxiv.org/html/2611.08842v1#Sx5.F11), front wheel deflectors reduced measured vehicle CD by about 0.007. Four turbulence models predicted reductions of about 0.010 to 0.014.
+
+[Figure 33 of BYD Toyota’s bZ3 study](https://castjournals.cast.org.cn/joweb/qcgcxb/CN/1154016882916057679) compares design changes on a clay model. Some underbody changes produced opposite drag trends in simulation and testing. For rim changes, transient simulations with a sliding mesh agreed more closely with measurements. Both the solver method and wheel rotation treatment changed between the two setups.
+
+[How Mazda and OpenAI checked vehicle drag](mazda.md) · [Pressure prediction across body styles](benchmarks.md#carbench)
