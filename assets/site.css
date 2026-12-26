@@ -8,9 +8,11 @@
 }
 :root {
   color-scheme: light;
-  --paper: #ffffff; --layer: #f4f4f4; --selected: #edf5ff; --line: #e0e0e0;
-  --title: #161616; --text: #525252; --quiet: #6f6f6f; --border-strong: #8d8d8d;
-  --link: #0f62fe; --link-hover: #0043ce; --highlight: #d0e2ff; --header: 76px;
+  /* Warm end of the ParaView Fast palette. Surface colors use neutral graphite. */
+  --paper: #fff; --layer: #f5f5f3; --selected: #fbece4; --line: #dedfdd;
+  --title: #202326; --text: #464a4d; --quiet: #606569; --border-strong: #83898c;
+  --link: #a43e20; --link-hover: #81291b; --highlight: #f9d3b4;
+  --accent: #c55228; --header: 76px;
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased;
 }
@@ -38,7 +40,7 @@ kbd { margin-left: auto }
 .locales { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; white-space: nowrap }
 .locales a { color: var(--text); padding: 4px 7px; border-radius: 4px }
 .locales a:hover { color: var(--link-hover) }
-.locales [aria-current] { background: var(--selected); color: var(--title); font-weight: 650 }
+.locales [aria-current] { background: var(--selected); color: var(--link-hover); font-weight: 650 }
 .top-link { color: var(--title); font-size: 13px; font-weight: 600; white-space: nowrap }
 .menu-toggle, .scrim { display: none }
 .frame { max-width: 1600px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 260px minmax(0, 1fr) 200px; column-gap: 42px; align-items: start }
@@ -60,8 +62,8 @@ kbd { margin-left: auto }
 .nav-branch details[open] > summary .chevron { transform: rotate(180deg) }
 .rail .nav-branch details > ul { margin: 0 0 6px 13px; padding-left: 5px; border-left: 1px solid var(--line) }
 .rail li a:hover, .nav-branch summary:hover, .results a:hover { background: var(--layer) }
-.rail li a[aria-current=page] { background: var(--selected); color: var(--title); font-weight: 600 }
-.rail li a[aria-current=page]::before { background: var(--link); border-color: var(--link) }
+.rail li a[aria-current=page] { background: var(--selected); color: var(--link-hover); font-weight: 600 }
+.rail li a[aria-current=page]::before { background: var(--accent); border-color: var(--accent) }
 .rail-note { color: var(--quiet); display: block; border-top: 1px solid var(--line); padding: 20px 10px 5px; font-size: 12px }
 main { width: 100%; min-width: 0; max-width: 870px; margin-inline: auto; padding: 48px 0 24px }
 .heading { margin-bottom: 27px }
@@ -79,8 +81,8 @@ article p { margin: 0 0 19px }
 article h2, article h3 { color: var(--title); font-weight: 650; line-height: 1.5 }
 article h2 { font-size: 21px; letter-spacing: -.3px; margin: 40px 0 17px; padding-top: 6px }
 article h3 { font-size: 17px; margin: 30px 0 14px }
-article a, .deck a { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; transition: color .15s }
-article a:hover, .deck a:hover { color: var(--link-hover); text-decoration-thickness: 2px }
+article a, .deck a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 58%, transparent); text-underline-offset: 4px; transition: color .15s }
+article a:hover, .deck a:hover { color: var(--link-hover); text-decoration-color: currentColor; text-decoration-thickness: 2px }
 article strong { font-weight: 650 }
 article ul, article ol { padding-left: 20px }
 article li { margin-bottom: 19px; padding-left: 4px }
@@ -107,7 +109,7 @@ article th { background: var(--layer); font-weight: 600 }
 .contents nav { border-left: 1px solid var(--line) }
 .contents a { display: block; padding: 7px 0 7px 15px; border-left: 1px solid transparent; margin-left: -1px; color: var(--quiet); font-size: 12px; line-height: 1.7 }
 .contents a.h3 { padding-left: 26px }
-.contents a[aria-current], .contents a:hover { color: var(--title); border-color: var(--link) }
+.contents a[aria-current], .contents a:hover { color: var(--link-hover); border-color: var(--accent) }
 footer { margin-top: 48px }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 25px 0 }
 .pager a { color: var(--title); border: 1px solid var(--line); border-radius: 8px; padding: 17px 18px; display: grid; gap: 7px; line-height: 1.6; font-size: 13px }
@@ -115,8 +117,8 @@ footer { margin-top: 48px }
 .pager a:hover { color: var(--link-hover); border-color: var(--border-strong); background: var(--layer) }
 .pager small { font-size: 11px; color: var(--quiet) }
 .colophon { margin-top: 40px; font-size: 11px; color: var(--quiet) }
-dialog { width: min(700px, calc(100vw - 32px)); max-height: 80dvh; overflow: auto; margin: 10vh auto auto; padding: 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); background: var(--paper); box-shadow: 0 18px 70px rgb(22 22 22 / 16%) }
-dialog::backdrop { background: rgb(22 22 22 / 32%); backdrop-filter: blur(3px) }
+dialog { width: min(700px, calc(100vw - 32px)); max-height: 80dvh; overflow: auto; margin: 10vh auto auto; padding: 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); background: var(--paper); box-shadow: 0 18px 70px rgb(32 35 38 / 16%) }
+dialog::backdrop { background: rgb(32 35 38 / 32%); backdrop-filter: blur(3px) }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; font-size: 13px }
 .escape { padding: 4px 8px }
 #query { width: 100%; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 7px; color: var(--title); background: var(--paper); font-size: 16px }
@@ -140,7 +142,7 @@ dialog::backdrop { background: rgb(22 22 22 / 32%); backdrop-filter: blur(3px) }
   .frame { display: block; padding: 0 23px }
   .rail { z-index: 11; position: fixed; left: 0; width: min(285px, 85vw); padding: 25px 20px; background: var(--paper); visibility: hidden; transform: translateX(-102%); transition: transform .2s, visibility 0s .2s }
   .menu-open .rail { visibility: visible; transform: none; transition-delay: 0s }
-  .menu-open .scrim { display: block; position: fixed; inset: var(--header) 0 0; background: rgb(22 22 22 / 12%); border: 0; z-index: 10 }
+  .menu-open .scrim { display: block; position: fixed; inset: var(--header) 0 0; background: rgb(32 35 38 / 12%); border: 0; z-index: 10 }
   .menu-open { overflow: hidden }
   main { padding-top: 30px } h1 { font-size: 28px } .home h1 { font-size: 43px }
   .kicker { font-size: 10px }
@@ -211,6 +213,7 @@ html:has(dialog[open]) { overflow: hidden }
   .benchmarks > table:first-child td:nth-child(2) { width: 29% }
 }
 .benchmarks table strong { font-variant-numeric: tabular-nums }
+.benchmarks > table:first-child td:nth-child(2) a, .benchmarks > table:first-child td strong { white-space: nowrap }
 
 @media (max-width: 560px) {
   :is(.benchmarks > table:first-child, .data-procurement > table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }

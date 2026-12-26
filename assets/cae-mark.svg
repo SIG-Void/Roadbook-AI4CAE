@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><title>Roadbook AI4CAE</title>
-<path d="M7 3.8h22.2L35.3 10v23.5a2.8 2.8 0 0 1-2.9 2.8H7a2.8 2.8 0 0 1-2.8-2.8V6.6A2.8 2.8 0 0 1 7 3.8Z" fill="#EDF5FF" stroke="#161616" stroke-width="2" stroke-linejoin="round"/>
-<g fill="none" stroke="#0F62FE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 12.4h3.5l4.8 4.8v6.4l3.1 3.1h8.2M29 15.1h-4.4l-3.5 3.5v2.7M10 27.3v-4.1l3.9-3.9"/></g>
-<g fill="#FFFFFF" stroke="#161616" stroke-width="1.9"><circle cx="10" cy="12.4" r="2.3"/><circle cx="29" cy="15.1" r="2.3"/><circle cx="29.2" cy="26.7" r="2.3"/><circle cx="10" cy="28.1" r="2.3"/></g><circle cx="8.2" cy="7.8" r=".85" fill="#0F62FE"/><circle cx="31.4" cy="32.3" r=".85" fill="#0F62FE"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <title>Roadbook AI4CAE</title>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 3.8h22.2L35.3 10v23.5a2.8 2.8 0 0 1-2.9 2.8H7a2.8 2.8 0 0 1-2.8-2.8V6.6A2.8 2.8 0 0 1 7 3.8Z" fill="#fffaf6" stroke="#202326" stroke-width="2"/>
+    <path d="M9.5 26.5 15 12l14-1-5.5 17Z" fill="#f9d3b4"/>
+    <path d="m9.5 26.5 11-7L29 11l-5.5 17Z" fill="#e79249"/>
+    <path d="M20.5 19.5 29 11l-5.5 17Z" fill="#ae3623"/>
+    <path d="M9.5 26.5 15 12l14-1-5.5 17ZM9.5 26.5l11-7L29 11M15 12l5.5 7.5 3 8.5" fill="none" stroke="#202326" stroke-width="1.55"/>
+    <g fill="#fff" stroke="#202326" stroke-width="1.65">
+      <circle cx="9.5" cy="26.5" r="2.05"/><circle cx="15" cy="12" r="2.05"/><circle cx="29" cy="11" r="2.05"/><circle cx="23.5" cy="28" r="2.05"/><circle cx="20.5" cy="19.5" r="2.05"/>
+    </g>
+  </g>
+</svg>
