@@ -17,7 +17,7 @@
 
 **预测阻力有多准？** [OpenAI 的对照实验](https://openai.com/index/mazda-openai-automotive-design-astra/)使用 [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) 的仿真结果作参考。Astra 只看车身外形时，阻力预测的平均误差为 5.7%。Astra 用 67 个车身算例训练代理模型后，平均误差为 1.14%。训练样本增至 400 个后，平均误差为 0.95%。
 
-![只看外形与用 67 辆、400 辆车训练代理模型时的平均阻力预测误差](../../assets/figures/drag-zh.svg "灰色表示 Astra 直接根据外形预测。蓝色表示使用 DrivAerML 算例训练的代理模型。")
+![只看外形与用 67 辆、400 辆车训练代理模型时的平均阻力预测误差](../../assets/figures/drag-zh.svg "第一行是 Astra 直接根据外形预测的结果。后两行是用 DrivAerML 算例训练的代理模型的预测结果。")
 
 <h2 id="crash">吸能盒怎样同时满足多个目标？</h2>
 

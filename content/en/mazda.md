@@ -17,7 +17,7 @@ Mazda ran time-dependent simulations of the full vehicle in STAR-CCM+. The local
 
 **How accurate were the drag predictions?** [OpenAI’s comparison](https://openai.com/index/mazda-openai-automotive-design-astra/) used simulations from [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml) as the reference. Astra averaged 5.7% drag error when predicting from shape alone. A surrogate that Astra trained on 67 cars reduced the average error to 1.14%. With 400 cars, the average error fell to 0.95%.
 
-![Mean drag error for direct prediction and two training sets](../../assets/figures/drag-en.svg "Gray shows direct predictions by Astra. Blue shows predictions from surrogates trained with DrivAerML cases.")
+![Mean drag error for direct prediction and two training sets](../../assets/figures/drag-en.svg "The first row shows direct predictions by Astra. The next two rows show predictions from surrogates trained on DrivAerML cases.")
 
 <h2 id="crash">How do you balance crash box objectives?</h2>
 

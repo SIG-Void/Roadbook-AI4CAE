@@ -1,16 +1,17 @@
 """A parametric wing cutaway for the Roadbook cover. All paths use an oblique projection."""
 from math import sin,cos,pi,sqrt,exp
 from pathlib import Path
+from palette import INK, STEEL, OXIDE, COPPER, AMBER, GOLD
 
 OUT=Path(__file__).resolve().parents[1]/'assets'
-ink='#14283d'
-blue='#0758ec'
+ink=INK
+accent=OXIDE
 def P(x,y):return f'{x:.1f},{y:.1f}'
 def line(points,c=ink,w=1,fill='none',extra=''):
     d='M'+' '.join(P(*p) for p in points)
     if fill!='none':d+='Z'
     emit(f'<path d="{d}" fill="{fill}" stroke="{c}" stroke-width="{w}" {extra}/>')
-def circle(x,y,r,c=blue,bg='white',width=1.8):
+def circle(x,y,r,c=accent,bg='white',width=1.8):
     emit(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" stroke="{c}" fill="{bg}" stroke-width="{width}"/>')
 def txt(x,y,s,size=28,c=ink,anchor="start",wt=550):
     emit(f'<text x="{x}" y="{y}" font-weight="{wt}" font-size="{size}" text-anchor="{anchor}" fill="{c}">{s}</text>')
@@ -25,27 +26,27 @@ def wing(s,u,f=1):return coord(s,u,f*z(u)+.087*u*(1-u))
 U=[(1-cos(v))/2 for v in seq(0,pi,76)]
 def rib(s):
     outline=[wing(s,x) for x in U]+[wing(s,x,-1) for x in U[::-1]]
-    for ofs,c in [(0.006,'#c4d2dc'),(0,'#f7fafd')]:
+    for ofs,c in [(0.006,'#bac3c5'),(0,'#f6f7f5')]:
         line([(x+ofs*1052,y-ofs*336) for x,y in outline],ink,2.0,c)
     for f in [.84,-.84]:
-        line([wing(s,u,f) for u in U[4:-6]],'#597189',1.2)
+        line([wing(s,u,f) for u in U[4:-6]],'#677276',1.2)
     for u in [.08,.155,.30,.43,.55,.73,.81]:
         r=min(z(u)*.57,.039)
-        for a,b,c in [(1.1,ink,'#e1eaf2'),(.94,ink,'#405871'),(.83,'#405871','#afc2d1')]:
+        for a,b,c in [(1.1,ink,'#e0e5e6'),(.94,ink,'#414d50'),(.83,'#414d50','#aebabc')]:
             line([coord(s,u+a*r*cos(v),.087*u*(1-u)+r*a*sin(v)) for v in seq(0,2*pi,32)],b,1.2,c)
     for u in [.22,.635]:
-        line([wing(s,u-.008,.93),wing(s,u+.008,.93),wing(s,u+.008,-.93),wing(s,u-.008,-.93)],ink,1.4,'#61778c')
+        line([wing(s,u-.008,.93),wing(s,u+.008,.93),wing(s,u+.008,-.93),wing(s,u-.008,-.93)],ink,1.4,'#647174')
     for t in [-.71,.71]:
         for u in seq(.045,.85,30):circle(*wing(s,u,t),1.25,ink,ink,.3)
 
 def panel(s,t):
     for u in [.635,.22]:
-        line([wing(s,u,.9),wing(t,u,.9),wing(t,u,-.9),wing(s,u,-.9)],ink,1.2,'#c3d1e0')
+        line([wing(s,u,.9),wing(t,u,.9),wing(t,u,-.9),wing(s,u,-.9)],ink,1.2,'#ced4d5')
         for f in [-.62,.55,.77]:
-            line([wing(s,u,f),wing(t,u,f)],'#365069',1.2)
+            line([wing(s,u,f),wing(t,u,f)],'#445154',1.2)
     for u in [.991,.92,.85,.78,.70,.635,.565,.50,.435,.37,.305,.22,.15,.086,.045,.014]:
         off=.008 if u in [.22,.635] else .003
-        line([wing(s,u-off),wing(t,u-off),wing(t,u+off),wing(s,u+off)],ink,1,'#95b5db' if off>.005 else '#f6fafc')
+        line([wing(s,u-off),wing(t,u-off),wing(t,u+off),wing(s,u+off)],ink,1,'#a6b2b5' if off>.005 else '#fbfcfa')
 def skin(s,t):
     line([wing(s,u) for u in U]+[wing(t,u) for u in U[::-1]],ink,2,'url(#skin)')
     for u in [.01,.075,.22,.635,.74,.79,.97]:
@@ -55,11 +56,11 @@ def skin(s,t):
 def mesh(s,t):
     us=[(1-cos(v))/2 for v in seq(0,pi,42)]
     ss=seq(s,t,30)
-    for u in us:line([wing(s,u),wing(t,u)],'#0a459b',1.1)
-    for k in ss:line([wing(k,u) for u in U],'#0a459b',1.05)
+    for u in us:line([wing(s,u),wing(t,u)],'#424d50',1.1)
+    for k in ss:line([wing(k,u) for u in U],'#424d50',1.05)
     for a,b in zip(ss,ss[1:]):
         d=''.join('M'+P(*wing(a,u))+'L'+P(*wing(b,v)) for u,v in zip(us,us[1:]))
-        emit(f'<path d="{d}" fill="none" stroke="#0d51a9" stroke-width=".92"/>')
+        emit(f'<path d="{d}" fill="none" stroke="#556467" stroke-width=".8"/>')
 
 def flow(s,lift):
     pts=[]
@@ -72,12 +73,12 @@ def marker(x,y,tx,ty,lbl,sub='',side=1):
     compact=not sub
     xx=tx-14*side
     baseline=ty-(20 if compact else 8)
-    line([(x,y),(xx-side*42,baseline),(xx,baseline)],'#405672',3 if compact else 1.6)
-    circle(x,y,7,blue,'#fff',2)
-    circle(x,y,2.3,blue,blue,.5)
+    line([(x,y),(xx-side*42,baseline),(xx,baseline)],'#555f63',3 if compact else 1.6)
+    circle(x,y,7,accent,'#fff',2)
+    circle(x,y,2.3,accent,accent,.5)
     anchor='start' if side==1 else 'end'
     txt(tx,ty,lbl,60 if compact else 31,ink,anchor,600)
-    if sub:txt(tx,ty+33,sub,20,'#4b647f',anchor,450)
+    if sub:txt(tx,ty+33,sub,20,STEEL,anchor,450)
 
 def draw(zh):
     global emit
@@ -88,30 +89,36 @@ def draw(zh):
 <style>
 .compact { display: none }
 @media (max-width: 560px), (max-width: 980px) and (orientation: portrait) {
-  .full { display: none }
+  .full, .fine-flow { display: none }
   .compact { display: inline }
 }
 </style>
-<defs>
-<linearGradient id="skin" x1="0" y1=".3" x2=".89" y2=".53">
-<stop stop-color="#104abc"/><stop offset=".25" stop-color="#4787f4"/><stop offset=".6" stop-color="#bcd8ff"/><stop offset="1" stop-color="#f3f8ff"/>
+''')
+    # Align the warm highlight with the leading edge in projected coordinates.
+    emit(f'''<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="848" y1="298" x2="929" y2="552">
+<stop stop-color="{COPPER}"/><stop offset=".07" stop-color="{AMBER}"/>
+<stop offset=".16" stop-color="#f4d3a1"/><stop offset=".34" stop-color="#edf0eb"/>
+<stop offset=".68" stop-color="#abb7b9"/><stop offset="1" stop-color="#e3e6e4"/>
 </linearGradient>
 <linearGradient id="flow">
-<stop stop-color="#297aff" stop-opacity="0"/><stop offset=".24" stop-color="#0053ed"/><stop offset=".74" stop-color="#0053ed"/><stop offset="1" stop-color="#297aff" stop-opacity="0"/>
+<stop stop-color="{GOLD}" stop-opacity="0"/><stop offset=".21" stop-color="{AMBER}"/><stop offset=".43" stop-color="{OXIDE}"/><stop offset=".68" stop-color="{COPPER}"/><stop offset=".91" stop-color="{AMBER}"/><stop offset="1" stop-color="{AMBER}" stop-opacity="0"/>
 </linearGradient>
-<pattern id="grid" width="47" height="47" patternUnits="userSpaceOnUse"><path d="M0 0H47V47" fill="none" stroke="#dce7f5" stroke-width="1"/></pattern>
+<pattern id="grid" width="47" height="47" patternUnits="userSpaceOnUse"><path d="M0 0H47V47" fill="none" stroke="#e4e6e4" stroke-width="1"/></pattern>
 <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white"/><stop offset=".36" stop-color="white" stop-opacity="0"/><stop offset=".73" stop-color="white" stop-opacity=".1"/><stop offset="1" stop-color="white"/></linearGradient>
 </defs><rect width="1672" height="941" fill="white"/><rect width="1672" height="941" fill="url(#grid)"/><rect width="1672" height="941" fill="url(#white)"/>''')
     for s in [.0,.37,1.0]:
-        line([coord(s,-.15),coord(s,1.24)],'#8ba2ba',1.2,extra='stroke-dasharray="15 7 3 7"')
+        line([coord(s,-.15),coord(s,1.24)],'#a5aeaf',1.2,extra='stroke-dasharray="15 7 3 7"')
     for u in [0,.22,.635,1]:
-        line([wing(-.075,u),wing(1.06,u)],'#a3b6ca',1.3,extra='stroke-dasharray="15 7 3 7"')
+        line([wing(-.075,u),wing(1.06,u)],'#b3baba',1.3,extra='stroke-dasharray="15 7 3 7"')
     skin(.36,1)
     mesh(.36,.67)
     for s in [.69,.77,.86,.94]:
         for d in range(14):
             lift=.025+d*.013
-            line(flow(s,lift),'url(#flow)',2.65 if d%5==0 else 1.05,extra=f'opacity="{1-.036*d:.3f}"')
+            detail = ' class="fine-flow"' if d in (2,4,7,9,12) else ''
+            line(flow(s,lift),'url(#flow)',2.65 if d%5==0 else 1.05,
+                 extra=f'opacity="{1-.036*d:.3f}"{detail}')
     for ix in range(6,-1,-1):
         s=ix*.06
         rib(s)
@@ -124,15 +131,15 @@ def draw(zh):
     # Wing section with the box and skin shown separately.
     def section(u,f=1):
         return 1060+492*u,694-580*(z(u)*f+.087*u*(1-u))
-    line([(984,694),(1590,694)],'#76899d',1.3,extra='stroke-dasharray="14 5 2 5"')
-    line([section(u) for u in U]+[section(u,-1) for u in U[::-1]],ink,2.5,'#f6faff')
+    line([(984,694),(1590,694)],'#7c8689',1.3,extra='stroke-dasharray="14 5 2 5"')
+    line([section(u) for u in U]+[section(u,-1) for u in U[::-1]],ink,2.5,'#f8f9f6')
     seg=seq(.22,.635,32)
-    line([section(u) for u in seg]+[section(u,-1) for u in seg[::-1]],blue,2.5,'#daebff')
+    line([section(u) for u in seg]+[section(u,-1) for u in seg[::-1]],accent,2.5,'#fce1c8')
     for u in [.22,.635]:
-        line([section(u),section(u,-1)],blue,5)
+        line([section(u),section(u,-1)],accent,5)
     for u in seq(.26,.595,8):
-        for f in [1,-1]:circle(*section(u,f*.91),3.4,blue,'#fff',1.5)
-    line([wing(0,.995),(941,766),(1020,687)],'#50759e',1.5,extra='stroke-dasharray="8 6"')
+        for f in [1,-1]:circle(*section(u,f*.91),3.4,accent,'#fff',1.5)
+    line([wing(0,.995),(941,766),(1020,687)],'#606e73',1.5,extra='stroke-dasharray="8 6"')
     emit('<g class="full">')
     txt(1290,790,t('翼盒剖面','Wing box section'),30,ink,'middle',600)
     emit('</g>')

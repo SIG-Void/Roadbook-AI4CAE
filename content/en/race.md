@@ -11,7 +11,7 @@ Two Formula Student teams in China report nearly identical downforce-to-drag rat
 
 CLA and CDA are the lift and drag coefficients multiplied by the reference area. That area cancels in the ratio, giving downforce per unit of drag. Multiply CLA in m² by the incoming dynamic pressure in Pa to obtain downforce in N.
 
-![Front and rear load shares for two cars](../../assets/figures/balance-en.svg "Each bar represents total downforce for one car. Blue shows the front share.")
+![Front and rear load shares for two cars](../../assets/figures/balance-en.svg "Each bar represents total downforce for one car. The left segment shows the front share and the right segment shows the rear share.")
 
 ## What reaches the axle?
 

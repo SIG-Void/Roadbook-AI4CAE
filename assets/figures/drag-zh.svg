@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="#162e45" font-size="25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="#202326" font-size="25" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
 <defs>
-<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#8ea9c2" stroke-width="1.4"/></pattern>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#dce8f6" stroke-width="1.2" fill="none"/></pattern>
-<marker id="tip" orient="auto-start-reverse" markerWidth="6" markerHeight="5" refX="5.5" refY="2.5"><path d="M0 0L6 2.5L0 5 1 2.5Z" fill="#0f62fe"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#99a4a7" stroke-width="1.4"/></pattern>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#e4e8e7" stroke-width="1.2" fill="none"/></pattern>
+<marker id="tip" orient="auto-start-reverse" markerWidth="6" markerHeight="5" refX="5.5" refY="2.5"><path d="M0 0L6 2.5L0 5 1 2.5Z" fill="#ae3623"/></marker>
 </defs>
 <style>@media(max-width:480px),(max-width:980px) and (orientation:portrait){text{font-size:32px}}</style>
-<rect width="960" height="420" fill="#f7faff"/>
-<text text-anchor="start" x="52" y="55" fill="#162e45" font-weight="600">整车阻力预测的平均误差</text>
-<path d="M320 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="320" y="387" fill="#526d88" >0%</text>
-<path d="M403 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="403" y="387" fill="#526d88" >1%</text>
-<path d="M486 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="486" y="387" fill="#526d88" >2%</text>
-<path d="M569 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="569" y="387" fill="#526d88" >3%</text>
-<path d="M652 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="652" y="387" fill="#526d88" >4%</text>
-<path d="M735 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="735" y="387" fill="#526d88" >5%</text>
-<path d="M818 92V347" stroke="#c4d6e9" stroke-width="1.3" fill="none" />
-<text text-anchor="middle" x="818" y="387" fill="#526d88" >6%</text>
-<text text-anchor="end" x="286" y="139" fill="#162e45" >仅看外形</text>
-<path d="M320 130H793.1" stroke="#526d88" stroke-width="26" fill="none" />
-<text text-anchor="start" x="812.1" y="139" fill="#162e45" font-weight="600">5.7%</text>
-<text text-anchor="end" x="286" y="227" fill="#162e45" >训练用 67 辆车</text>
-<path d="M320 218H414.62" stroke="#0f62fe" stroke-width="26" fill="none" />
-<text text-anchor="start" x="433.62" y="227" fill="#162e45" font-weight="600">1.14%</text>
-<text text-anchor="end" x="286" y="315" fill="#162e45" >训练用 400 辆车</text>
-<path d="M320 306H398.85" stroke="#0f62fe" stroke-width="26" fill="none" />
-<text text-anchor="start" x="417.85" y="315" fill="#162e45" font-weight="600">0.95%</text>
+<rect width="960" height="420" fill="#f8f9f8"/>
+<text text-anchor="start" x="52" y="55" fill="#202326" font-weight="600">整车阻力预测的平均误差</text>
+<path d="M320 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="320" y="387" fill="#535f64" >0%</text>
+<path d="M403 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="403" y="387" fill="#535f64" >1%</text>
+<path d="M486 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="486" y="387" fill="#535f64" >2%</text>
+<path d="M569 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="569" y="387" fill="#535f64" >3%</text>
+<path d="M652 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="652" y="387" fill="#535f64" >4%</text>
+<path d="M735 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="735" y="387" fill="#535f64" >5%</text>
+<path d="M818 92V347" stroke="#d9dede" stroke-width="1.3" fill="none" />
+<text text-anchor="middle" x="818" y="387" fill="#535f64" >6%</text>
+<text text-anchor="end" x="286" y="139" fill="#202326" >仅看外形</text>
+<path d="M320 130H793.1" stroke="#535f64" stroke-width="26" fill="none" />
+<text text-anchor="start" x="812.1" y="139" fill="#202326" font-weight="600">5.7%</text>
+<text text-anchor="end" x="286" y="227" fill="#202326" >训练用 67 辆车</text>
+<path d="M320 218H414.62" stroke="#c55228" stroke-width="26" fill="none" />
+<text text-anchor="start" x="433.62" y="227" fill="#202326" font-weight="600">1.14%</text>
+<text text-anchor="end" x="286" y="315" fill="#202326" >训练用 400 辆车</text>
+<path d="M320 306H398.85" stroke="#c55228" stroke-width="26" fill="none" />
+<text text-anchor="start" x="417.85" y="315" fill="#202326" font-weight="600">0.95%</text>
 </svg>
