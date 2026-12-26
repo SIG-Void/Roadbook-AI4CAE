@@ -260,6 +260,8 @@ html:has(dialog[open]) { overflow: hidden }
 .shortcuts a + a::before { display: inline-block; content: ""; height: .85em; border-left: 1px solid var(--line); margin: 0 16px; vertical-align: -.03em }
 .landing .cover { margin: 0 0 16px; background: white }
 .landing .cover img { aspect-ratio: 2.17; object-fit: cover }
+.quick-examples { display: inline-block; text-wrap: balance }
+.quick-examples a { white-space: nowrap }
 .landing #downloads { margin: 18px 0 12px; padding-top: 0 }
 @media (max-width: 800px) {
   .landing { padding-top: 22px }
