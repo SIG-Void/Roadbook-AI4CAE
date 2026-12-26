@@ -7,7 +7,7 @@ The stroke used for comparison affects the reported peak crush force. In aerodyn
 
 ## Vehicle and aircraft aerodynamics
 
-- [Which two of 50 cars should we simulate first?](screen.md) Adjust the budget to see when two regression methods retain the lowest-drag car.
+- [Screening car designs by drag](screen.md) Among 50 DrivAerML designs, the one with the lowest simulated drag ranks second with kernel ridge and fifth with five neighbors.
 
 - [Does minimum wheel drag give minimum vehicle drag?](rims.md) Separate rankings of 904 rims show which low-drag designs survive each local cutoff.
 - [What share of downforce reaches the front axle?](race.md) The Shenzhen and Hefei teams published the front shares needed to calculate equivalent CLA at each axle.

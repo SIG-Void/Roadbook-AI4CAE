@@ -22,12 +22,12 @@
 </section>
 <section>
 <h3><a href="guide.md#node">结构力学 · 铝杆拉伸</a></h3>
-<p>从输入文件找到节点 11，核对受力后的位移。把拉力加倍，再用 CalculiX 复算。</p>
+<p>铝杆受 7,000 N 拉力时伸长 0.10 mm。输入文件和求解结果可按节点编号对照。</p>
 <ul><li><a href="../../assets/examples/bar.zip" download>输入文件、求解结果与网格导出脚本 ↓</a></li></ul>
 </section>
 <section>
 <h3><a href="screen.md#budget">汽车气动 · 风阻筛选</a></h3>
-<p>给两种模型相同的复算名额，比较它们从 50 个车形中选出的方案。</p>
+<p>50 个方案中，仿真风阻最低的方案在核岭回归中排第 2，在五近邻法中排第 5。</p>
 <ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML 数据表、训练脚本与预测结果 ↓</a></li></ul>
 </section>
 </div>
@@ -53,8 +53,8 @@
 
 | 工程任务 | 方法 | 算例与工具 |
 | --- | --- | --- |
-| 读懂一套仿真文件 | [输入、网格与物理场](guide.md#mesh) | [追踪节点 11](guide.md#node) |
-| 用代理模型筛选车形 | [风阻预测误差](screen.md#error) | [给 50 个车形分配复算名额](screen.md#budget) |
+| 核对节点位移 | [输入、网格与物理场](guide.md#mesh) | [同一节点在四份文件中的记录](guide.md#node) |
+| 用代理模型筛选车身方案 | [风阻预测误差](screen.md#error) | [对比两种方法的入选方案](screen.md#budget) |
 | 换装尾翼，计算气动力和支架变形 | [CAE 仿真流程](workflow.md) | [比较两辆赛车的气动平衡](race.md) |
 | 验收智能体提交的仿真结果 | [OpenFOAM 的三项验收](benchmarks.md#extfoambench) | [检查求解设置和交付文件](design-review.md) |
 | 为代理模型选择训练数据 | [公开数据集](data.md)与[模型权重](models.md) | [用 CPU 训练一个方管模型](training.md) |

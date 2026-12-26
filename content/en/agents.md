@@ -1,12 +1,22 @@
 An agent can rerun a FreeCAD analysis to check loads and displacements. For an OpenFOAM case, it can check boundary conditions, rerun the solver and extract flow rates. Some tools use the Model Context Protocol (MCP) to connect an AI client to engineering software.
 
-<h2 id="decisions">Choosing the next design change</h2>
+<h2 id="decisions">How agents use design rules</h2>
 
-On Mazda’s crash can project, the team encoded design and simulation guidance in Codex skills. Astra changed geometry in Siemens NX, meshed it in HyperMesh and used the simulated folds to guide its next revision. [Engineering record](https://openai.com/index/mazda-openai-automotive-design-astra/)
+In [Mazda and OpenAI’s crash can project](https://openai.com/index/mazda-openai-automotive-design-astra/), the team encoded design and simulation rules in a Codex skill. Astra changed the shape in Siemens NX and meshed it in HyperMesh. The simulated folding pattern informed the next revision.
 
-Rules specify which mounts to preserve and which loads to check. A knowledge base can retrieve comparable cases by material and operating condition. For a new car, a surrogate can estimate drag from existing data. A solver calculates it under a specified physical model. Engineers decide what to simulate and which results to accept. [Compare two selection methods](screen.md#budget) · [Check solver inputs](guide.md#solver)
+| Engineering question | Tools and evidence |
+| --- | --- |
+| Which mounts must stay in place? Which loads need verification? | A skill records design constraints and analysis steps. |
+| Which previous designs are relevant? | A knowledge base can retrieve designs and simulation results by material and load case. |
+| Which designs merit another simulation? | A surrogate estimates performance from previous simulations. For example, [two drag models](screen.md#budget) rank car designs by predicted drag coefficient. |
+| Does the design meet its requirements? | A solver calculates the response for specified material properties, loads and boundary conditions. Engineers compare the results with design limits. |
 
-To test case setup, give the agent the [bar input file](guide.md#node). Ask it to double the total tensile load and submit the revised file and results. Check that each right-end node carries 3,500 N. Recalculate the left reaction and the right-end displacement to locate errors in setup, solving or extraction.
+<details class="run-trace" id="load-check">
+<summary>Checking a load change · Doubling the tensile load on a bar</summary>
+<p>To test load editing, ask the agent to increase the <a href="guide.md#node">bar’s tensile load</a> from 7,000 N to 14,000 N. Request the revised input file and solver output.</p>
+<p>In <code>bar.inp</code>, the set <code>RIGHT</code> contains four nodes. The <code>*CLOAD</code> entry should apply 3,500 N to each node along x.</p>
+<p>In <code>bar.dat</code>, the left reaction along x should total −14,000 N. The right end should move 0.20 mm along x. <a href="guide.md#solver">Load definition and calculation</a></p>
+</details>
 
 ## Apply loads to a part
 

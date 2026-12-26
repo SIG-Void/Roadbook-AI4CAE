@@ -22,12 +22,12 @@
 </section>
 <section>
 <h3><a href="guide.md#node">Structures · Bar in tension</a></h3>
-<p>Trace node 11 from the input file to its displacement. Double the load and run CalculiX again.</p>
+<p>The bar extends 0.10 mm under 7,000 N. Node IDs link the input file to the results.</p>
 <ul><li><a href="../../assets/examples/bar.zip" download>Model, results and mesh export script ↓</a></li></ul>
 </section>
 <section>
 <h3><a href="screen.md#budget">Aerodynamics · Drag screening</a></h3>
-<p>Give two models the same simulation budget. Compare the designs they select from 50 cars.</p>
+<p>Among 50 designs, the one with the lowest simulated drag ranks second with kernel ridge and fifth with five neighbors.</p>
 <ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML tables, training code and predictions ↓</a></li></ul>
 </section>
 </div>
@@ -53,8 +53,8 @@ A [CFDLLMBench V2](benchmarks.md#score-wake) solution met the cell budget but om
 
 | Engineering task | Method | Example or tool |
 | --- | --- | --- |
-| Read a simulation | [Inputs, meshes and fields](guide.md#mesh) | [Trace node 11](guide.md#node) |
-| Screen car shapes | [Drag prediction errors](screen.md#error) | [Set a budget for 50 cars](screen.md#budget) |
+| Check nodal displacement | [Inputs, meshes and fields](guide.md#mesh) | [One node in four files](guide.md#node) |
+| Screen car shapes | [Drag prediction errors](screen.md#error) | [Compare two shortlists](screen.md#budget) |
 | Calculate wing loads and support deflection | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
 | Review an agent’s simulation | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
 | Select training data for a surrogate | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |

@@ -10,9 +10,10 @@ The 13 engineering tasks below cover structures, aerodynamics and internal flow 
 Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) · [Square cylinders](#score-wake) · [Bracket](#score-bracket)
 
 <details class="run-trace" id="compare-models">
-<summary>Where can I compare OpenAI, Anthropic and Google on the same task?</summary>
-<p>The <a href="#atlas">three public ATLAS examples</a> show GPT-6.3 Astra, Claude Sonnet 5.5 and Gemini 4 Neon scores under the same rubric for each task. Match the task and model version. The launch failure analysis uses a separate Claude Fable 5.2 attempt.</p>
-<p><a href="#cadagentbench">CADAgentBench</a> reports how often designs pass all required checks. <a href="#foambench">CFDLLMBench V2</a> checks solver completion and field error. Check required outputs, available tools and simulation budgets before comparing scores.</p>
+<summary>Model scores on three ATLAS simulation tasks</summary>
+<p>ATLAS reports results for three models on the <a href="#atlas">launch load, wind tunnel and slot burner tasks</a>. Each task uses one rubric across models. Each score averages three independent attempts.</p>
+<p>On the <a href="#atlas-meche-wind-tunnel-cfd">wind tunnel task</a>, OpenAI’s GPT-6.3 Astra scored 64.6%, Anthropic’s Claude Sonnet 5.5 scored 76.1% and Google’s Gemini 4 Neon scored 77.5%. The <a href="#score-launch">launch load error analysis</a> examines a separate attempt by Claude Fable 5.2.</p>
+<p><a href="#cadagentbench">CADAgentBench</a> reports the proportion of designs that pass all required checks. <a href="#foambench">CFDLLMBench V2</a> checks solver completion and field error.</p>
 </details>
 
 [Score a structural task locally](harbor.md)

@@ -2,17 +2,17 @@ After a rear wing change, aerodynamicists calculate drag and downforce on the ca
 
 ![Wing loads and deflection of the support at its mount](../../assets/figures/load-en.svg "The sketch shows the vertical load component. It transfers to O as force F and moment M. Dashes mark the original position. Displacement δ is exaggerated.")
 
-<h2 id="teams">Three engineering roles for one rear wing</h2>
+<h2 id="teams">Rear wing loads in support and handling analyses</h2>
 
-Aerodynamics is a branch of fluid mechanics. Aerodynamicists calculate forces from the air. Structural engineers check deformation under those forces. Vehicle dynamics engineers assess how changes in axle loads affect handling.
+Aerodynamics is a branch of fluid mechanics. A support analysis needs the location and direction of each load. A handling analysis also needs the downforce split between the axles.
 
-| Role | Calculation | Handoff |
+| Discipline | Calculation | Use of results |
 | --- | --- | --- |
-| Aerodynamics | Solve the flow around the vehicle with tools such as OpenFOAM | Supply pressures or mounting loads to structures. Send axle forces across speeds and attitudes to vehicle dynamics. |
-| Structures | Model the supports, bolts and mounts in a finite element solver such as CalculiX | Report hole stresses, deflection and clearance to the designer. |
-| Vehicle dynamics | Apply axle forces to a vehicle model with tires and suspension | Compare steering response and tire loads. Identify body attitudes for aerodynamic checks. |
+| Aerodynamics | Compute the flow around the car with software such as OpenFOAM. | Surface pressures or mounting loads feed the support analysis. Axle forces at different speeds and body attitudes feed the handling analysis. |
+| Structural mechanics | Analyze supports, bolts and mounts with a finite element solver such as CalculiX. | Stresses near mounting holes inform strength checks. Support deflection determines remaining clearance. |
+| Vehicle dynamics | Apply axle forces to a vehicle model that includes tires and suspension. | Steering response and tire loads identify body attitudes that need further aerodynamic analysis. |
 
-Two wings can produce equal downforce with different front axle shares. [Calculate the split from two Chinese teams’ data](race.md). The support analysis also needs the location and direction of each load. [Trace a load into a solver input file](guide.md#solver)
+[Two Chinese teams](race.md) reported similar lift-to-drag ratios of about 3.23. Their front axles carried 45.0% and 50.2% of total downforce. The [tensile bar example](guide.md#solver) shows how a structural input file specifies load magnitude, direction and location.
 
 ## Define the load cases
 

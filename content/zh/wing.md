@@ -53,7 +53,7 @@ OpenFOAM 算例 00001 中，翼型和来流条件保持不变。网格从 7,442 
 <div class="field-note">Koratikere 等人，<a href="https://arxiv.org/html/2610.36442v1">跨声速机翼研究，表 4</a>。据公开的 TACS 节点结果绘制，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。颜色取单元四个节点的平均值，几何保持原形。</div>
 
 <details class="run-trace">
-<summary>怎样复核这张应力图？</summary>
+<summary>翼盒应力的复核方法</summary>
 <p>在 <code>structural_solution.vtk</code> 中读取中面应变 <code>ex0</code>、<code>ey0</code> 和工程剪应变 <code>exy0</code>。按铝合金的线弹性平面应力关系计算三个应力分量。弹性模量取 70 GPa，泊松比取 0.3。</p>
 <p>每个节点的等效应力为 √(σₓ² − σₓσᵧ + σᵧ² + 3τₓᵧ²)。节点最大值约为 99.2 MPa。若要检查蒙皮上下表面的应力，还要计入弯曲。</p>
 </details>

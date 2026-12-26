@@ -53,7 +53,7 @@ At Mach 0.854 and 2.716° incidence, mid-surface equivalent stress peaks near th
 <div class="field-note">Koratikere et al., <a href="https://arxiv.org/html/2610.36442v1">transonic wing study, Table 4</a>. Rendered from TACS nodal results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each element shows the mean of four nodal values on the original geometry.</div>
 
 <details class="run-trace">
-<summary>How can I reproduce the stress field?</summary>
+<summary>Reproducing the stress field</summary>
 <p>Read the membrane strains <code>ex0</code>, <code>ey0</code> and engineering shear strain <code>exy0</code> from <code>structural_solution.vtk</code>. Use isotropic plane stress with Young’s modulus 70 GPa and Poisson’s ratio 0.3.</p>
 <p>Compute √(σₓ² − σₓσᵧ + σᵧ² + 3τₓᵧ²) at each node. The nodal maximum is about 99.2 MPa. Include bending to evaluate stresses on either skin surface.</p>
 </details>

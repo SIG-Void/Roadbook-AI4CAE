@@ -1,12 +1,22 @@
 智能体重跑 FreeCAD 有限元分析时，可从求解记录中核对载荷和位移。在 OpenFOAM 中，智能体可以检查边界条件、重跑算例并提取流量。部分工具通过模型上下文协议（MCP）连接 AI 客户端和工程软件。
 
-<h2 id="decisions">谁决定下一步改哪里</h2>
+<h2 id="decisions">智能体如何使用设计规则</h2>
 
-马自达的吸能盒项目中，团队把设计和仿真规则写进 Codex Skill。Astra 调用 Siemens NX 改形，用 HyperMesh 划分网格，再根据碰撞仿真里的折叠形态修改下一版。[工程记录](https://openai.com/index/mazda-openai-automotive-design-astra/)
+在[马自达与 OpenAI 的吸能盒项目](https://openai.com/index/mazda-openai-automotive-design-astra/)中，团队将设计和仿真规则写进 Codex Skill。Astra 在 Siemens NX 中修改吸能盒的形状，用 HyperMesh 划分网格，再根据碰撞仿真中吸能盒的折叠形态调整下一版设计。
 
-设计规则能说明哪些安装点要保留、该检查哪些载荷。知识库可以按材料和工况查找历史方案。要给新设计报出一个阻力系数，代理模型可以根据已有数据估算，求解器则按设定的物理模型计算。工程师决定哪些方案值得复算，以及能否接受结果。[比较两种选型方法](screen.md#budget) · [核对求解设置](guide.md#solver)
+| 工程问题 | 工具及依据 |
+| --- | --- |
+| 哪些安装点需要保留？要检查哪些载荷？ | Skill 记录项目的设计约束和计算步骤。 |
+| 哪些历史方案可供参考？ | 知识库可按材料和工况检索已有方案及其仿真结果。 |
+| 哪些方案优先复算？ | 代理模型根据历史仿真数据估算新方案的性能。例如，[两种风阻预测方法](screen.md#budget)按预测阻力系数筛选车身方案。 |
+| 方案能否满足设计要求？ | 求解器按指定材料、载荷和边界条件计算。工程师将计算结果与设计限值对照。 |
 
-评测智能体能否配置算例时，可以给它[铝杆的输入文件](guide.md#node)，要求把总拉力加倍，提交修改后的输入和计算结果。检查右端四个节点是否各受 3,500 N，再复算左端合反力和右端位移。这样能分清错误发生在载荷设置、求解还是结果提取。
+<details class="run-trace" id="load-check">
+<summary>铝杆拉力加倍后的输入与结果核对</summary>
+<p>评测智能体能否修改载荷时，可要求它将<a href="guide.md#node">铝杆的总拉力</a>从 7,000 N 增至 14,000 N，并提交修改后的输入文件和求解结果。</p>
+<p><code>bar.inp</code> 中，<code>RIGHT</code> 包含四个节点。<code>*CLOAD</code> 应为每个节点指定 3,500 N 的 x 向拉力。</p>
+<p><code>bar.dat</code> 中，左端 x 向合反力应为 −14,000 N，右端轴向位移应为 0.20 mm。<a href="guide.md#solver">载荷设置和计算依据</a></p>
+</details>
 
 ## 在零件上施加载荷
 
