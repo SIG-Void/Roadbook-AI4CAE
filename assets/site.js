@@ -276,7 +276,8 @@ function restoreView() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const target = document.getElementById(id);
-  if (target?.matches("details[id]")) target.open = true;
+  const container = target?.closest("details");
+  if (container) container.open = true;
   if (target?.matches(".field input")) target.checked = true;
 }
 function rememberView(id) {
