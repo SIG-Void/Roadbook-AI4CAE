@@ -59,7 +59,7 @@
 </details>
 
 <details class="paper-pick" id="pick-wingbench">
-<summary><b>WingBench</b> · 机翼设计的平均升阻比相近，搜索成功率分别为 40% 和 100%</summary>
+<summary><b>WingBench</b> · 固定候选机翼时搜索成功率为 40%，按仿真结果更新候选机翼时为 100%</summary>
 <p>目标升力系数为 0.41 时，每轮搜索可查询 32 次计算流体力学（CFD）结果。CMA-ES 从固定的候选机翼中选择方案时，10 轮搜索有 4 轮给出有效推荐。这 4 个方案的平均升阻比约为 33.22。</p>
 <p>根据 CFD 结果更新候选机翼时，10 轮都有有效推荐。这 10 个方案的平均升阻比为 33.04。</p>
 <p>在原始记录中筛选 <code>task=nominal</code>、<code>checkpoint=32</code>，按方法统计成功次数，再对成功行的 <code>ld</code> 求平均。</p>

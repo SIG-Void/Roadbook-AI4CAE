@@ -7,7 +7,7 @@
 | [CFDLLMBench V2](#foambench) · 2026.10 | [双正方柱](#double-square-sa)、[超声速楔形](#wedge-sa)、[偏置圆柱](#cylinder-les) | Gemini 3.1 Pro 搭配 Foam-Agent 2.0 跑完 16 道高级题，**15 道通过**。 |
 | [Terminal-Bench Science](#constitutive) · 2026.08 首发 | [材料本构](#inelastic-constitutive-discovery)、[损伤定位](#guided-wave-localization)、[支架减重](#machined-bracket-lightweighting)、[钢筒弯曲](#steel-shell-bending) | 损伤定位题逐次检查 7 次检测结果，每次误差均须在 **20 mm** 以内。 |
 
-[查看 GPT-6.2 Sol 和 GPT-6.3 Astra 的逐轮成绩，下载答卷与轨迹](runs.md#questions)
+[对比 GPT-6.2 Sol 与 GPT-6.3 Astra 的逐轮成绩](runs.md#questions) · [批量下载轨迹和答卷](runs.md#downloads)
 
 <details class="run-trace" id="coverage">
 <summary>这 13 道题覆盖了哪些工程环节？</summary>
@@ -37,7 +37,7 @@ SIGVoid 在 ATLAS v1.0.0 上独立运行了这道风洞题。GPT-6.3 Astra 使�
 
 <h2 id="atlas">ATLAS Mechanical Engineering · 工程仿真报告的评分标准</h2>
 
-SIGVoid 还评测了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-stress)和[电机支架改型](runs.md#atlas-meche-motor-mount-redesign)。在[逐题成绩](runs.md#questions)中展开题目，可以比较三轮得分。
+SIGVoid 还评测了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-stress)和[电机支架改型](runs.md#atlas-meche-motor-mount-redesign)。[对比 5 道 ATLAS 题的三轮成绩](runs.md?benchmark=atlas#questions)
 
 在 Handshake 公布的望远镜发射载荷题中，Claude Fable 5.2 将 4 g 发射加速度当作全部载荷，漏计了重力，得到 2,211 N。题包评分表要求四个支脚的总竖向反力为 2,768.2 ± 10 N。[官方失分分析](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
@@ -71,15 +71,15 @@ SIGVoid 还评测了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-
 
 **评分方法。** 题面见 `instruction.md`，评分项及权重见 `tests/rubric.json`。三题均用通过项的权重之和除以总权重计分。未交付得 0 分。[官方运行说明](https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering)要求 Harbor 0.28 或更新版本。智能体在 4 个 CPU 核心、16 GiB 内存下独立作答，限时 12 小时，作答期间无法浏览互联网。判卷另限 2 小时，默认使用 `gpt-5.6-sol`。逐项判定见 `verifier/info.json`。
 
-<h2 id="cadagentbench">CADAgentBench · 轻量化零件的载荷校核</h2>
+<h2 id="cadagentbench">CADAgentBench · 零件设计与轻量化</h2>
 
-[查看 200 份结构设计答卷](runs.md#questions) · [质量得分与诊断分如何改变排名](runs.md#hinge) · [77 份异常初评如何复核](runs.md#cad-review)
+[查看 100 道结构设计题的 200 份答卷](runs.md?benchmark=cad#questions) · [质量得分与诊断分如何改变排名](runs.md#hinge) · [77 份异常初评如何复核](runs.md#cad-review)
 
 [CADAgentBench 首版论文](https://arxiv.org/abs/2612.06015v1)于 2026 年 12 月 3 日提交。结构设计组有 100 道题，57 道从零件接口和载荷出发设计新件，43 道给现有零件减重。智能体提交 `/app/submission.py`，其中的 `build(PARAMS_DEFAULT)` 要返回一个封闭实体。[评分程序](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227)检查几何、接口、公开和预留工况。可行方案的[质量效率得分](https://github.com/cadagentbench/cadagentbench#evaluation--metrics)等于参考质量除以提交件质量。减重题用原设计的质量作参考。未通过检查得 0 分。
 
 **可行率**指满足全部指定条件的方案占比。智能体可用公开载荷反复试算。评分器还会施加预留载荷，检查应力和挠度等指标。下表来自[论文表 8](https://arxiv.org/html/2612.06015v1)，两列使用同一批提交。[评测代码](https://github.com/cadagentbench/cadagentbench)
 
-| 智能体 | 只检查公开工况 | 加入预留工况 |
+| 智能体 | 公开工况通过率 | 加入预留工况后的通过率 |
 | --- | ---: | ---: |
 | GPT-6.1 Sol | 98% | 70% |
 | Gemini 4 Argon | 84% | 61% |

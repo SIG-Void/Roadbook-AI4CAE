@@ -7,7 +7,7 @@ This page covers 15 benchmarks. The table highlights 13 tasks from four benchmar
 | [CFDLLMBench V2](#foambench) · Oct 2026 | [Square posts](#double-square-sa), [supersonic wedge](#wedge-sa), [offset cylinder](#cylinder-les) | Gemini 3.1 Pro with Foam-Agent 2.0 ran all 16 advanced cases. **15 passed**. |
 | [Terminal-Bench Science](#constitutive) · Aug 2026 debut | [Materials](#inelastic-constitutive-discovery), [damage](#guided-wave-localization), [brackets](#machined-bracket-lightweighting), [bending](#steel-shell-bending) | Each of seven damage localization errors must be at most **20 mm**. |
 
-[Compare GPT-6.2 Sol and GPT-6.3 Astra by round and download submissions with tool traces](runs.md#questions)
+[Compare GPT-6.2 Sol and GPT-6.3 Astra by round](runs.md#questions) · [Download traces and submissions](runs.md#downloads)
 
 <details class="run-trace" id="coverage">
 <summary>Which engineering tasks do these 13 examples cover?</summary>
@@ -37,7 +37,7 @@ Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) �
 
 <h2 id="atlas">ATLAS Mechanical Engineering · Scoring engineering reports</h2>
 
-SIGVoid also tested [thermal stress in a nozzle](runs.md#atlas-meche-heated-nozzle-thermal-stress) and [a motor mount redesign](runs.md#atlas-meche-motor-mount-redesign). [Compare all three rounds](runs.md#questions) and inspect the rubric for each answer.
+SIGVoid also tested [thermal stress in a nozzle](runs.md#atlas-meche-heated-nozzle-thermal-stress) and [a motor mount redesign](runs.md#atlas-meche-motor-mount-redesign). [Compare three rounds on five ATLAS tasks](runs.md?benchmark=atlas#questions) and inspect the rubric for each answer.
 
 In one published response to the telescope launch task, Claude Fable 5.2 treated the 4 g launch acceleration as the entire load. It omitted gravity and reported 2,211 N. The rubric specifies a total vertical reaction at the four supports of 2,768.2 ± 10 N. [Official error analysis](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
@@ -79,15 +79,15 @@ The 44 criteria have a total weight of 272. They check where shear stress change
 
 The [official instructions](https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering) require Harbor 0.28 or later. Each agent works independently for up to 12 hours with four CPU cores, 16 GiB of memory and no web access. Grading has a separate two-hour limit and uses `gpt-5.6-sol` by default. See `verifier/info.json` for individual decisions.
 
-<h2 id="cadagentbench">CADAgentBench · Load checks for lightweight parts</h2>
+<h2 id="cadagentbench">CADAgentBench · Part design and lightweighting</h2>
 
-[200 design submissions](runs.md#questions) · [A ranking reversal](runs.md#hinge) · [77 reviewed runs](runs.md#cad-review)
+[View 200 submissions for 100 design tasks](runs.md?benchmark=cad#questions) · [A ranking reversal](runs.md#hinge) · [77 reviewed runs](runs.md#cad-review)
 
 The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612.06015v1) on December 3, 2026. The design track has 57 new designs and 43 weight reduction tasks. Agents submit `/app/submission.py`. Its `build(PARAMS_DEFAULT)` function must return one watertight solid. The [scoring system](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227) checks geometry, interfaces, visible loads and held-out loads. Feasible designs earn a [mass efficiency score](https://github.com/cadagentbench/cadagentbench#evaluation--metrics) equal to the reference mass divided by the submitted mass. Weight reduction tasks use the original mass as the reference. Failed submissions score zero.
 
 **Feasibility** measures the share of designs that pass all required checks. Agents can run the visible cases repeatedly. The verifier checks stress, deflection and other limits under additional loads. [Table 8](https://arxiv.org/html/2612.06015v1) compares the same submissions under both conditions. [Evaluation code](https://github.com/cadagentbench/cadagentbench)
 
-| Agent | Visible loads only | With held-out loads |
+| Agent | Pass rate on visible loads | Pass rate including held-out loads |
 | --- | ---: | ---: |
 | GPT-6.1 Sol | 98% | 70% |
 | Gemini 4 Argon | 84% | 61% |

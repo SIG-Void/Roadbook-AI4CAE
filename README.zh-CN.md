@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <strong>中文</strong> &nbsp; | &nbsp; <a href="https://sig-void.github.io/Roadbook-AI4CAE/zh/">访问中文网站 ↗</a></p>
 
-[评测基准](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/) · [评测结果与下载](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/runs/) · [论文精选](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/papers/) · [数据集](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/datasets/) · [模型权重](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/models/) · [智能体与插件](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/agents/) · [中国工业案例](https://sig-void.github.io/Roadbook-AI4CAE/zh/design/cases/)
+[评测基准](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/) · [评测轨迹与答卷下载](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/runs/) · [论文精选](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/papers/) · [数据集](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/datasets/) · [模型权重](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/models/) · [智能体与插件](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/agents/) · [中国工业案例](https://sig-void.github.io/Roadbook-AI4CAE/zh/design/cases/)
 
 <p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/zh/guide/#teams"><img src="assets/cae-workflow-zh.svg" width="690" alt="机翼的承力结构、表面网格和绕翼流线示意"></a></p>
 

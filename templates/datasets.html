@@ -1,6 +1,6 @@
 {% macro profile(r) %}
 <details class="dataset-profile" data-code="{{ r.code }}" data-name="{{ r.name }}">
-  <summary><span>{{ r.name }} · </span>{{ '样本和训练条件' if zh else 'Sample and training details' }}</summary>
+  <summary><span>{{ r.name }} · </span>{{ '样本预览、获取条件和训练设置' if zh else 'Sample preview, access and training setup' }}</summary>
   <dl>
     <dt>{{ '规模' if zh else 'Size' }}</dt><dd>{{ r.size }}</dd>
     <dt>{{ '文件格式' if zh else 'Files' }}</dt><dd>{{ r.formats }}</dd>

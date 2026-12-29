@@ -19,7 +19,7 @@ Prediction accuracy compares estimated drag with simulated drag for the same des
 
 ![Mean drag error for direct prediction and two training sets](../../assets/figures/drag-en.svg "Mean drag prediction error relative to DrivAerML simulations.")
 
-**The 0.95% figure measures prediction error. The 8% figure estimates drag reduction against a baseline.** OpenAI did not specify the full averaging formula. A [separate experiment with 50 cars](screen.md#error) provides each design’s inputs, predictions and simulation values for calculating mean absolute percentage error.
+**The 0.95% figure measures prediction error. The 8% figure estimates drag reduction against a baseline.** OpenAI did not specify the full averaging formula. A [DrivAerML drag prediction experiment with 50 cars](screen.md#error) provides each design’s inputs, predictions and simulation values for calculating mean absolute percentage error.
 
 <h2 id="crash">Energy absorption and peak force in a crash box</h2>
 

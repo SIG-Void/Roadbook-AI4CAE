@@ -53,13 +53,13 @@ for key in ("CL", "CD", "CM"):
 
 - [XMeshGraphNet](https://huggingface.co/nvidia/xmgn_drivaerml_surface) · 从 STL 网格读取车身形状。模型用网格坐标、法向和连接关系预测表面压力和剪切应力。<br>[表面 · 39.2 MB ↓](https://huggingface.co/nvidia/xmgn_drivaerml_surface/resolve/33909568711c0f60bd5fa6f8809e6d51c117f821/final_model_checkpoint.pth?download=true)　[配置](https://huggingface.co/nvidia/xmgn_drivaerml_surface/tree/33909568711c0f60bd5fa6f8809e6d51c117f821) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/xaeronet/surface)
 
-<h2 id="availability">结构模型的训练代码与发布计划</h2>
+<h2 id="availability">PFEM 训练代码与 Crashtral 权重发布计划</h2>
 
 <p id="pfem"><a href="https://github.com/yizheng-wang/PFEM">PFEM</a> 提供训练代码。用<a href="https://github.com/yizheng-wang/PFEM/blob/main/data/elasticity/data_generate_E_nu_boundary.py">带孔板脚本</a>生成数据后，可以训练位移预测模型，把预测值用作有限元求解的初始位移。</p>
 
 <p id="crashtral"><a href="https://docs.mistral.ai/resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview">Crashtral 发布说明</a>列出整车正面碰撞模型的三项输出，分别为节点位移、等效应力和塑性应变。Mistral 计划于 2027 年 1 月公开权重。</p>
 
-<h2 id="openai-astra">工业案例 · 马自达与 OpenAI</h2>
+<h2 id="openai-astra">马自达如何验证 OpenAI Astra 的车头减阻方案</h2>
 
 马自达用 Astra 修改格栅与发动机盖之间的面板，再用 OpenFOAM 计算气流。新方案让车头局部总压亏损降低了 12.8%。马自达用 STAR-CCM+ 复算整车时发现，车尾增加的阻力超过了车头减少的阻力。
 

@@ -1,6 +1,6 @@
 On December 26–27, 2026, SIGVoid evaluated GPT-6.2 Sol and GPT-6.3 Astra on 105 tasks. ATLAS requires simulation reports. The motor mount task also requires a revised assembly. CADAgentBench requires code that builds a part.
 
-<h2 id="downloads">Scores and batch downloads</h2>
+<h2 id="downloads">Scores and downloads for both models</h2>
 
 <div data-release></div>
 
@@ -48,7 +48,7 @@ The part at step 179 weighed 0.3 g less than at step 211. One internal corner fa
 
 Both submissions passed the task checks, which included five public and eleven held-out load cases. Sol’s self-check at step 420 reported 246.1 g. The table uses the masses and safety factors from verification.
 
-| Run 1 | Mass | Minimum safety factor | Official score | Diagnostic score |
+| Model (round 1) | Mass | Minimum safety factor | Official score | Diagnostic score |
 | --- | ---: | ---: | ---: | ---: |
 | GPT-6.2 Sol | 246.11 g | 0.9403 | 3.3393 | 1.7023 |
 | GPT-6.3 Astra | 99.33 g | 1.0128 | 8.2742 | 3.4779 |
@@ -66,7 +66,7 @@ The diagnostic score weights constraint satisfaction at 50%, mass efficiency at 
 
 Task [Gripper flange](#lightweight-gripper-flange) asks for a lighter robot gripper flange. Both models checked public impact case LC4 in run 1. See step 74 for Sol and step 201 for Astra. Both designs met the 238 g mass limit. A held-out case changed the direction of the impact while keeping the force magnitude near 1,258 N.
 
-| Run 1 | Mass | Public LC4 safety factor | Oblique impact safety factor | Official score |
+| Model (round 1) | Mass | Public LC4 safety factor | Oblique impact safety factor | Official score |
 | --- | ---: | ---: | ---: | ---: |
 | Sol | 235.07 g | 2.5239 | 2.2587 | 1.4061 |
 | Astra | 159.52 g | 2.5128 | 1.9258 | 0 |
@@ -135,7 +135,7 @@ In [Motor mount redesign, displacement and natural frequency](#atlas-meche-motor
 </details>
 
 <details class="run-trace" id="cad-review">
-<summary>Why 77 submissions needed new scores</summary>
+<summary>CADAgentBench · Rescoring 77 submissions after timeouts or software errors</summary>
 
 Of 200 structural submissions, 73 timed out and four encountered scoring software errors. Recalculation from the reviewed measurements gave 46 passes and 31 failures.
 
@@ -165,7 +165,7 @@ Both benchmarks used Codex 0.180.0 with web search disabled. Dates use Beijing t
 
 </details>
 
-<h2 id="verify">Where to find the answers in the ZIP</h2>
+<h2 id="verify">Find tasks, traces and submissions in the ZIP</h2>
 
 Open `scores.csv` in the combined ZIP. Each row is one submission. Follow `instruction` to the prompt and `submission` to the matching ZIP. Each separate benchmark ZIP contains submissions named by task, model and round.
 

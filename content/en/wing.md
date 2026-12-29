@@ -18,7 +18,7 @@ For a complete wing, the choice of flight conditions also affects the comparison
 
 ![CHN-T1 lift curves at two Mach numbers](../../assets/figures/lift-en.svg "The curves show the first Mach 0.78 sweep and the Mach 0.85 sweep from −4° to 6°. Circles mark the mean readings between 1.9° and 2.1°. The table also includes the repeat sweep at Mach 0.78.")
 
-[Download three original CSV files and the script](../../assets/examples/chn-t1.zip). Extract the files. Open the `chn-t1` directory and run `python3 polar.py`. The files contain a sweep at Mach 0.78, its repeat (suffix `R`) and a sweep at Mach 0.85. The script selects angles from 1.9° through 2.1° in each file. It divides the mean lift coefficient CL by the mean drag coefficient CD. Each row counts samples within a single sweep.
+[Download the CHN-T1 tunnel data and lift-to-drag calculation script](../../assets/examples/chn-t1.zip). Extract the files. Open the `chn-t1` directory and run `python3 polar.py`. The files contain a sweep at Mach 0.78, its repeat (suffix `R`) and a sweep at Mach 0.85. The script selects angles from 1.9° through 2.1° in each file. It divides the mean lift coefficient CL by the mean drag coefficient CD. Each row counts samples within a single sweep.
 
 | File | Samples | Mean angle | Mean CL | Mean CD | Ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |

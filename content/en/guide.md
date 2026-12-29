@@ -15,7 +15,7 @@ Aerodynamics is the branch of fluid mechanics that studies airflow and its effec
 
 One part can require several kinds of structural analysis. A static analysis gives the deflection under a steady load. Vibration analysis identifies natural frequencies. Crash analysis tracks deformation over milliseconds.
 
-<h2 id="teams">One rear wing, two simulations</h2>
+<h2 id="teams">How aerodynamicists and structural engineers design a rear wing</h2>
 
 A three-dimensional drawing shows the initial gap between the wing and the body. The gap at speed depends on aerodynamic forces and the resulting motion of the support.
 
@@ -43,7 +43,7 @@ A **solver** is a program that solves the physical equations. During preprocessi
 
 In the [bar example](#node), switch between input and output files to see how far a point moves. In the [wind tunnel example](#flow-files), compare two settings and check the air speed near the floor.
 
-<h2 id="node">Read elongation from a structural simulation</h2>
+<h2 id="node">Read the elongation of an aluminum bar from simulation files</h2>
 
 An aluminum bar is 100 mm long with a 10 mm × 10 mm cross section. Restrain the left end along the bar. Pull the right end with 7,000 N. How much does the bar stretch?
 
@@ -68,7 +68,7 @@ The solver CalculiX reads the mesh, material, constraints and load from `bar.inp
 Select points at the left end, middle and right end. Their axial displacements are 0, 0.05 and 0.10 mm. The displacements at all locations form a **displacement field**. Surface temperature and air velocity are other examples of physical fields.
 
 <details class="run-trace">
-<summary>Match node IDs across four files</summary>
+<summary>Match coordinates and displacements by node ID across four files</summary>
 
 | File | Contents | Where to find node 11 |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ The [bar example ZIP](../../assets/examples/bar.zip) includes results for 7,000 
 - **Check the supplied results.** Run `python3 solve.py`. The script checks reactions, stresses and displacements in `bar.dat` against the formulas. It then regenerates both VTK files.
 - **Solve the 14,000 N case.** Install [CalculiX](https://www.calculix.de/) and copy the `bar` directory. Edit the load in the copy of `bar.inp`. Run `python3 solve.py --ccx ccx` there. If the shell cannot find `ccx`, replace the final `ccx` with its absolute path.
 
-<h2 id="flow-files">Read velocities from a wind tunnel simulation</h2>
+<h2 id="flow-files">Read airspeed at different heights in a wind tunnel simulation</h2>
 
 A wind tunnel produces the airflow that a moving car encounters. Friction slows the air near the stationary floor. How does the velocity profile at the test section change when a suction strip removes some slow air?
 
@@ -160,7 +160,7 @@ At 1 mm above the floor, suction increased velocity by 0.08025 m/s. The computat
 
 The table can help estimate speed near the underside of a car. Computing wing loads also requires pressure and shear on the surface, with face areas, positions and orientations. Ten velocities on one line supply only a profile.
 
-<h2 id="wing-loads">From airflow to support deflection</h2>
+<h2 id="wing-loads">How to transfer aerodynamic loads to the support model</h2>
 
 Each rear wing design needs aerodynamic inputs, structural inputs and a record of the transferred loads. Suppose the structural team applies pressures from the earlier wing to the new support. The solver can still finish successfully. Its result describes the new support under the old loads.
 
@@ -192,11 +192,11 @@ Finite element analysis (FEA) divides the support into connected elements. The m
 3. Refine the mesh near holes and fillets. Check reactions, deflection direction and the location of maximum displacement.
 4. Compare displacement and stress on two meshes. If peak stress keeps rising, inspect concentrated loads, sharp corners and restraint edges.
 
-<h2 id="race">Reading whole-car results</h2>
+<h2 id="race">Downforce distribution between axles on two race cars</h2>
 
 The two Formula Student cars from Shenzhen and Hefei each had a downforce-to-drag ratio of about 3.23 in straight-line simulations. Their front axles carried 45.0% and 50.2% of total downforce, respectively, a difference of 5.2 percentage points.
 
-<p id="read-the-whole-car-column"><strong>Read the whole-car column</strong></p>
+<p id="read-the-whole-car-column"><strong>Aerodynamic data from both teams</strong></p>
 
 [The third FSAERO survey](https://fsaero.org/?p=200) specifies coordinates, geometry groups, wheel rotation and postprocessing. Both teams entered the physical-car category. The table uses the whole-car column from each team’s simulation results. Both teams report downforce as positive.
 
@@ -209,7 +209,7 @@ CLA and CDA are the lift and drag coefficients multiplied by the reference area.
 
 ![Front and rear load shares for two cars](../../assets/figures/balance-en.svg "Each bar represents total downforce for one car. The left segment shows the front share and the right segment shows the rear share.")
 
-<p id="what-reaches-the-axle"><strong>What reaches the axle?</strong></p>
+<p id="what-reaches-the-axle"><strong>How does front wing downforce differ from front axle downforce?</strong></p>
 
 The MY-25 front wing alone accounts for 1.586 m² of CLA. Multiplying total CLA by the front share gives an equivalent front axle CLA of 5.606 m² × 0.450 = 2.5227 m². Forces and moments from the floor, body, rear wing and other components affect that share. The same calculation gives 7.44 m² × 0.502 ≈ 3.7349 m² for the YY16-EVO front axle.
 
@@ -217,7 +217,7 @@ The MY-25 front wing alone accounts for 1.586 m² of CLA. Multiplying total CLA 
 
 The two cars differ in geometry and chassis design. To isolate the effect of the rear wing, change only that part on one car. Keep speed, attitude, wheel rotation and ride height fixed. Compare total drag, downforce and front axle share before and after the change.
 
-[Download the readings, script and results](../../assets/examples/racing.zip). Extract the files. Open the `racing` directory and run `python3 balance.py`. The script reads the teams’ reported CLA, CDA and front share. It calculates the downforce-to-drag ratio, rear share and equivalent CLA at each axle.
+[Download the aerodynamic data and axle load calculation script](../../assets/examples/racing.zip). Extract the files. Open the `racing` directory and run `python3 balance.py`. The script reads the teams’ reported CLA, CDA and front share. It calculates the downforce-to-drag ratio, rear share and equivalent CLA at each axle.
 
 ## Which part of the frame deforms first?
 
@@ -231,7 +231,7 @@ A static analysis gives support deflection under a specified load. An impact ana
 
 Compare drag, downforce and remaining clearance for both wings under matching conditions. With only a few millimeters of clearance, the direction of support motion matters. Field plots locate changes. Reviewers also need values at specified points, limits and revision IDs.
 
-<p id="separate-prediction-error-from-design-improvement"><strong>Two differences in the Geely body study</strong></p>
+<p id="separate-prediction-error-from-design-improvement"><strong>Crash deformation and prediction error after Geely reduced body mass</strong></p>
 
 The [Geely study](cases.md#geely) compared maximum dash panel intrusion at the brake pedal in a frontal crash. The vehicle simulations gave 35.3 mm for the original design and 33.4 mm for the revision. The researchers used earlier simulations to train six neural networks as **surrogate models**. One predicted 31.8 mm of intrusion for the revision.
 
@@ -286,7 +286,7 @@ When length, cross-sectional area or Young’s modulus varies between bars, incl
 
 The [tube crushing example](training.md) includes a training script. Each sample gives wall thickness, platen speed and simulated peak force. The script predicts peak force from the first two values. It uses 24 samples for training and another 24 for testing.
 
-<p id="where-can-ai-help"><strong>Where can AI help?</strong></p>
+<p id="where-can-ai-help"><strong>What can surrogate models and simulation agents do?</strong></p>
 
 In the rear wing comparison, [surrogates](models.md) predict drag and downforce from earlier simulations. For shortlisted designs, [simulation agents](agents.md) prepare solver inputs, run the solver and diagnose errors from logs. Engineers verify the geometry revision, support loads and clearance after deflection.
 

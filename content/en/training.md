@@ -1,6 +1,6 @@
 A platen travels at 160 km/h as it crushes an aluminum tube with 3.5 mm walls. A linear model predicts a peak force of 428.56 kN. The simulation gives 464.87 kN. The training data include this wall thickness and cover speeds up to 120 km/h.
 
-## Run the experiment
+<h2 id="run-the-experiment">Download the data and run the peak force model</h2>
 
 [Bang and Shin’s table](https://data.mendeley.com/datasets/995pmsk2b2/3) contains inputs and results for tube crushing simulations. The model predicts peak force `PCF_raw_kN` in kN from wall thickness `t_mm` and platen speed `v_kmph`. The script fits the model on 24 cases and tests it on another 24.
 
@@ -12,7 +12,7 @@ Training and testing run on a CPU with Python 3.9 or later.
 
 Each row in `results.csv` summarizes one method on one test group. The last three columns describe the case with the largest absolute error. They give the prediction, the simulation value and the prediction minus the simulation value.
 
-## Which runs enter training?
+<h2 id="which-runs-enter-training">Which of the 48 cases train the model and which test it?</h2>
 
 The training set covers four wall thicknesses (2.0, 2.5, 3.0 and 3.5 mm). Each thickness has six plate speeds (20, 40, 60, 80, 100 and 120 km/h). Each test set has eight cases.
 
@@ -48,7 +48,7 @@ Substituting 3.5 mm and 160 km/h gives 428.56 kN, which is 36.31 kN below the si
 
 Every training thickness has the same six speeds. This lets `fit.py` estimate the two slopes separately after centering the inputs. When changing the training split, check that every thickness still has the same set of speeds.
 
-<h2 id="comparison">Compare predictions with simulations</h2>
+<h2 id="comparison">Compare predicted and simulated peak forces for 24 test cases</h2>
 
 The chart shows the model with both inputs. The first column lists wall thickness and platen speed. Signed error equals prediction minus simulation. At 3.5 mm and 160 km/h, the error of −36.31 kN indicates an underestimate. Both bar scales run from 0 to 500 kN.
 

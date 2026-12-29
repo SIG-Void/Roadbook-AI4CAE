@@ -356,7 +356,7 @@ if (comparison) {
       return cell;
     });
     const title = document.createElement("dt");
-    title.textContent = zh ? "使用说明" : "Read more";
+    title.textContent = zh ? "数据集详情" : "Dataset details";
     grid.append(title, ...links);
     table.replaceChildren(grid);
     const codes = selected.map(profile => profile.dataset.code).join("-");

@@ -1,6 +1,6 @@
 {% macro t(c, e) %}{{ c if zh else e }}{% endmacro %}
 <div class="release">
-{% if home %}<p>{{ t('2026 年 12 月 26 至 27 日，SIGVoid 用两款模型测试了 105 道题。','On December 26–27, 2026, SIGVoid tested two models on 105 structural and fluid tasks.') }}</p>{% endif %}
+{% if home %}<p>{{ t('2026 年 12 月 26 至 27 日，SIGVoid 在 ATLAS 和 CADAgentBench 上测试了两款模型，共 105 道题。','On December 26–27, 2026, SIGVoid tested two models on 105 tasks from ATLAS and CADAgentBench.') }}</p>{% endif %}
 <table>
 <thead><tr><th>{{ t('评测基准','Benchmark') }}</th><th>GPT-6.2 Sol</th><th>GPT-6.3 Astra</th><th>{{ t('成绩、轨迹与答卷','Scores, traces and answers') }}</th></tr></thead>
 <tbody>
@@ -11,5 +11,5 @@
 {% endfor %}
 </tbody></table>
 <div class="release-links"><a href="{{ base }}/{{ combined.file }}" download><strong>{{ t('全部下载','Download all') }} · {{ combined.display }} ↓</strong></a><a href="{{ base }}/scores.csv" download>{{ t('成绩表','Scores') }} CSV ↓</a>{% if home %}<a href="{{ runs_url }}#questions">{{ t('查看原题与逐题成绩','Tasks and scores') }} →</a>{% endif %}</div>
-<p class="release-note">{{ t('合并包包含 105 道原题、成绩表和 230 份带操作轨迹的答卷。CADAgentBench 有','The combined ZIP contains 105 tasks, a score table and 230 submissions with tool traces. CADAgentBench includes') }} <a href="{{ runs_url }}#cad-review">{{ t('77 份按复核数据重新计分','77 scores based on reviewed measurements') }}</a>{{ t("。",".") }}</p>
+<p class="release-note">{{ t('完整压缩包内有 105 道原题、成绩表和 230 份带操作轨迹的答卷。CADAgentBench 有','The combined ZIP contains 105 tasks, a score table and 230 submissions with tool traces. CADAgentBench includes') }} <a href="{{ runs_url }}#cad-review">{{ t('77 份按复核数据重新计分','77 scores based on reviewed measurements') }}</a>{{ t("。",".") }}</p>
 </div>

@@ -39,7 +39,7 @@
       </div>
       <div class="hb-actions">
         <button class="hb-copy" type="button" hidden>{{ '复制' if zh else 'Copy' }}</button>
-        <a class="hb-download" href="{{ asset(instruction.url) }}" download="{{ instruction.name }}">{{ '下载' if zh else 'Download' }} ↓</a>
+        <a class="hb-download" href="{{ asset(instruction.url) }}" download="{{ instruction.name }}">{{ '下载当前文件' if zh else 'Download file' }} ↓</a>
       </div>
     </div>
     <div class="hb-file-info" aria-live="polite"><span class="hb-path" translate="no">{{ instruction.path }}</span><span class="hb-size">{{ instruction.size }}</span></div>

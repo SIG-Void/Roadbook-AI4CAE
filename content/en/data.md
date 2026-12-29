@@ -1,4 +1,4 @@
-To rerun a simulation, check the geometry, materials, boundary conditions and solver settings. To train a model, match the inputs and results by case ID. For tube crushing, each row pairs wall thickness and plate speed with the corresponding peak force. [Check data quality](data-procurement.md) · [Train on a small sample](training.md)
+To rerun a simulation, check the geometry, materials, boundary conditions and solver settings. To train a model, match the inputs and results by case ID. For tube crushing, each row pairs wall thickness and plate speed with the corresponding peak force. [Select samples and split training and test data](data-procurement.md) · [Train a model to predict tube crush force](training.md)
 
 <h2 id="compare">Compare datasets</h2>
 

@@ -32,7 +32,7 @@
     </details>
     <div class="prompt-links"><a href="{{ base }}/{{ id }}/instruction.md" download="{{ id }}.md">{{ t("下载题面","Download task") }} ↓</a><a href="{{ task.source }}" rel="noopener" target="_blank">{{ t("原题与工程附件","Source and input files") }} ↗</a>{% if id in cases %}<a href="#{{ cases[id] }}">{{ t("案例分析","Case study") }} ↓</a>{% endif %}</div>
     <div class="run-id"><span>{{ id }}</span><br>{% if atlas %}ATLAS v1.0.0 · Harbor 0.28.0 · <span>{{ t("评分模型","Grader") }} GPT-5.6 Sol</span>{% else %}CADAgentBench 7e0cc7f · Harbor 0.22.0 · <span>{{ t("计分代码","Scoring code") }} 8a327bf</span>{% endif %}</div>
-    <div class="run-legend">{{ t("模型与推理档位","Model & effort") }}<span>{{ t("得分","Score") }}</span><span>{{ t("查看轨迹","Inspect") }}</span><span>ZIP</span></div>
+    <div class="run-legend">{{ t("模型与轮次","Model and round") }}<span>{{ t("得分","Score") }}</span><span>{{ t("轨迹与评分","Trace and score") }}</span><span>{{ t("下载答卷","Download ZIP") }}</span></div>
     {% for r in task.runs %}
     <div class="run-entry">
       <div class="run-line">

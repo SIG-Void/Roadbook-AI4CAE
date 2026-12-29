@@ -115,7 +115,7 @@ The China Aerodynamics Research and Development Center tested a complete aircraf
 
 Select the runs at a total temperature of 300 K, zero sideslip and 180° roll. The `Re` column gives the unit Reynolds number. If the simulation uses chord length, convert both Reynolds numbers to the same reference length. Check the column names. `CL` denotes the lift coefficient and `Cl` denotes the rolling moment coefficient.
 
-Use the [three original CSV files and interpolation script](wing.md#fixed-cl) to compare drag at `CL = 0.50`. At Mach 0.78, `Re65e5_Ma078.csv` and the repeat run `Re65e5_Ma078R.csv` give drag coefficients of about 0.03072 and 0.03063. The difference is about 0.00009.
+Use the [wind tunnel interpolation method](wing.md#fixed-cl) to compare drag at `CL = 0.50`. At Mach 0.78, `Re65e5_Ma078.csv` and the repeat run `Re65e5_Ma078R.csv` give drag coefficients of about 0.03072 and 0.03063. The difference is about 0.00009.
 
 The third sweep, `Re65e5_Ma085.csv`, changed the flow conditions to Mach 0.85. At the same lift coefficient, drag coefficient reached 0.05990, about 0.02918 above the first run at Mach 0.78.
 

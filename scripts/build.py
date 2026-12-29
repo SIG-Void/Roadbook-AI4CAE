@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import groupby
 from operator import attrgetter
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 import mistune
 from bs4 import BeautifulSoup
@@ -89,21 +89,21 @@ PAGES = [
     Page("home", "", "Overview", "Roadbook AI4CAE", "Roadbook AI4CAE"),
     Page("guide", "guide", "Overview", "CAE 仿真流程与工程文件", "CAE workflows and simulation files", "仿真流程与文件", "Workflow and files"),
     Page("papers", "research/papers", "AI Model", "论文精选", "Selected papers"),
-    Page("benchmarks", "research/benchmarks", "AI Model", "评测基准", "Benchmarks"),
-    Page("runs", "research/benchmarks/runs", "AI Model", "模型评测结果与下载", "Model results and downloads", "评测结果与下载", "Results and downloads"),
-    Page("data", "research/datasets", "AI Model", "开源与公开数据集", "Open and public datasets", subsection=DATASETS),
-    Page("data-procurement", "research/datasets/procurement", "AI Model", "仿真样本筛选与数据集划分", "Selecting samples and splitting datasets", "样本筛选与划分", "Sample selection and splits", subsection=DATASETS),
+    Page("benchmarks", "research/benchmarks", "AI Model", "CAE 评测基准与代表题", "CAE benchmarks and sample tasks", "评测基准与代表题", "Benchmarks and tasks"),
+    Page("runs", "research/benchmarks/runs", "AI Model", "CAE 评测成绩、操作轨迹和模型答卷", "CAE benchmark scores, traces and submissions", "评测轨迹与答卷下载", "Traces and submissions"),
+    Page("data", "research/datasets", "AI Model", "仿真与试验数据集及获取条件", "Simulation and test datasets and how to access them", "仿真与试验数据集", "Simulation and test data", subsection=DATASETS),
+    Page("data-procurement", "research/datasets/procurement", "AI Model", "筛选仿真样本，划分训练集和测试集", "Select simulation samples and split training and test data", "划分训练集和测试集", "Split training and test data", subsection=DATASETS),
     Page("models", "research/models", "AI Model", "仿真模型与权重下载", "Simulation models and weights", "模型权重下载", "Model weights"),
     Page("agents", "research/agents", "AI Model", "仿真智能体与插件", "Simulation agents and plugins"),
-    Page("training", "research/training", "AI Model", "训练与复现", "Training and reproduction"),
-    Page("harbor", "research/harbor-examples", "AI Model", "Harbor 环境示例", "Harbor environment example"),
+    Page("training", "research/training", "AI Model", "训练模型预测方管压溃时的峰值力", "Train a model to predict peak force during tube crushing", "训练模型预测方管压溃力", "Predict tube crush force"),
+    Page("harbor", "research/harbor-examples", "AI Model", "用 Harbor 给方管压溃力计算题评分", "Score a tube crushing task with Harbor", "用 Harbor 给仿真题评分", "Score a task with Harbor"),
     Page("cases", "design/cases", "CAE", "中国汽车与航空航天工业案例", "Automotive and aerospace engineering in China", "中国工业案例", "Industry in China"),
     Page("blog", "blog", "Field Notes", "工程博客", "Engineering blog"),
-    Page("crush", "blog/crash-box", "Field Notes", "吸能盒压溃力的计算与预测", "Calculating and predicting crush forces", "碰撞与结构预测", "Crash simulation", subsection=STUDIES),
+    Page("crush", "blog/crash-box", "Field Notes", "吸能盒压溃力的计算与预测", "Calculating and predicting crush forces", "吸能盒压溃力分析", "Crash box forces", subsection=STUDIES),
     Page("wing", "blog/wing", "Field Notes", "从翼型气动到机翼结构", "From airfoil flow to wing structure", "机翼气动与结构", "Wing aerodynamics", subsection=STUDIES),
     Page("mazda", "blog/mazda-openai", "Field Notes", "马自达与 OpenAI 的碰撞和气动仿真", "Crash and aerodynamic simulations at Mazda with OpenAI", "马自达与 OpenAI", "Mazda and OpenAI", subsection=STUDIES),
-    Page("screen", "blog/drag-screening", "Field Notes", "车身与轮辋的风阻预测和筛选", "Screening car bodies and wheel rims for drag", "整车气动与减阻", "Vehicle drag", subsection=STUDIES),
-    Page("about", "about", "Community", "加入交流群与贡献资料", "Join the group and contribute", "交流与贡献", "Join and contribute"),
+    Page("screen", "blog/drag-screening", "Field Notes", "车身与轮辋的风阻预测和筛选", "Screening car bodies and wheel rims for drag", "车身与轮辋风阻筛选", "Body and rim drag", subsection=STUDIES),
+    Page("about", "about", "Community", "加入 AI × CAE 微信群与贡献资料", "Join the AI × CAE WeChat group and contribute", "加入微信群与贡献资料", "WeChat and contributions"),
 ]
 BY_KEY = {page.key: page for page in PAGES}
 CATALOG = {"papers", "benchmarks", "data", "models", "agents"}
@@ -173,7 +173,7 @@ def read_page(page, lang, figure_versions, runs):
             continue
         target = BY_KEY[Path(link.path).stem]
         other = "zh" if link.path.startswith("../zh/") else lang
-        a["href"] = page_link(target, other, page.folder(lang)) + ("#" + link.fragment if link.fragment else "")
+        a["href"] = urlunsplit(("", "", page_link(target, other, page.folder(lang)), link.query, link.fragment))
 
     for slot in doc.select("[data-figure]"):
         key = slot["data-figure"]

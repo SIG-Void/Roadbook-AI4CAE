@@ -75,7 +75,7 @@
       {% if page.key=='home' %}
         {% if updated %}<time class="date" datetime="{{ updated.isoformat() }}">{{ '更新于' if zh else 'Updated' }} {{ updated.strftime('%Y.%m.%d') }}</time>{% endif %}
         <nav class="shortcuts" aria-label="{{ '快速访问' if zh else 'Quick links' }}">
-          <a href="{{ href('runs') }}">{{ '评测下载' if zh else 'Results' }}</a>
+          <a href="{{ href('runs') }}">{{ '轨迹与答卷' if zh else 'Traces' }}</a>
           <a href="{{ href('guide') }}">{{ '仿真入门' if zh else 'CAE basics' }}</a>
           <a href="{{ href('papers') }}#reading">{{ '论文' if zh else 'Papers' }}</a>
           <a href="{{ href('data') }}#compare">{{ '数据集' if zh else 'Data' }}</a>

@@ -1,4 +1,4 @@
-<h2 id="downloads">模型评测与下载</h2>
+<h2 id="downloads">下载两套 CAE 评测的轨迹与答卷</h2>
 
 <div data-release></div>
 
@@ -23,9 +23,9 @@
 
 | 主题 | 快速入口 |
 | --- | --- |
-| 仿真入门 | [工作流程](guide.md) · [输入和输出文件](guide.md#node) · [从仿真到训练样本](guide.md#handoff) |
-| 研究与评测 | [论文](papers.md) · [评测基准与代表题](benchmarks.md) · [原题与成绩](runs.md#questions) · [失分案例](runs.md#analysis) |
-| 数据与模型 | [数据集对比](data.md#compare) · [样本筛选](data-procurement.md) · [模型权重](models.md) · [智能体与插件](agents.md) |
-| 动手实验 | [训练与复现](training.md) · [风阻预测](screen.md) · [运行 Harbor 评测](harbor.md) |
+| 仿真入门 | [仿真流程](guide.md) · [输入和输出文件](guide.md#node) · [从仿真到训练样本](guide.md#handoff) |
+| 研究与评测 | [论文](papers.md) · [评测基准与代表题](benchmarks.md) · [原题与成绩](runs.md#questions) · [模型失分案例](runs.md#analysis) |
+| 数据与模型 | [数据集对比](data.md#compare) · [划分训练集和测试集](data-procurement.md) · [模型权重](models.md) · [智能体与插件](agents.md) |
+| 动手实验 | [训练模型预测方管压溃力](training.md) · [筛选低风阻车身](screen.md) · [用 Harbor 给仿真题评分](harbor.md) |
 | 工业应用 | [中国工业案例](cases.md) · [工程博客](blog.md) · [马自达与 OpenAI](mazda.md) |
 | 社区 | [加入微信群](about.md#wechat-group) · [贡献资料](about.md#collaborate) |

@@ -1,4 +1,4 @@
-<h2 id="downloads">Model results and downloads</h2>
+<h2 id="downloads">Download CAE benchmark traces and submissions</h2>
 
 <div data-release></div>
 
@@ -23,9 +23,9 @@
 
 | Topic | Quick links |
 | --- | --- |
-| Simulation | [Workflow](guide.md) · [Input and output files](guide.md#node) · [Training samples](guide.md#handoff) |
-| Research | [Papers](papers.md) · [Benchmarks and sample tasks](benchmarks.md) · [Tasks and scores](runs.md#questions) · [Scoring examples](runs.md#analysis) |
-| Data and models | [Compare datasets](data.md#compare) · [Select samples](data-procurement.md) · [Model weights](models.md) · [Agents and plugins](agents.md) |
-| Experiments | [Training](training.md) · [Drag prediction](screen.md) · [Run Harbor](harbor.md) |
+| Simulation | [Simulation workflow](guide.md) · [Input and output files](guide.md#node) · [Training samples](guide.md#handoff) |
+| Research | [Papers](papers.md) · [Benchmarks and sample tasks](benchmarks.md) · [Tasks and scores](runs.md#questions) · [Why models lost points](runs.md#analysis) |
+| Data and models | [Compare datasets](data.md#compare) · [Split training and test data](data-procurement.md) · [Model weights](models.md) · [Agents and plugins](agents.md) |
+| Experiments | [Train a model to predict crush force](training.md) · [Screen car bodies for drag](screen.md) · [Score a task with Harbor](harbor.md) |
 | Applications | [Industry in China](cases.md) · [Engineering blog](blog.md) · [Mazda and OpenAI](mazda.md) |
 | Community | [Join on WeChat](about.md#wechat-group) · [Contribute](about.md#collaborate) |

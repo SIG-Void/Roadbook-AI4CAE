@@ -53,13 +53,13 @@ DoMINO, Transolver and GeoTransolver each use the same filename for their surfac
 
 - [XMeshGraphNet](https://huggingface.co/nvidia/xmgn_drivaerml_surface) · The model uses coordinates, normals and connectivity from an STL mesh to predict surface pressure and wall shear stress.<br>[Surface · 39.2 MB ↓](https://huggingface.co/nvidia/xmgn_drivaerml_surface/resolve/33909568711c0f60bd5fa6f8809e6d51c117f821/final_model_checkpoint.pth?download=true) · [Settings](https://huggingface.co/nvidia/xmgn_drivaerml_surface/tree/33909568711c0f60bd5fa6f8809e6d51c117f821) · [Code](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/xaeronet/surface)
 
-<h2 id="availability">Structural models in development</h2>
+<h2 id="availability">PFEM training code and plans for Crashtral weights</h2>
 
 <p id="pfem"><a href="https://github.com/yizheng-wang/PFEM">PFEM</a> provides training code. The <a href="https://github.com/yizheng-wang/PFEM/blob/main/data/elasticity/data_generate_E_nu_boundary.py">plate example</a> generates training data for a displacement model. Its predictions initialize the finite element solver.</p>
 
 <p id="crashtral">The <a href="https://docs.mistral.ai/resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview">Crashtral release notes</a> describe predictions of nodal displacement, von Mises stress and plastic strain in frontal vehicle impacts. Mistral plans to publish the weights in January 2027.</p>
 
-<h2 id="openai-astra">Industry case · Mazda and OpenAI</h2>
+<h2 id="openai-astra">How Mazda checked a front panel design from OpenAI Astra</h2>
 
 Mazda used Astra to reshape the panel between the grille and hood and simulate airflow with OpenFOAM. The new panel reduced the local total pressure deficit by 12.8%. Mazda ran a full vehicle simulation in STAR-CCM+. The added drag at the rear outweighed the reduction at the nose.
 

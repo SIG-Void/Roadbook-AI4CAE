@@ -82,6 +82,8 @@ def check():
         directory = OUT/('zh' if lang=='zh' else '')/'research/benchmarks/index.html'
         order = [node['id'] for node in main[directory].select('article h2')[:4]]
         assert order == ['atlas','cadagentbench','foambench','constitutive']
+        for group in ('atlas', 'cad'):
+            assert main[directory].select_one(f'article a[href$="runs/?benchmark={group}#questions"]'), group
         first_table = main[directory].select_one('article table')
         tasks = {a['href'][1:] for a in first_table.select('a[href^="#"]')} - set(order)
         assert len(tasks) == 13 and tasks <= ids[directory]

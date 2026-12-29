@@ -59,7 +59,7 @@ The [Geely study](#pick-geely) compared predicted and simulated intrusion at ind
 </details>
 
 <details class="paper-pick" id="pick-wingbench">
-<summary><b>WingBench</b> · Similar mean lift-to-drag ratios with search success rates of 40% and 100%</summary>
+<summary><b>WingBench</b> · Search succeeded in 40% of trials with fixed wings and 100% with candidates updated from simulation results</summary>
 <p>At a target lift coefficient of 0.41, each run allowed 32 computational fluid dynamics (CFD) queries. When CMA-ES selected from a fixed pool of wings, four of ten runs returned valid recommendations. Those four designs had a mean lift-to-drag ratio of 33.22.</p>
 <p>When CFD results informed new candidate designs, all ten runs returned valid recommendations. Those ten designs had a mean lift-to-drag ratio of 33.04.</p>
 <p>Filter for <code>task=nominal</code> and <code>checkpoint=32</code>. Count deliveries by method, then average <code>ld</code> for successful rows.</p>

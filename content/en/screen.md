@@ -1,12 +1,12 @@
 Design 472 has the lowest simulated drag coefficient among 50 DrivAerML test designs. Kernel ridge regression ranks it second and five-nearest-neighbor regression ranks it fifth.
 
-<h2 id="budget">How shortlist size affects selection</h2>
+<h2 id="budget">How many designs make the shortlist before the lowest-drag car qualifies?</h2>
 
 Each bar represents one design. The slider sets how many designs each model selects, starting with the lowest predicted drag coefficient (Cd). The comparison uses existing computational fluid dynamics (CFD) results for the selected designs.
 
 <div data-lesson="screen"></div>
 
-<h2 id="error">How close are the predictions to CFD?</h2>
+<h2 id="error">How close are both models to the simulated drag?</h2>
 
 Both models predict Cd from 16 shape parameters. Select a design to compare both predictions with CFD. All three use a reference area of 2.17 m². Rank 1 indicates the lowest Cd for that method.
 
@@ -42,7 +42,7 @@ Both models predict one Cd for the whole car. To locate a drag increase, compare
 
 The tables and split definitions in the download are sufficient to reproduce the drag predictions. Training a model to predict surface pressure also requires local reference values. The [bar example](guide.md#handoff) compares training targets for a single value and a full field.
 
-<h2 id="test">Reproduce the screening experiment</h2>
+<h2 id="test">Reproduce the drag rankings for 50 car bodies</h2>
 
 <p><a href="../../assets/examples/drag-screen.zip" download>Download the public data, training code and predictions for all 50 designs ↓</a></p>
 
@@ -75,7 +75,7 @@ The previous experiment ranked bodies by predicted drag. Engineers can also scre
 
 In simulations of 904 rims on the same car, Rim0589 had the lowest wheel-region drag. It tied for 314th on vehicle drag. Rim0265 had the lowest vehicle drag and ranked fourth in the wheel region.
 
-### Which designs make both shortlists?
+<h3 id="which-designs-make-both-shortlists">How many rims meet both wheel and whole-car drag targets?</h3>
 
 The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers changed only the rims on one estate car. The body, tires and flow conditions stayed fixed. The wheel region includes the wheel assemblies, wheelhouses and suspension. The two rankings use the drag coefficient (CD) for this region and for the entire vehicle. Each ranking uses the 90th lowest drag coefficient in the [published simulations](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/tree/5785345d66b63409df6057cf94635a2a5f129b2a/NumData) as its cutoff.
 
@@ -96,7 +96,7 @@ The [DrivAerRim](https://arxiv.org/abs/2611.08842) team at Tongji and Chalmers c
 
 A wheel-region cutoff at rank 511 retains all 92 targets. Including ties brings the total to **527 designs**. This screening uses simulated wheel-region CD. To compare surrogate predictions instead, count missed designs at the same vehicle drag target and simulation budget.
 
-### Compare two rims
+<h3 id="compare-two-rims">Compare wheel and whole-car drag for two rims</h3>
 
 | Rim | Wheel-region CD | Vehicle CD |
 | --- | ---: | ---: |
@@ -107,7 +107,7 @@ Switching from Rim0589 to Rim0265 increases wheel-region CD by 0.0038 and reduce
 
 [Figure 1 and Table 3](https://arxiv.org/html/2611.08842v1#Sx3.T3) define the components. The [authors’ script](https://github.com/Beyond0619/DrivAerRim/blob/2fa74d5246bfdc3bd141e729dff23d9b07150b97/Codes/plot_rim_aero_analysis.py#L308-L318) sums signed contributions from the wheel assembly, wheelhouse and suspension at both left wheels. Double the sum to include the right side. Ventilation drag from torque has separate columns. Read vehicle drag from `Cd`.
 
-### Reproduce the rankings
+<h3 id="reproduce-the-rankings">Reproduce the drag rankings for 904 rims</h3>
 
 Save the [original coefficient table ↓](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim/resolve/5785345d66b63409df6057cf94635a2a5f129b2a/NumData/Force_Coefficients_Combined.csv) and the <a href="../../assets/examples/rims.py" download>Python script ↓</a> in one directory. The original table uses [CC BY-NC 4.0](https://huggingface.co/datasets/BeyondXia1212/DrivAerRim#license-and-provenance). Both rankings include all ties at the published precision.
 
@@ -118,7 +118,7 @@ python3 rims.py --rank 180 --target 90
 
 The second command sets the wheel-region cutoff to rank 180 and keeps the vehicle cutoff at rank 90. Including ties, 196 designs qualify and 59 of them meet the vehicle drag target.
 
-### Check the result against a wind tunnel
+<h3 id="check-the-result-against-a-wind-tunnel">How closely did the simulation predict the measured drag reduction?</h3>
 
 All 904 simulations used a smooth underbody in open-road conditions at 140 km/h and zero yaw. The researchers averaged the last 500 iterations of each steady simulation.
 
