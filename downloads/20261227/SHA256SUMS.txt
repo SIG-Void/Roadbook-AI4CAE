@@ -30,6 +30,7 @@ c583d7b64bc943f5165a3377771124c5430eb452959f8687bd15dd1ddf77f7e1  atlas-meche-wi
 8c2d7b66572c89512b69d5bbf0825e0f69ad9ed2c0d726e6a7fc009a11f9b79b  atlas-meche-wind-tunnel-cfd--sol--r3.zip
 a2808be1ba62cfd3a51a132c67f0147f4faa3d3804608896dff90e7d0c99dda9  atlas.zip
 04939625d5b42cad1bc84d03c2ab1c0c3bf2ba1918157757c27f20560fc566cd  cadagentbench.zip
+1374fed9d12a965973da0eb44d82634dcc6d1cc88421cb21a5a378db62521f6a  cae-20261227.zip
 b112ab6ff1029cf22c78e9f6d1fde34894512be779f085ea4df102380e354cd2  design-aero-mount--astra--r1.zip
 2113a1bb22ba03cc57c782dc84209e9b3b7a95d3ef1db34e351081ab90a75e82  design-aero-mount--sol--r1.zip
 46ec7cac68058ac5e63bc1cb7364a7b588ceb1131934e80a941243b798c4cc34  design-aisle-chair-stowage-bracket--astra--r1.zip

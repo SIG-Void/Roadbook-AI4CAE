@@ -275,7 +275,14 @@ function restoreView() {
   updateAlternateLink();
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-  const target = document.getElementById(id);
+  let target = document.getElementById(id);
+  if (!target && id) {
+    target = [...main.querySelectorAll("[data-former-ids]")].find(el => el.dataset.formerIds.split(" ").includes(id));
+    if (target) {
+      rememberView(target.id);
+      target.scrollIntoView({block: "start", behavior: "instant"});
+    }
+  }
   const container = target?.closest("details");
   if (container) container.open = true;
   if (target?.matches(".field input")) target.checked = true;
@@ -290,8 +297,8 @@ restoreView();
 window.addEventListener("hashchange", restoreView);
 document.querySelectorAll("article details[id]:not(.inline-toc)").forEach(detail => {
   detail.addEventListener("toggle", () => {
-    if (detail.open) rememberView(detail.id);
-    else if (location.hash === "#" + detail.id) rememberView("");
+    if (detail.open && !detail.contains(document.getElementById(location.hash.slice(1)))) rememberView(detail.id);
+    else if (!detail.open && location.hash === "#" + detail.id) rememberView("");
   });
 });
 document.querySelectorAll(".field input").forEach(input => {
@@ -374,4 +381,26 @@ if (comparison) {
   }
   compare(false);
   comparison.hidden = false;
+}
+
+const contact = document.querySelector('.wechat-contact');
+if (contact) {
+  const copy = contact.querySelector('button');
+  const id = contact.querySelector('span');
+  const label = copy.textContent;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(id.textContent);
+      copy.textContent = zh ? '已复制' : 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(id);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = zh ? '请手动复制' : 'Copy manually';
+    }
+    setTimeout(() => { copy.textContent = label; }, 2500);
+  });
 }

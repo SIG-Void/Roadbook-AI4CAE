@@ -66,7 +66,7 @@
       focusRecord();
     }
     function show(mode, id, changed=true) {
-      if (!buttons.some(btn => btn.dataset.file === mode)) mode = "vtu";
+      if (!buttons.some(btn => btn.dataset.file === mode)) mode = "inp";
       let item = nodes.find(n => n.id === Number(id)) || nodes[10];
       const outside = mode === "vtp" && item.vtp === null;
       if (outside) item = nodes[10];
@@ -105,8 +105,8 @@
       }
       viewer.querySelector("#bar-status").textContent = status;
       viewer.querySelector(".file-line code").textContent = line;
-      if (outside) hint = zh ? "这个端面仅含节点 9 到 12，图中已选中节点 11。切回体网格可查看其余节点。"
-                             : "This face contains nodes 9 through 12. Node 11 is now selected. Switch to the volume mesh for the other nodes.";
+      if (outside) hint = zh ? "这个端面仅含节点 9 到 12，图中已选中节点 11。选择「整根铝杆」可查看所有节点。"
+                             : "This face contains nodes 9 through 12. Node 11 is now selected. Select “Whole bar” to see all nodes.";
       viewer.querySelector(".sample-hint").textContent = hint;
       // Coordinates and the computed displacement use the same node ID.
       const vectorText = values => "(" + values.join(", ").replaceAll("-", "−") + ")";

@@ -73,3 +73,9 @@
   .cd-grid span { padding-inline: 2px }
   .sample-read > span { font-size: 12px }
 }
+
+#bar-view .file-switch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#bar-view .file-switch button {font:inherit;padding:7px 1px;line-height:1.5}
+#bar-view .file-switch small {display:block;font:12px/1.6 ui-monospace,monospace}
+#bar-view .file-switch button[aria-pressed=true] {font-weight:600}
+@media (max-width:480px){#bar-view .file-switch button,#bar-view .file-switch small{font-size:11px}}

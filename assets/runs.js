@@ -4,48 +4,92 @@
   if (!browser) return;
   const t = (cn,en) => document.body.dataset.locale === "zh" ? cn : en;
   const category = browser.querySelector("#run-group");
-  const picker = browser.querySelector("#run-task");
-  const tasks = [...browser.querySelectorAll(".run-task")];
-  const get = hash => tasks.find(a => a.id === hash);
-  const defaults = {atlas:tasks[0].id,design:"design-avionics-tray-mount",lightweight:"lightweight-gripper-flange"};
-  const panelCache = new Map();
-  const controls = browser.querySelector(".run-pickers");
-  const selectTask = (next, scroll=false) => {
-    if (!next) return;
-    const group = next.dataset.group;
-    if (!picker.options.length || picker.dataset.group !== group) {
-      picker.dataset.group = category.value = group;
-      picker.replaceChildren(...tasks.filter(x=>x.dataset.group === group).map(x=>new Option(x.dataset.title,x.id)));
+  const query=browser.querySelector('#run-query');
+  const tasks=[...browser.querySelectorAll('.run-task')];
+  const pages=browser.querySelector('.task-pages');
+  const previous=pages.querySelector('[data-prev]');
+  const next=pages.querySelector('[data-next]');
+  const expand=pages.querySelector('[data-all]');
+  const count=browser.querySelector('.task-count');
+  const panelCache=new Map();
+  const keywords=tasks.map(row=>[row.id,row.dataset.title,row.querySelector('.task-aim').textContent,
+    row.querySelector('pre').textContent].join(' ').toLowerCase());
+  const size=10;
+  let offset=0, all=false, filtered=[];
+  const selected = new URL(location.href).searchParams.get('benchmark');
+  if ([...category.options].some(option => option.value === selected)) category.value = selected;
+  function rememberGroup(){
+    const url = new URL(location.href);
+    for (const link of [url, alternatePage]) {
+      if (category.value === 'all') link.searchParams.delete('benchmark');
+      else link.searchParams.set('benchmark', category.value);
     }
-    picker.value = next.id;
-    for (const task of tasks) task.hidden = task !== next;
-    if (scroll) controls.scrollIntoView({block:"start",behavior:"instant"});
-  };
-  function choose(task) {
-    selectTask(task);
-    rememberView(task.id);
+    history.replaceState(history.state, '', url);
+    updateAlternateLink();
   }
-  controls.hidden=false;
-  selectTask(get(location.hash.slice(1)) || tasks[0]);
-  category.addEventListener("change",()=>choose(get(defaults[category.value])));
-  picker.addEventListener("change",()=>choose(get(picker.value)));
-  function restore() {
-    const current = get(location.hash.slice(1));
-    if (current) selectTask(current,true);
+  function filter(){
+    const term=query.value.trim().toLowerCase().replace(/^#/,'');
+    const type=category.value;
+    filtered=tasks.filter((row,index)=>{
+      const atlas=row.id.startsWith('atlas-');
+      return (type==='all'||type===row.dataset.group||(type==='atlas'&&atlas)||(type==='cad'&&!atlas))
+        && keywords[index].includes(term);
+    });
+    offset=0;
+    all=false;
   }
-  browser.closest("article").addEventListener("click",e=>{
-    const link = e.target.closest("a[href^='#']");
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const target = get(link.hash.slice(1));
-    if (target) {
-      e.preventDefault();
-      if (location.hash !== link.hash) location.hash = link.hash;
-      restore();
-      picker.focus({preventScroll:true});
+  function draw(){
+    const total=filtered.length;
+    const shown=new Set(all?filtered:filtered.slice(offset, offset+size));
+    for(const task of tasks) task.hidden=!shown.has(task);
+    pages.hidden=total<=size;
+    previous.disabled=all||offset===0;
+    next.disabled=all||offset+size>=total;
+    expand.textContent=all?t('分页显示','Show pages'):t('显示全部 ','Show all ')+total+t(' 题',' tasks');
+    count.textContent=total?(all||total<=size?total+t(' 道题',' tasks'):(offset+1)+'–'+(offset+shown.size)+' / '+total):t('没有匹配的题目','No matching tasks');
+  }
+  function restore(){
+    const current=tasks.find(row=>row.id===location.hash.slice(1));
+    if(!current)return;
+    if(!filtered.includes(current)){
+      query.value='';category.value='all';rememberGroup();filter();
     }
+    if(!all) offset=Math.floor(filtered.indexOf(current)/size)*size;
+    draw();
+    current.open=true;
+    current.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function filterChanged(){
+    if(tasks.some(row=>'#'+row.id===location.hash))rememberView('questions');
+    filter();draw();
+  }
+  function page(nextOffset,showAll=false){
+    offset=nextOffset;all=showAll;draw();rememberView('questions');
+    browser.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  query.oninput=filterChanged;
+  category.onchange=()=>{rememberGroup();filterChanged()};
+  previous.onclick=()=>page(Math.max(0,offset-size));
+  next.onclick=()=>page(offset+size);
+  expand.onclick=()=>page(0,!all);
+  browser.querySelector('.task-tools').hidden=false;
+  filter();draw();restore();
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('load',restore);
+  browser.closest('article').addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if (link?.matches('.release a[href*="?benchmark="]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      category.value = new URL(link.href).searchParams.get('benchmark');
+      query.value = '';
+      rememberGroup();
+      filter();draw();
+      rememberView('questions');
+      document.getElementById('questions').scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
+    if(link && link.hash && link.hash===location.hash && tasks.some(t=>'#'+t.id===link.hash))restore();
   });
-  window.addEventListener("hashchange",restore);
-  window.addEventListener("load",restore);
   const el = (tag,text,cls="")=>{
     const n=document.createElement(tag);
     if (cls) n.className=cls;
@@ -88,7 +132,7 @@
     }
     function showScore(){
       if (score.criteria) {
-        body.append(el("p",t("命中项权重合计 ","Sum of matched weights ")+score.raw_score+" / "+score.maximum_score+" = "+score.reward));
+        body.append(el("p",t("本轮得分 ","Round score ")+score.raw_score+" / "+score.maximum_score+" ≈ "+(100*score.reward).toFixed(1)+"%"));
         const missed=el("input");missed.type="checkbox";
         const filter=el("label",t(" 只看失分项"," Only lost points"));
         filter.prepend(missed);const rows=el("div");
@@ -105,7 +149,7 @@
         const reviewed=score.official_score===null;
         body.append(el("p",(reviewed?t("复算分 ","Recomputed score "):t("官方分 ","Official score "))+fmt(score.official_score??score.recomputed_score)+"　"+t("诊断分 ","Diagnostic score ")+fmt(score.diagnostic_score)));
         if (reviewed) body.append(el("p",t("初评异常　","Original error · ")+(score.initial_error||score.failure_stage)));
-        body.append(el("p",t("提交质量 / 参考质量　","Submitted / reference mass · ")+fmt(score.mass_g)+"\u00a0g / "+fmt(score.reference_mass_g)+"\u00a0g"));
+        body.append(el("p",t("参考质量 ","Reference mass ")+fmt(score.reference_mass_g)+"\u00a0g　"+t("提交质量 ","Submitted mass ")+fmt(score.mass_g)+"\u00a0g"));
         body.append(el("p",t("违反约束 ","Violations ")+score.violations+" · "+t("工况 ","Load cases ")+score.load_cases+" · "+t("其中预留 ","held out ")+score.held_out_cases));
         for (const [name,value] of Object.entries(score.constraint_checks||{})){
           if (value < 1-1e-6) body.append(el("p",t("单项约束分　","Constraint score · ")+name+" "+fmt(value)+" / 1"));
