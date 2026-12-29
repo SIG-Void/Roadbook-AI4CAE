@@ -1,0 +1,60 @@
+.run-browser { margin: 17px 0 38px; font-size: 13px; line-height: 1.65; font-variant-numeric: tabular-nums }
+.run-browser [hidden] { display: none !important }
+.run-browser button, .run-browser select, .run-browser input { font: inherit; color: inherit }
+.run-pickers { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px }
+.run-pickers label { color: var(--quiet); font-size: 12px; min-width: 0 }
+.run-pickers select, .step-query { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; color: var(--title); background: var(--paper); font-size: 14px; padding: 8px; margin-top: 4px; height: 40px; text-overflow: ellipsis }
+.run-pickers select:focus-visible { outline: 2px solid var(--link) }
+.run-examples { margin: 13px 0 21px; color: var(--quiet) }
+.run-task { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 14px; overflow-wrap: anywhere }
+.run-caption, .batch-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.run-caption strong, .batch-title strong { font-size: 16px; color: var(--title) }
+.run-caption a { flex-shrink: 0 }
+.run-id { color: var(--quiet); font: 12px/1.6 ui-monospace, monospace; margin: 3px 0 12px }
+.run-id span { user-select: all }
+.run-id span + br + span { white-space: nowrap }
+.run-legend, .run-line { display: grid; grid-template-columns: 1.52fr 1fr .93fr 1fr; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--line) }
+.run-legend { background: var(--layer); font-weight: 600; font-size: 12px }
+.run-legend span:last-child, .run-download { text-align: right }
+.run-label span { display: inline-block; color: var(--quiet); font-size: 12px; min-width: 32px; margin-right: 11px }
+.run-label b, .run-score b { font-size: 14px; color: var(--title); font-weight: 550 }
+.run-label small, .run-score small { display: block; font-size: 11px; color: var(--quiet) }
+.run-browser button { background: none; color: var(--link); border: 0; padding: 6px 0; text-align: left }
+.run-browser button:hover, .run-hash summary:hover { text-decoration: underline }
+.run-browser .trace-toggle { min-height: 40px }
+.run-browser .trace-toggle[aria-expanded=true] { font-weight: 600 }
+.run-download a, .run-batch a { font-weight: 600 }
+.run-hash { font-size: 11px; color: var(--quiet); line-height: 1.6 }
+.run-hash summary { cursor: pointer; list-style: none; display: inline-block; padding: 2px 0 }
+.run-hash summary::-webkit-details-marker { display: none }
+.run-hash code { display: block; font-size: 11px; line-height: 1.6; margin: 4px 0; word-break: break-all; text-align: left; user-select: all }
+.run-line:has(.run-hash[open]) { align-items: start }
+.run-browser .run-note { font-size: 12px; color: var(--quiet); margin: 12px 0 25px; line-height: 1.85 }
+.batch-title { padding-bottom: 10px; border-bottom: 1px solid var(--line) }
+.run-batch { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 90px 24%; gap: 12px; padding: 12px 0 }
+.run-batch .run-hash { text-align: right }
+.trace-panel { margin: 0 0 15px; padding: 10px 15px 14px; background: var(--layer); border-bottom: 1px solid var(--line) }
+.trace-tabs, .step-pager { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.trace-tabs button[aria-pressed=true] { color: var(--title); font-weight: 650; border-bottom: 2px solid var(--accent) }
+.trace-tabs button:last-child { margin-left: auto }
+.trace-panel p { margin: 8px 0; font-size: 13px; line-height: 1.75 }
+.trace-panel .trace-muted { font-size: 12px; color: var(--quiet) }
+.step-pager { justify-content: space-between; font-size: 12px }
+.step-pager button:disabled { color: var(--quiet); text-decoration: none; cursor: default }
+.trace-item { border-top: 1px solid var(--line); padding: 10px 0; line-height: 1.7 }
+.trace-item:first-child { margin-top: 7px }
+.trace-item b { color: var(--title) }
+.trace-evidence { padding-left: 9px; border-left: 2px solid var(--accent) }
+.trace-panel .step-query { margin: 10px 0 }
+@media(max-width:620px){
+  .run-pickers { grid-template-columns: 1fr; gap: 9px }
+  .run-legend, .run-line { grid-template-columns: 1.34fr 1fr .82fr 1fr; gap: 5px; padding: 9px 2px }
+  .run-legend { font-size: 11px }
+  .run-label b, .run-score b, .run-browser .trace-toggle, .run-download a { font-size: 12px }
+  .run-label span { display: block; font-size: 11px }
+  .run-label small, .run-score small { font-size: 10px }
+  .run-batch { grid-template-columns: minmax(0,1fr) auto 22%; font-size: 12px; gap: 5px }
+  .run-browser .trace-toggle span { display: none }
+  .trace-panel { padding: 10px }
+  .trace-tabs { gap: 10px }
+}

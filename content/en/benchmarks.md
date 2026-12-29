@@ -1,4 +1,4 @@
-The 13 engineering tasks below cover structures, aerodynamics and internal flow across four benchmarks. Each task links to the original requirements and scoring criteria.
+Thirteen selected tasks, their evaluation criteria and 230 submissions from independent SIGVoid runs.
 
 | Benchmark and date | Tasks | Published result or requirement |
 | --- | --- | --- |
@@ -6,6 +6,8 @@ The 13 engineering tasks below cover structures, aerodynamics and internal flow 
 | [CADAgentBench](#cadagentbench) · Dec 3, 2026 | [Axle carrier](#design-axle-carrier), [nose wheel fork](#design-nose-wheel-fork), [solar array hinge](#lightweight-solar-wing-hinge) | Across 100 design tasks, GPT-6.1 Sol achieved **98%** feasibility on visible loads and **70%** with held-out loads included. |
 | [CFDLLMBench V2](#foambench) · Oct 2026 | [Square posts](#double-square-sa), [supersonic wedge](#wedge-sa), [offset cylinder](#cylinder-les) | Gemini 3.1 Pro with Foam-Agent 2.0 ran all 16 advanced cases. **15 passed**. |
 | [Terminal-Bench Science](#constitutive) · Aug 2026 debut | [Materials](#inelastic-constitutive-discovery), [damage](#guided-wave-localization), [brackets](#machined-bracket-lightweighting), [bending](#steel-shell-bending) | Each of seven damage localization errors must be at most **20 mm**. |
+
+On December 26–27, 2026, SIGVoid ran GPT-6.2 Sol and GPT-6.3 Astra on 105 tasks. [Inspect 230 traces, submissions and scores](runs.md).
 
 Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) · [Square cylinders](#score-wake) · [Bracket](#score-bracket)
 
@@ -20,6 +22,8 @@ Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) �
 
 <h2 id="atlas">ATLAS Mechanical Engineering · Scoring engineering reports</h2>
 
+The independent runs also cover [thermal stress in a nozzle](runs.md#atlas-meche-heated-nozzle-thermal-stress) and [a motor mount redesign](runs.md#atlas-meche-motor-mount-redesign). [Compare all three rounds](runs.md#downloads) and inspect the rubric for each answer.
+
 In one published response to the telescope launch task, Claude Fable 5.2 treated the 4 g launch acceleration as the entire load. It omitted gravity and reported 2,211 N. The rubric specifies a total vertical reaction at the four supports of 2,768.2 ± 10 N. [Official error analysis](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
 The full benchmark contains 50 tasks. Handshake [released ten tasks](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs) on December 21, 2026. Each score below averages three runs by one model on one task. Select a model and workflow cell in [Figure 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/) to see individual task scores. Expert times are estimates.
@@ -32,7 +36,7 @@ The full benchmark contains 50 tasks. Handshake [released ten tasks](https://hug
 
 <h3 id="atlas-meche-launch-structural-response">03 · Telescope support reactions during launch</h3>
 
-The [static analysis task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) includes `launch-structural-response_input.zip`. It contains a five-part STEP assembly and material data for aluminum and copper. Fix all four feet. Add a 1 kg secondary mirror and a 5 kg camera and sensor assembly to the structural mass.
+The [static analysis task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) includes `launch-structural-response_input.zip`. It contains a five-part STEP assembly and material data for aluminum and copper. Fix all four feet. Add a 1 kg secondary mirror and a 5 kg camera and sensor assembly to the structural mass. [Six reports and traces](runs.md#atlas-meche-launch-structural-response)
 
 Submit a PDF describing the constraints and mesh quality. Tabulate the stress and equivalent strain extrema, maximum displacement and their locations. The 31 criteria have a total weight of 163. The target for maximum resultant displacement is 0.000091 m with a tolerance of ±2%. Its magnitude and location earn separate credit.
 
@@ -46,13 +50,13 @@ Submit a PDF describing the constraints and mesh quality. Tabulate the stress an
 
 <h3 id="atlas-meche-wind-tunnel-cfd">05 · Minimum ground clearance in a wind tunnel</h3>
 
-The [external flow task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-wind-tunnel-cfd.zip) supplies `wind-tunnel-cfd_schematic.pdf`. Compare flow with and without suction. Omit heat transfer. Describe the numerical model and convergence in a PDF. Tabulate streamwise velocity at ten heights at the test section entrance.
+The [external flow task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-wind-tunnel-cfd.zip) supplies `wind-tunnel-cfd_schematic.pdf`. Compare flow with and without suction. Omit heat transfer. Describe the numerical model and convergence in a PDF. Tabulate streamwise velocity at ten heights at the test section entrance. [Six reports and traces](runs.md#atlas-meche-wind-tunnel-cfd)
 
 The 55 criteria have a total weight of 299. The rubric sets minimum clearance equal to the boundary layer thickness at the entrance, with a target of 33.1 ± 5 mm. Subtract the momentum loss with suction from the loss without suction. The target difference is 0.0421 ± 0.001 N/m.
 
 <h3 id="atlas-meche-slot-burner">06 · Injector positions in a slot burner</h3>
 
-The [internal flow task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-slot-burner.zip) supplies `slot-burner_schematic.pdf`. Use the flow field to select upper and lower injector positions. Describe the mesh and convergence in a PDF. Report streamwise velocity at eight probes and the added pressure drop.
+The [internal flow task ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-slot-burner.zip) supplies `slot-burner_schematic.pdf`. Use the flow field to select upper and lower injector positions. Describe the mesh and convergence in a PDF. Report streamwise velocity at eight probes and the added pressure drop. [Six reports and traces](runs.md#atlas-meche-slot-burner)
 
 The 44 criteria have a total weight of 272. They check where shear stress changes sign on both walls and how turbulent kinetic energy varies. The target drop in mass-averaged total pressure is 61.2 ± 1 Pa.
 
@@ -61,6 +65,8 @@ The 44 criteria have a total weight of 272. They check where shear stress change
 The [official instructions](https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering) require Harbor 0.28 or later. Each agent works independently for up to 12 hours with four CPU cores, 16 GiB of memory and no web access. Grading has a separate two-hour limit and uses `gpt-5.6-sol` by default. See `verifier/info.json` for individual decisions.
 
 <h2 id="cadagentbench">CADAgentBench · Load checks for lightweight parts</h2>
+
+[200 design submissions](runs.md#design-avionics-tray-mount) · [A ranking reversal](runs.md#hinge) · [77 reviewed runs](runs.md#cad-review)
 
 The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612.06015v1) on December 3, 2026. The design track has 57 new designs and 43 weight reduction tasks. Agents submit `/app/submission.py`. Its `build(PARAMS_DEFAULT)` function must return one watertight solid. The [scoring system](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227) checks geometry, interfaces, visible loads and held-out loads. Feasible designs earn a [mass efficiency score](https://github.com/cadagentbench/cadagentbench#evaluation--metrics) equal to the reference mass divided by the submitted mass. Weight reduction tasks use the original mass as the reference. Failed submissions score zero.
 
@@ -74,11 +80,11 @@ The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612
 
 <h3 id="design-axle-carrier">Automotive · Cornering loads and displacement limits for the axle carrier</h3>
 
-[`design-axle-carrier`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/instruction.md) calls for a carrier that supports the rear wheel from one side. Preserve the two bearing seats and four frame holes in `interfaces.csv`. Keep the brake disc path clear. The [cornering loads](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/loads.csv) across both seats total −260.9 N along Y, 652.4 N along Z and −132,430.1 N·mm about X. The [specification](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/limits.csv) limits seat displacement relative to the mount to 1.44 mm. With attached hardware, the first natural frequency must reach 120 Hz. The [reference part](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/tests/reference.json) weighs 519.0 g.
+[`design-axle-carrier`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/instruction.md) calls for a carrier that supports the rear wheel from one side. Preserve the two bearing seats and four frame holes in `interfaces.csv`. Keep the brake disc path clear. The [cornering loads](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/loads.csv) across both seats total −260.9 N along Y, 652.4 N along Z and −132,430.1 N·mm about X. The [specification](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/limits.csv) limits seat displacement relative to the mount to 1.44 mm. With attached hardware, the first natural frequency must reach 120 Hz. The [reference part](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/tests/reference.json) weighs 519.0 g. [Both submissions and checks](runs.md#design-axle-carrier)
 
 <h3 id="design-nose-wheel-fork">Aviation · Loads on the nose wheel fork at each axle bore</h3>
 
-[`design-nose-wheel-fork`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/instruction.md) calls for a light aircraft fork in 7075-T6 aluminum. Leave clearance for the tire in `tyre.step`. The [lateral load case LC3](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/environment/nose_wheel_fork/loads.csv) spans two rows of `loads.csv`. The left and right axle bores simultaneously carry +5,569.14 N and −714.84 N along Z, respectively. [Appendix F and Figure 11](https://arxiv.org/html/2612.06015v1#A6.F11) report that the twin-arch fork from Gemini 4 Argon passed four visible and six held-out cases. The 1,505.9 g reference and the 587.5 g submission give a mass efficiency score of **2.56**.
+[`design-nose-wheel-fork`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/instruction.md) calls for a light aircraft fork in 7075-T6 aluminum. Leave clearance for the tire in `tyre.step`. The [lateral load case LC3](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/environment/nose_wheel_fork/loads.csv) spans two rows of `loads.csv`. The left and right axle bores simultaneously carry +5,569.14 N and −714.84 N along Z, respectively. [Appendix F and Figure 11](https://arxiv.org/html/2612.06015v1#A6.F11) report that the twin-arch fork from Gemini 4 Argon passed four visible and six held-out cases. The 1,505.9 g reference and the 587.5 g submission give a mass efficiency score of **2.56**. [Both submissions and checks](runs.md#design-nose-wheel-fork)
 
 <details class="run-trace" id="score-fork">
 <summary>Reversed side loads and the mass efficiency score</summary>
@@ -89,7 +95,7 @@ The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612
 
 <h3 id="lightweight-solar-wing-hinge">Spaceflight · Mass and pin bore displacement limits for the solar array hinge</h3>
 
-[`lightweight-solar-wing-hinge`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/instruction.md) supplies the [original design script](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/submission.py) for a solar array hinge on a 3U spacecraft. [Change request ECR-0118](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/ecr-0118.md) calls for at least 32% less mass than the 17.9 g revision A. Keep all four mounting holes and the pin bore. The [load table](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/loads.csv) specifies separate 368 N loads along X, Y and Z. The [design limits](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/limits.csv) set a maximum mass of 12.2 g. Under the Y load, pin bore displacement relative to the mount must stay within 0.30 mm. Revision A reached 0.1299 mm under that load.
+[`lightweight-solar-wing-hinge`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/instruction.md) supplies the [original design script](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/submission.py) for a solar array hinge on a 3U spacecraft. [Change request ECR-0118](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/ecr-0118.md) calls for at least 32% less mass than the 17.9 g revision A. Keep all four mounting holes and the pin bore. The [load table](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/loads.csv) specifies separate 368 N loads along X, Y and Z. The [design limits](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/limits.csv) set a maximum mass of 12.2 g. Under the Y load, pin bore displacement relative to the mount must stay within 0.30 mm. Revision A reached 0.1299 mm under that load. [Both submissions and checks](runs.md#lightweight-solar-wing-hinge)
 
 <h2 id="foambench">CFDLLMBench V2 · Errors in OpenFOAM flow fields</h2>
 

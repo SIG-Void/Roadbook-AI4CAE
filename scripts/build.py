@@ -21,6 +21,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 from harbor_example import load_example
 from lessons import read_bar, read_screen
+from runs import build_runs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,7 @@ PAGES = [
     Page("guide", "guide", "Overview", "铝杆拉伸的输入与结果", "Simulation files for a bar in tension", "仿真文件入门", "Simulation files"),
     Page("papers", "research/papers", "AI Model", "论文精选", "Selected papers"),
     Page("benchmarks", "research/benchmarks", "AI Model", "评测基准", "Benchmarks"),
+    Page("runs", "research/benchmarks/runs", "AI Model", "模型操作轨迹与答卷", "Model traces and submissions", "轨迹与答卷", "Traces and submissions"),
     Page("data", "research/datasets", "AI Model", "开源与公开数据集", "Open and public datasets", subsection=DATASETS),
     Page("data-procurement", "research/datasets/procurement", "AI Model", "怎样判断仿真数据的质量？", "How to check simulation data", "仿真数据质量", "Simulation data quality", subsection=DATASETS),
     Page("models", "research/models", "AI Model", "模型与权重", "Models and weights"),
@@ -130,7 +132,7 @@ def tube_predictions():
             for key in ("speed", "thickness", "interpolation")}
 
 
-def read_page(page, lang, figure_versions):
+def read_page(page, lang, figure_versions, runs):
     source = ROOT / "content" / lang / (page.key + ".md")
     doc = BeautifulSoup(MARKDOWN(source.read_text()), "html.parser")
     if doc.h1:
@@ -265,13 +267,19 @@ def read_page(page, lang, figure_versions):
         facts = read_bar(sample / "bar") if key == "bar" else read_screen(sample / "drag-screen")
         widget = ENV.get_template(key + ".html").render(zh=lang == "zh", part=slot.get("data-part", key), **facts)
         slot.replace_with(BeautifulSoup(widget, "html.parser"))
+    if page.key == 'runs':
+        widget = ENV.get_template('runs.html').render(zh=lang == 'zh', lang=lang,
+                     base=relative(page.folder(lang), runs['path']), **runs)
+        doc.find(id="run-browser").replace_with(BeautifulSoup(widget, "html.parser"))
+        for task, facts in runs['tasks'].items():
+            search.append(dict(label=facts[lang], text=task, anchor=task, identifier=task))
     views = {v["id"] for v in doc.select(".field[id], .field input[id]")}
     return dict(body=str(doc), view_ids=views, headings=headings, count=count, description=description, intro_html=intro_html,
                 search=search, resource_sources=resource_sources)
 
 
 def site_update_date():
-    inputs = ("content", "templates", "assets", "scripts", "requirements.txt")
+    inputs = ("downloads", "content", "templates", "assets", "scripts", "requirements.txt")
     try:
         stamp = subprocess.check_output(
             ["git", "log", "--first-parent", "-1", "--format=%ct", "HEAD", "--", *inputs],
@@ -290,7 +298,8 @@ def build():
 
     figure_versions = {path.name: digest(path) for path in (ROOT / "assets/figures").iterdir() if path.is_file()}
     harbor_example = load_example(ROOT)
-    content = {(l, p.key): read_page(p, l, figure_versions) for l in LANGUAGES for p in PAGES}
+    runs = build_runs(ROOT, OUT)
+    content = {(l, p.key): read_page(p, l, figure_versions, runs) for l in LANGUAGES for p in PAGES}
     navigation = [
         (group, [(label, list(items)) for label, items in groupby(members, attrgetter("subsection"))])
         for group, members in groupby(PAGES, attrgetter("group"))

@@ -1,0 +1,527 @@
+{
+  "atlas-meche-launch-structural-response": {
+    "zh": "望远镜发射载荷与结构响应",
+    "en": "Telescope structure under launch loads",
+    "group": "structure"
+  },
+  "atlas-meche-heated-nozzle-thermal-stress": {
+    "zh": "加热喷嘴的热应力",
+    "en": "Thermal stress in a heated nozzle",
+    "group": "structure"
+  },
+  "atlas-meche-wind-tunnel-cfd": {
+    "zh": "汽车风洞的地板抽吸与离地间隙",
+    "en": "Floor suction and ground clearance in a wind tunnel",
+    "group": "fluids"
+  },
+  "atlas-meche-slot-burner": {
+    "zh": "狭缝燃烧器内的流动与喷注位置",
+    "en": "Flow and injector placement in a slot burner",
+    "group": "fluids"
+  },
+  "atlas-meche-motor-mount-redesign": {
+    "zh": "电机支架改型、位移与固有频率",
+    "en": "Motor mount redesign, displacement and natural frequency",
+    "group": "structure"
+  },
+  "design-aero-mount": {
+    "zh": "尾翼左支柱",
+    "en": "Aero mount",
+    "group": "design"
+  },
+  "design-aisle-chair-stowage-bracket": {
+    "zh": "机上过道轮椅收纳支架",
+    "en": "Aisle chair stowage bracket",
+    "group": "design"
+  },
+  "design-auxiliary-float-pylon-fitting": {
+    "zh": "水陆两栖飞机翼尖浮筒支柱接头",
+    "en": "Auxiliary float pylon fitting",
+    "group": "design"
+  },
+  "design-avionics-tray-mount": {
+    "zh": "航电设备托盘吊架",
+    "en": "Avionics tray mount",
+    "group": "design"
+  },
+  "design-axle-carrier": {
+    "zh": "单侧后轮轴承座",
+    "en": "Axle carrier",
+    "group": "design"
+  },
+  "design-burner-frame-corner-fitting": {
+    "zh": "热气球燃烧器框架角接头",
+    "en": "Burner frame corner fitting",
+    "group": "design"
+  },
+  "design-cab-access-step-hanger": {
+    "zh": "驾驶室登车踏步吊架",
+    "en": "Cab access step hanger",
+    "group": "design"
+  },
+  "design-child-tether-anchor": {
+    "zh": "儿童座椅上拉带锚座",
+    "en": "Child tether anchor",
+    "group": "design"
+  },
+  "design-crew-handhold-mount": {
+    "zh": "压力舱壁扶手安装座",
+    "en": "Crew handhold mount",
+    "group": "design"
+  },
+  "design-culvert-valve-bellcrank": {
+    "zh": "船闸输水阀传动摇臂",
+    "en": "Culvert valve bellcrank",
+    "group": "design"
+  },
+  "design-deployer-rail-end": {
+    "zh": "卫星分离导轨端接头",
+    "en": "Deployer rail end",
+    "group": "design"
+  },
+  "design-dish-antenna-standoff-bracket": {
+    "zh": "碟形天线支架",
+    "en": "Dish antenna standoff bracket",
+    "group": "design"
+  },
+  "design-elevator-mass-balance-arm": {
+    "zh": "升降舵配重臂",
+    "en": "Elevator mass balance arm",
+    "group": "design"
+  },
+  "design-fixed-ladder-wall-bracket": {
+    "zh": "固定爬梯墙面支架",
+    "en": "Fixed ladder wall bracket",
+    "group": "design"
+  },
+  "design-flap-lever-quadrant": {
+    "zh": "襟翼操纵杆扇形座",
+    "en": "Flap lever quadrant",
+    "group": "design"
+  },
+  "design-folding-shower-seat-bracket": {
+    "zh": "折叠淋浴座椅支架",
+    "en": "Folding shower seat bracket",
+    "group": "design"
+  },
+  "design-galley-insert-fitting": {
+    "zh": "机载厨房推车舱固定接头",
+    "en": "Galley insert fitting",
+    "group": "design"
+  },
+  "design-gas-cylinder-cradle": {
+    "zh": "换挡系统气瓶托架",
+    "en": "Gas cylinder cradle",
+    "group": "design"
+  },
+  "design-glider-tow-hitch-mount": {
+    "zh": "滑翔机牵引脱钩器安装座",
+    "en": "Glider tow hitch mount",
+    "group": "design"
+  },
+  "design-lap-belt-anchor": {
+    "zh": "腰带和防潜带锚座",
+    "en": "Lap belt anchor",
+    "group": "design"
+  },
+  "design-lift-handrail-stanchion-bracket": {
+    "zh": "轮椅升降机扶手立柱支架",
+    "en": "Lift handrail stanchion bracket",
+    "group": "design"
+  },
+  "design-litter-support-arm": {
+    "zh": "机舱担架支臂",
+    "en": "Litter support arm",
+    "group": "design"
+  },
+  "design-lpg-cylinder-cradle-arm": {
+    "zh": "叉车液化气瓶托架摆臂",
+    "en": "Lpg cylinder cradle arm",
+    "group": "design"
+  },
+  "design-main-gearbox-mount-foot-fitting": {
+    "zh": "主减速器后右安装支脚",
+    "en": "Main gearbox mount foot fitting",
+    "group": "design"
+  },
+  "design-miter-gate-cylinder-gate-bracket": {
+    "zh": "船闸人字门油缸支架",
+    "en": "Miter gate cylinder gate bracket",
+    "group": "design"
+  },
+  "design-nose-wheel-fork": {
+    "zh": "轻型飞机前轮叉",
+    "en": "Nose wheel fork",
+    "group": "design"
+  },
+  "design-overhead-rack-end-bracket": {
+    "zh": "列车行李架端支架",
+    "en": "Overhead rack end bracket",
+    "group": "design"
+  },
+  "design-padeye": {
+    "zh": "搅拌机起吊耳板",
+    "en": "Padeye",
+    "group": "design"
+  },
+  "design-platform-bridle-corner-fitting": {
+    "zh": "吊篮吊索角接头",
+    "en": "Platform bridle corner fitting",
+    "group": "design"
+  },
+  "design-rear-dropout": {
+    "zh": "山地车后叉端接片",
+    "en": "Rear dropout",
+    "group": "design"
+  },
+  "design-rescue-hoist-boom-root-fitting": {
+    "zh": "救援绞车吊臂根部接头",
+    "en": "Rescue hoist boom root fitting",
+    "group": "design"
+  },
+  "design-rig-leg-tiedown-spreader": {
+    "zh": "机载实验架地板系留梁",
+    "en": "Rig leg tiedown spreader",
+    "group": "design"
+  },
+  "design-roll-bar-foot": {
+    "zh": "赛车防滚架底座",
+    "en": "Roll bar foot",
+    "group": "design"
+  },
+  "design-roof-anchor-post": {
+    "zh": "屋面防坠锚柱",
+    "en": "Roof anchor post",
+    "group": "design"
+  },
+  "design-rotorcraft-float-attach-fitting": {
+    "zh": "直升机浮筒连接件",
+    "en": "Rotorcraft float attach fitting",
+    "group": "design"
+  },
+  "design-rudder-horn-hinge-fitting": {
+    "zh": "方向舵下铰链接头",
+    "en": "Rudder horn hinge fitting",
+    "group": "design"
+  },
+  "design-shoulder-harness-bar-mount": {
+    "zh": "赛车肩带横杆安装座",
+    "en": "Shoulder harness bar mount",
+    "group": "design"
+  },
+  "design-ski-pedestal": {
+    "zh": "滑橇起落架左主橇支座",
+    "en": "Ski pedestal",
+    "group": "design"
+  },
+  "design-skid-gear-crosstube-saddle": {
+    "zh": "滑橇起落架横管鞍座",
+    "en": "Skid gear crosstube saddle",
+    "group": "design"
+  },
+  "design-sliding-door-roller-arm": {
+    "zh": "厢式车侧滑门滚轮臂",
+    "en": "Sliding door roller arm",
+    "group": "design"
+  },
+  "design-spiral-stair-tread-root-bracket": {
+    "zh": "旋梯踏步根部支架",
+    "en": "Spiral stair tread root bracket",
+    "group": "design"
+  },
+  "design-steel-pole-deadend-bracket": {
+    "zh": "输电钢杆耐张支架",
+    "en": "Steel pole deadend bracket",
+    "group": "design"
+  },
+  "design-steering-rack-mount": {
+    "zh": "转向齿条安装座",
+    "en": "Steering rack mount",
+    "group": "design"
+  },
+  "design-survey-camera-hatch-mount": {
+    "zh": "航测相机舱口安装架",
+    "en": "Survey camera hatch mount",
+    "group": "design"
+  },
+  "design-suspended-seat-pedestal": {
+    "zh": "拖拉机悬浮座椅底座",
+    "en": "Suspended seat pedestal",
+    "group": "design"
+  },
+  "design-suspension-rocker": {
+    "zh": "左前悬架摇臂",
+    "en": "Suspension rocker",
+    "group": "design"
+  },
+  "design-tank-support-cradle-leg": {
+    "zh": "罐车鞍座支腿",
+    "en": "Tank support cradle leg",
+    "group": "design"
+  },
+  "design-taxiway-sign-leg-saddle": {
+    "zh": "滑行道标志牌支腿鞍座",
+    "en": "Taxiway sign leg saddle",
+    "group": "design"
+  },
+  "design-telescope-trunnion-yoke-arm": {
+    "zh": "望远镜耳轴叉臂",
+    "en": "Telescope trunnion yoke arm",
+    "group": "design"
+  },
+  "design-tiedown-anchor-rail": {
+    "zh": "平板车货物系留锚座",
+    "en": "Tiedown anchor rail",
+    "group": "design"
+  },
+  "design-torque-arm": {
+    "zh": "减速电机扭力臂",
+    "en": "Torque arm",
+    "group": "design"
+  },
+  "design-traction-motor-suspension-bracket": {
+    "zh": "列车牵引电机悬挂支架",
+    "en": "Traction motor suspension bracket",
+    "group": "design"
+  },
+  "design-vestibule-cabinet-bracket": {
+    "zh": "列车通过台设备柜支架",
+    "en": "Vestibule cabinet bracket",
+    "group": "design"
+  },
+  "design-wall-cantilever": {
+    "zh": "板材吊运轨道悬臂支架",
+    "en": "Wall cantilever",
+    "group": "design"
+  },
+  "design-wheel-bracket": {
+    "zh": "立方星反作用飞轮支架",
+    "en": "Wheel bracket",
+    "group": "design"
+  },
+  "design-wing-jack-point-fitting": {
+    "zh": "机翼顶升接头",
+    "en": "Wing jack point fitting",
+    "group": "design"
+  },
+  "design-wing-pod-instrument-bracket": {
+    "zh": "翼下吊舱仪器支架",
+    "en": "Wing pod instrument bracket",
+    "group": "design"
+  },
+  "lightweight-accumulator-mount": {
+    "zh": "赛车储能装置安装座",
+    "en": "Accumulator mount",
+    "group": "lightweight"
+  },
+  "lightweight-aft-engine-mount-bracket": {
+    "zh": "发动机后安装支架",
+    "en": "Aft engine mount bracket",
+    "group": "lightweight"
+  },
+  "lightweight-antenna-deployment-bracket": {
+    "zh": "卫星天线锁定释放支架",
+    "en": "Antenna deployment bracket",
+    "group": "lightweight"
+  },
+  "lightweight-baggage-restraint-fitting": {
+    "zh": "行李约束装置角接头",
+    "en": "Baggage restraint fitting",
+    "group": "lightweight"
+  },
+  "lightweight-ballast-anchor": {
+    "zh": "配重锚座",
+    "en": "Ballast anchor",
+    "group": "lightweight"
+  },
+  "lightweight-battery-shelf-bracket": {
+    "zh": "机载蓄电池托架",
+    "en": "Battery shelf bracket",
+    "group": "lightweight"
+  },
+  "lightweight-cab-console-support-bracket": {
+    "zh": "列车司机操作台支架",
+    "en": "Cab console support bracket",
+    "group": "lightweight"
+  },
+  "lightweight-cabin-monitor-deploy-arm": {
+    "zh": "客舱显示器展开臂",
+    "en": "Cabin monitor deploy arm",
+    "group": "lightweight"
+  },
+  "lightweight-cantilever-side-bracket": {
+    "zh": "侧置悬臂支架",
+    "en": "Cantilever side bracket",
+    "group": "lightweight"
+  },
+  "lightweight-cargo-hook-beam-fitting": {
+    "zh": "吊货钩横梁接头",
+    "en": "Cargo hook beam fitting",
+    "group": "lightweight"
+  },
+  "lightweight-column-positioning-anchor": {
+    "zh": "钢柱防坠锚座",
+    "en": "Column positioning anchor",
+    "group": "lightweight"
+  },
+  "lightweight-crank-arm": {
+    "zh": "自行车驱动侧曲柄",
+    "en": "Crank arm",
+    "group": "lightweight"
+  },
+  "lightweight-engine-mount": {
+    "zh": "赛车发动机安装座",
+    "en": "Engine mount",
+    "group": "lightweight"
+  },
+  "lightweight-firewall-engine-mount-fitting": {
+    "zh": "发动机防火墙安装接头",
+    "en": "Firewall engine mount fitting",
+    "group": "lightweight"
+  },
+  "lightweight-foot-restraint-base": {
+    "zh": "便携式脚部约束器底座",
+    "en": "Foot restraint base",
+    "group": "lightweight"
+  },
+  "lightweight-gantry-corner-bracket": {
+    "zh": "龙门架横梁角支架",
+    "en": "Gantry corner bracket",
+    "group": "lightweight"
+  },
+  "lightweight-gripper-flange": {
+    "zh": "机械臂夹爪法兰",
+    "en": "Gripper flange",
+    "group": "lightweight"
+  },
+  "lightweight-handlebar-stem": {
+    "zh": "山地车把立",
+    "en": "Handlebar stem",
+    "group": "lightweight"
+  },
+  "lightweight-harness-anchor": {
+    "zh": "赛车安全带锚座",
+    "en": "Harness anchor",
+    "group": "lightweight"
+  },
+  "lightweight-headrest-mount": {
+    "zh": "赛车头枕支架",
+    "en": "Headrest mount",
+    "group": "lightweight"
+  },
+  "lightweight-instrument-bracket": {
+    "zh": "仪器支架",
+    "en": "Instrument bracket",
+    "group": "lightweight"
+  },
+  "lightweight-lp-container-saddle-bracket": {
+    "zh": "液化气罐鞍座支架",
+    "en": "Lp container saddle bracket",
+    "group": "lightweight"
+  },
+  "lightweight-mate-line-pier-head": {
+    "zh": "装配式住宅拼接缝支墩顶座",
+    "en": "Mate line pier head",
+    "group": "lightweight"
+  },
+  "lightweight-occupant-cell-crown-node": {
+    "zh": "乘员舱防滚架顶部接头",
+    "en": "Occupant cell crown node",
+    "group": "lightweight"
+  },
+  "lightweight-package-lifting-lug-block": {
+    "zh": "运输容器吊耳座",
+    "en": "Package lifting lug block",
+    "group": "lightweight"
+  },
+  "lightweight-passenger-info-display-bracket": {
+    "zh": "列车乘客信息屏支架",
+    "en": "Passenger info display bracket",
+    "group": "lightweight"
+  },
+  "lightweight-payload-module-mount": {
+    "zh": "卫星载荷模块安装座",
+    "en": "Payload module mount",
+    "group": "lightweight"
+  },
+  "lightweight-pedal-bellcrank-support-bracket": {
+    "zh": "尾桨脚蹬摇臂支架",
+    "en": "Pedal bellcrank support bracket",
+    "group": "lightweight"
+  },
+  "lightweight-platform-lift-arm": {
+    "zh": "车载轮椅升降臂",
+    "en": "Platform lift arm",
+    "group": "lightweight"
+  },
+  "lightweight-plug-door-stop-fitting": {
+    "zh": "机舱塞式门止挡接头",
+    "en": "Plug door stop fitting",
+    "group": "lightweight"
+  },
+  "lightweight-pool-lift-seat-hanger": {
+    "zh": "泳池升降座椅吊架",
+    "en": "Pool lift seat hanger",
+    "group": "lightweight"
+  },
+  "lightweight-seat-post-clamp": {
+    "zh": "自行车座管夹头",
+    "en": "Seat post clamp",
+    "group": "lightweight"
+  },
+  "lightweight-solar-wing-hinge": {
+    "zh": "卫星太阳翼铰链",
+    "en": "Solar wing hinge",
+    "group": "lightweight"
+  },
+  "lightweight-stake-pocket-brace": {
+    "zh": "平板车插桩座斜撑",
+    "en": "Stake pocket brace",
+    "group": "lightweight"
+  },
+  "lightweight-star-tracker-bracket": {
+    "zh": "星敏感器支架",
+    "en": "Star tracker bracket",
+    "group": "lightweight"
+  },
+  "lightweight-steering-column-support": {
+    "zh": "转向柱支座",
+    "en": "Steering column support",
+    "group": "lightweight"
+  },
+  "lightweight-steering-quick-release": {
+    "zh": "方向盘快拆接头",
+    "en": "Steering quick release",
+    "group": "lightweight"
+  },
+  "lightweight-suspension-stage-guardrail-post-bracket": {
+    "zh": "悬吊平台护栏立柱支架",
+    "en": "Suspension stage guardrail post bracket",
+    "group": "lightweight"
+  },
+  "lightweight-thruster-mount-bracket": {
+    "zh": "姿控推力器支架",
+    "en": "Thruster mount bracket",
+    "group": "lightweight"
+  },
+  "lightweight-tow-bar-apex-coupler": {
+    "zh": "A 形牵引杆前端接头",
+    "en": "Tow bar apex coupler",
+    "group": "lightweight"
+  },
+  "lightweight-washout-cover-plate": {
+    "zh": "罐车清洗口盖板",
+    "en": "Washout cover plate",
+    "group": "lightweight"
+  },
+  "lightweight-wheelchair-securement-floor-anchor": {
+    "zh": "公交车轮椅地板锚座",
+    "en": "Wheelchair securement floor anchor",
+    "group": "lightweight"
+  },
+  "lightweight-z-axis-motor-mount": {
+    "zh": "Z 轴电机安装座",
+    "en": "Z axis motor mount",
+    "group": "lightweight"
+  }
+}

@@ -4,7 +4,7 @@ How does a lighter car body change intrusion and acceleration in a frontal impac
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">中文</a> &nbsp; | &nbsp; <a href="https://sig-void.github.io/Roadbook-AI4CAE/">Visit the website ↗</a></p>
 
-[Benchmarks](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/) · [Selected papers](https://sig-void.github.io/Roadbook-AI4CAE/research/papers/) · [Datasets](https://sig-void.github.io/Roadbook-AI4CAE/research/datasets/) · [Models and weights](https://sig-void.github.io/Roadbook-AI4CAE/research/models/) · [Agents and plugins](https://sig-void.github.io/Roadbook-AI4CAE/research/agents/) · [Industry in China](https://sig-void.github.io/Roadbook-AI4CAE/design/cases/)
+[Benchmarks](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/) · [Traces and submissions](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/runs/) · [Selected papers](https://sig-void.github.io/Roadbook-AI4CAE/research/papers/) · [Datasets](https://sig-void.github.io/Roadbook-AI4CAE/research/datasets/) · [Models and weights](https://sig-void.github.io/Roadbook-AI4CAE/research/models/) · [Agents and plugins](https://sig-void.github.io/Roadbook-AI4CAE/research/agents/) · [Industry in China](https://sig-void.github.io/Roadbook-AI4CAE/design/cases/)
 
 <p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/workflow/"><img src="assets/cae-workflow-en.svg" width="690" alt="Wing structure, surface mesh and illustrative flow paths"></a></p>
 

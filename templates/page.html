@@ -29,6 +29,10 @@
   <meta property="og:image" content="{{ public_url }}/assets/{{ share_image }}?v={{ versions[share_image] }}">{% endif %}
   <meta property="og:title" content="{{ page.title(lang) }}"><meta property="og:description" content="{{ description }}">
   <script defer src="{{ versioned('site.js') }}"></script>
+  {% if page.key == 'runs' %}
+  <link rel="stylesheet" href="{{ versioned('runs.css') }}">
+  <script defer src="{{ versioned('runs.js') }}"></script>
+  {% endif %}
   {% if page.key in ('guide', 'screen') %}
   <link rel="stylesheet" href="{{ versioned('lessons.css') }}">
   <script defer src="{{ versioned('lessons.js') }}"></script>
@@ -71,7 +75,7 @@
       {% if page.key=='home' %}
         {% if updated %}<time class="date" datetime="{{ updated.isoformat() }}">{{ '更新于' if zh else 'Updated' }} {{ updated.strftime('%Y.%m.%d') }}</time>{% endif %}
         <nav class="shortcuts" aria-label="{{ '快速访问' if zh else 'Quick links' }}">
-          <a href="#downloads">{{ '算例下载' if zh else 'Examples' }}</a>
+          <a href="{{ href('runs') }}">{{ '轨迹与答卷' if zh else 'Model traces' }}</a>
           <a href="{{ href('benchmarks') }}">{{ '13 道评测题' if zh else '13 tasks' }}</a>
           <a href="{{ href('papers') }}#reading">{{ '重点论文' if zh else 'Top papers' }}</a>
           <a href="{{ href('data') }}#compare">{{ '数据集对比' if zh else 'Compare data' }}</a>

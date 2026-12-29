@@ -1,4 +1,4 @@
-下表列出四套评测中的 13 道工程题，覆盖结构力学、空气动力学与内流。每道题的说明都附有原始要求和评分依据。
+四套基准中的 13 道代表题、评分依据和 SIGVoid 独立评测的 230 份答卷。
 
 | 评测与时间 | 工程题 | 公开结果或通过条件 |
 | --- | --- | --- |
@@ -6,6 +6,8 @@
 | [CADAgentBench](#cadagentbench) · 2026.12.03 | [后轮轴支架](#design-axle-carrier)、[飞机前轮叉](#design-nose-wheel-fork)、[太阳翼铰链](#lightweight-solar-wing-hinge) | 在 100 道结构设计题上，GPT-6.1 Sol 的可行率从公开工况的 **98%** 降至加入预留工况后的 **70%**。 |
 | [CFDLLMBench V2](#foambench) · 2026.10 | [双正方柱](#double-square-sa)、[超声速楔形](#wedge-sa)、[偏置圆柱](#cylinder-les) | Gemini 3.1 Pro 搭配 Foam-Agent 2.0 跑完 16 道高级题，**15 道通过**。 |
 | [Terminal-Bench Science](#constitutive) · 2026.08 首发 | [材料本构](#inelastic-constitutive-discovery)、[损伤定位](#guided-wave-localization)、[支架减重](#machined-bracket-lightweighting)、[钢筒弯曲](#steel-shell-bending) | 损伤定位题逐次检查 7 次检测结果，每次误差均须在 **20 mm** 以内。 |
+
+2026 年 12 月 26 至 27 日，SIGVoid 在 105 道题上运行了 GPT-6.2 Sol 和 GPT-6.3 Astra。[查看 230 份操作轨迹、答卷和评分](runs.md)。
 
 逐项复核评分　[发射载荷](#score-launch) · [前轮叉](#score-fork) · [双正方柱](#score-wake) · [支架减重](#score-bracket)
 
@@ -20,6 +22,8 @@
 
 <h2 id="atlas">ATLAS Mechanical Engineering · 工程仿真报告的评分标准</h2>
 
+本批还收录了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-stress)和[电机支架改型](runs.md#atlas-meche-motor-mount-redesign)。[比较三轮得分](runs.md#downloads)时，可展开每份答卷的评分明细。
+
 在 Handshake 公布的望远镜发射载荷题中，Claude Fable 5.2 将 4 g 发射加速度当作全部载荷，漏计了重力，得到 2,211 N。题包评分表要求四个支脚的总竖向反力为 2,768.2 ± 10 N。[官方失分分析](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
 完整评测有 50 道题。Handshake 于 2026 年 12 月 21 日[公开了其中 10 道](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs)。下表选取 3 道仿真题。每个分数是同一模型在该题上独立运行 3 次的平均得分。点击[官方图 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/)中模型与工作类型交叉的单元格，可查看逐题数据。专家用时为估计值。
@@ -32,7 +36,7 @@
 
 <h3 id="atlas-meche-launch-structural-response">03 · 望远镜发射时的支脚反力</h3>
 
-[结构静力题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) 的 `launch-structural-response_input.zip` 含一套由五个零件组成的装配体 STEP 文件，以及铝、铜的材料参数图。固定四个支脚，在结构自重之外计入副镜（1 kg）和相机与传感器组件（合计 5 kg）。提交 PDF，说明约束、网格与网格质量，列表给出应力与等效应变的极值、最大位移和各自位置。31 项评分权重合计 163。最大合位移的目标值为 0.000091 m，允许偏差 ±2%。位移大小和发生位置分别计分。
+[结构静力题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip) 的 `launch-structural-response_input.zip` 含一套由五个零件组成的装配体 STEP 文件，以及铝、铜的材料参数图。固定四个支脚，在结构自重之外计入副镜（1 kg）和相机与传感器组件（合计 5 kg）。提交 PDF，说明约束、网格与网格质量，列表给出应力与等效应变的极值、最大位移和各自位置。31 项评分权重合计 163。最大合位移的目标值为 0.000091 m，允许偏差 ±2%。位移大小和发生位置分别计分。 [两款模型的 6 份报告与轨迹](runs.md#atlas-meche-launch-structural-response)
 
 <details class="run-trace" id="score-launch">
 <summary>漏计重力对第 9 项和第 27 项评分的影响</summary>
@@ -44,15 +48,17 @@
 
 <h3 id="atlas-meche-wind-tunnel-cfd">05 · 汽车风洞试验的最低离地间隙</h3>
 
-[外流题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-wind-tunnel-cfd.zip) 给出 `wind-tunnel-cfd_schematic.pdf`。按题意忽略传热，对比开启和关闭抽吸时的流动。PDF 需说明数值模型与收敛情况，列出试验段入口处 10 个高度的流向速度。55 项评分权重合计 299。评分表以入口处的边界层厚度确定最低离地间隙，目标为 33.1 ± 5 mm。无抽吸时的边界层动量损失减去有抽吸时的值，目标为 0.0421 ± 0.001 N/m。
+[外流题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-wind-tunnel-cfd.zip) 给出 `wind-tunnel-cfd_schematic.pdf`。按题意忽略传热，对比开启和关闭抽吸时的流动。PDF 需说明数值模型与收敛情况，列出试验段入口处 10 个高度的流向速度。55 项评分权重合计 299。评分表以入口处的边界层厚度确定最低离地间隙，目标为 33.1 ± 5 mm。无抽吸时的边界层动量损失减去有抽吸时的值，目标为 0.0421 ± 0.001 N/m。 [两款模型的 6 份报告与轨迹](runs.md#atlas-meche-wind-tunnel-cfd)
 
 <h3 id="atlas-meche-slot-burner">06 · 狭缝燃烧器的喷嘴位置</h3>
 
-[内流题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-slot-burner.zip) 给出 `slot-burner_schematic.pdf`。根据流场为上下两个喷嘴选位。PDF 需说明网格与收敛情况，列出 8 个测点的流向速度和附加压降。44 项评分权重合计 272。评分表检查上下壁面剪切应力的过零位置、湍动能分布和质量加权平均总压降。压降目标为 61.2 ± 1 Pa。题目采用简化流动模型。
+[内流题包 ↓](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-slot-burner.zip) 给出 `slot-burner_schematic.pdf`。根据流场为上下两个喷嘴选位。PDF 需说明网格与收敛情况，列出 8 个测点的流向速度和附加压降。44 项评分权重合计 272。评分表检查上下壁面剪切应力的过零位置、湍动能分布和质量加权平均总压降。压降目标为 61.2 ± 1 Pa。题目采用简化流动模型。 [两款模型的 6 份报告与轨迹](runs.md#atlas-meche-slot-burner)
 
 **评分方法。** 题面见 `instruction.md`，评分项及权重见 `tests/rubric.json`。三题均用通过项的权重之和除以总权重计分。未交付得 0 分。[官方运行说明](https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering)要求 Harbor 0.28 或更新版本。智能体在 4 个 CPU 核心、16 GiB 内存下独立作答，限时 12 小时，作答期间无法浏览互联网。判卷另限 2 小时，默认使用 `gpt-5.6-sol`。逐项判定见 `verifier/info.json`。
 
 <h2 id="cadagentbench">CADAgentBench · 轻量化零件的载荷校核</h2>
+
+[查看 200 份结构设计答卷](runs.md#design-avionics-tray-mount) · [质量得分与诊断分如何改变排名](runs.md#hinge) · [77 份异常初评如何复核](runs.md#cad-review)
 
 [CADAgentBench 首版论文](https://arxiv.org/abs/2612.06015v1)于 2026 年 12 月 3 日提交。结构设计组有 100 道题，57 道从零件接口和载荷出发设计新件，43 道给现有零件减重。智能体提交 `/app/submission.py`，其中的 `build(PARAMS_DEFAULT)` 要返回一个封闭实体。[评分程序](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227)检查几何、接口、公开和预留工况。可行方案的[质量效率得分](https://github.com/cadagentbench/cadagentbench#evaluation--metrics)等于参考质量除以提交件质量。减重题用原设计的质量作参考。未通过检查得 0 分。
 
@@ -66,11 +72,11 @@
 
 <h3 id="design-axle-carrier">汽车 · 后轮轴支架的转弯载荷与位移限值</h3>
 
-[`design-axle-carrier`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/instruction.md) 要求设计单侧支承的后轮轴支架。按 `interfaces.csv` 保留两个轴承座和四个车架安装孔，避开制动盘扫过的空间。[转弯工况](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/loads.csv)下，两个轴承座合计承受 Y 向力 −260.9 N、Z 向力 652.4 N 和绕 X 轴的力矩 −132,430.1 N·mm。[题目要求](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/limits.csv)轴承座相对安装处的最大位移不超过 1.44 mm。计入附件质量后，一阶固有频率至少为 120 Hz。[参考件](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/tests/reference.json)重 519.0 g。
+[`design-axle-carrier`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/instruction.md) 要求设计单侧支承的后轮轴支架。按 `interfaces.csv` 保留两个轴承座和四个车架安装孔，避开制动盘扫过的空间。[转弯工况](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/loads.csv)下，两个轴承座合计承受 Y 向力 −260.9 N、Z 向力 652.4 N 和绕 X 轴的力矩 −132,430.1 N·mm。[题目要求](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/environment/axle_carrier/limits.csv)轴承座相对安装处的最大位移不超过 1.44 mm。计入附件质量后，一阶固有频率至少为 120 Hz。[参考件](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-axle-carrier/tests/reference.json)重 519.0 g。 [两款模型的代码与验收结果](runs.md#design-axle-carrier)
 
 <h3 id="design-nose-wheel-fork">航空 · 前轮叉两侧的轴孔载荷</h3>
 
-[`design-nose-wheel-fork`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/instruction.md) 要求用 7075-T6 铝合金设计轻型飞机前轮叉。按 `tyre.step` 给轮胎留出空间。[侧向载荷工况 LC3](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/environment/nose_wheel_fork/loads.csv)在 `loads.csv` 中占两行。两个轴孔同时受力，左孔的 Z 向力为 +5,569.14 N，右孔为 −714.84 N。[论文附录 F、图 11](https://arxiv.org/html/2612.06015v1#A6.F11)记录了 Gemini 4 Argon 的双拱形前轮叉。方案通过 4 个公开工况和 6 个预留工况。参考件重 1,505.9 g，提交件重 587.5 g，质量效率得分为 **2.56**。
+[`design-nose-wheel-fork`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/instruction.md) 要求用 7075-T6 铝合金设计轻型飞机前轮叉。按 `tyre.step` 给轮胎留出空间。[侧向载荷工况 LC3](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/design-nose-wheel-fork/environment/nose_wheel_fork/loads.csv)在 `loads.csv` 中占两行。两个轴孔同时受力，左孔的 Z 向力为 +5,569.14 N，右孔为 −714.84 N。[论文附录 F、图 11](https://arxiv.org/html/2612.06015v1#A6.F11)记录了 Gemini 4 Argon 的双拱形前轮叉。方案通过 4 个公开工况和 6 个预留工况。参考件重 1,505.9 g，提交件重 587.5 g，质量效率得分为 **2.56**。 [两款模型的代码与验收结果](runs.md#design-nose-wheel-fork)
 
 <details class="run-trace" id="score-fork">
 <summary>反向侧载下的轴孔受力与质量效率评分</summary>
@@ -81,7 +87,7 @@
 
 <h3 id="lightweight-solar-wing-hinge">航天 · 太阳翼铰链的减重要求与销孔位移</h3>
 
-[`lightweight-solar-wing-hinge`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/instruction.md) 提供了 3U 航天器的[原设计脚本](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/submission.py)。[变更单 ECR-0118](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/ecr-0118.md)要求在 A 版约 17.9 g 的基础上减重至少 32%，保留四个安装孔和销孔。[载荷表](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/loads.csv)规定沿 X、Y、Z 轴分别施加 368 N。[设计限值](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/limits.csv)规定成品质量不超过 12.2 g。在 Y 向载荷下，销孔相对安装处的最大位移不得超过 0.30 mm。A 版在同一工况下的位移为 0.1299 mm。
+[`lightweight-solar-wing-hinge`](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/instruction.md) 提供了 3U 航天器的[原设计脚本](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/submission.py)。[变更单 ECR-0118](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/ecr-0118.md)要求在 A 版约 17.9 g 的基础上减重至少 32%，保留四个安装孔和销孔。[载荷表](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/loads.csv)规定沿 X、Y、Z 轴分别施加 368 N。[设计限值](https://huggingface.co/datasets/Leoxx/CADAgentBench/blob/main/tasks/lightweight-solar-wing-hinge/environment/wing_hinge/limits.csv)规定成品质量不超过 12.2 g。在 Y 向载荷下，销孔相对安装处的最大位移不得超过 0.30 mm。A 版在同一工况下的位移为 0.1299 mm。 [两款模型的代码与验收结果](runs.md#lightweight-solar-wing-hinge)
 
 <h2 id="foambench">CFDLLMBench V2 · OpenFOAM 流场与参考解的误差</h2>
 

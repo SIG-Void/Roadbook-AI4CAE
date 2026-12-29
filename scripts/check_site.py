@@ -1,5 +1,7 @@
 """Check the generated site, bilingual navigation and reproducible downloads."""
 from collections import Counter
+from io import BytesIO
+from runs import BATCH
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
@@ -111,6 +113,16 @@ def check():
                 assert len(doc.select(".force-row:not(.force-head)")) == 24
             elif page.key == "papers":
                 assert 8 <= len(doc.select(".paper-pick")) <= 10
+            elif page.key == "runs":
+                assert len(doc.select('.run-task')) == 105
+                rows = doc.select('.run-entry')
+                assert len(rows) == 230
+                for row in rows:
+                    archive = (page_path.parent/row.select_one('a[download]')['href']).resolve()
+                    preview = (page_path.parent/row.select_one('[data-preview]')['data-preview']).resolve()
+                    assert preview.is_file() and preview.parent == OUT/BATCH
+                    assert archive.with_suffix('.json') == preview
+                    assert archive.stem.startswith(row.find_parent('section')['id']+'--')
             elif page.key == "benchmarks":
                 assert len(doc.select(".run-trace[id]")) >= 4
     assert not missing, missing
@@ -161,6 +173,66 @@ def downloads():
     print('All example archives match their source. Reproduction and verifier tests passed.')
 
 
+def release_checks():
+    directory = OUT / BATCH
+    def manifest(text):
+        return {name: digest for digest, name in (line.split('  ', 1) for line in text.splitlines())}
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+    sums = manifest((directory/'SHA256SUMS.txt').read_text())
+    assert len(sums) == 232 and set(sums) == {p.name for p in directory.glob('*.zip')}
+    steps = criteria = reviews = 0
+    pairs = {}
+    members = set()
+    for name, count in [('atlas.zip', 30), ('cadagentbench.zip', 200)]:
+        assert sha((directory/name).read_bytes()) == sums[name]
+        with ZipFile(directory/name) as batch:
+            assert len(batch.infolist()) == count
+            for member in batch.namelist():
+                assert member not in members and Path(member).name == member
+                members.add(member)
+                data = batch.read(member)
+                assert sha(data) == sums[member] and data == (directory/member).read_bytes()
+                with ZipFile(BytesIO(data)) as z:
+                    expected = manifest(z.read('SHA256SUMS').decode())
+                    assert len(z.infolist()) == len(expected) + 1
+                    for path, digest in expected.items():
+                        assert not Path(path).is_absolute() and '..' not in Path(path).parts
+                        assert sha(z.read(path)) == digest, (member, path)
+                    score = json.loads(z.read('score.json'))
+                    trace = json.loads(z.read('trajectory.json'))
+                    for field in ('task', 'model', 'round', 'dataset_revision', 'date_utc_plus_8',
+                                  'reasoning_effort', 'retry_index', 'harbor_version', 'codex_version'):
+                        assert trace[field] == score[field], (member, field)
+                    preview = json.loads((directory/member).with_suffix('.json').read_text())
+                    assert preview == dict(score=score, steps=trace['steps'])
+                    numbers = [s['step_id'] for s in trace['steps']]
+                    assert numbers == sorted(set(numbers))
+                    assert all(set(s) <= {'step_id', 'tool_calls', 'observation', 'evidence'} for s in trace['steps'])
+                    steps += len(numbers)
+                    if name == 'atlas.zip':
+                        assert 'report.pdf' in expected and score['dataset_revision'] == 'v1.0.0'
+                        criteria += len(score['criteria'])
+                        total = sum(c['points'] for c in score['criteria'])
+                        assert total == score['raw_score'] and round(total / score['maximum_score'], 4) == score['reward']
+                    else:
+                        assert {'verify.py','submission.py','checks.json'} <= set(expected)
+                        reviews += int(score['official_score'] is None)
+                        pairs.setdefault(score['task'], {})[score['model']] = score
+    assert (len(members), steps, criteria, reviews) == (230, 41540, 1044, 77)
+    def passed(s):
+        return s.get('recomputed_feasible', s['feasible'])
+    def stats(rows):
+        joint = [(s, a) for s, a in rows if passed(s) and passed(a)]
+        return (len(rows), sum(passed(s) for s,a in rows), sum(passed(a) for s,a in rows),
+                len(joint), sum(a['mass_g'] < s['mass_g'] for s,a in joint))
+    rows = [(v['gpt-6.2-sol'], v['gpt-6.3-astra']) for v in pairs.values()]
+    assert stats(rows) == (100, 73, 67, 57, 56)
+    assert stats([(s,a) for s,a in rows if s['reasoning_effort'] == a['reasoning_effort']]) == (97, 73, 66, 57, 56)
+    print('230 individual ZIPs, two batches, previews, rubric sums and paired design results passed.')
+
+
 if __name__ == '__main__':
     check()
     downloads()
+    release_checks()

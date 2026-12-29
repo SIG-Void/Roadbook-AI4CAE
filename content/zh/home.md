@@ -1,11 +1,15 @@
 [吉利](cases.md#geely)用神经网络筛选车身板厚，[商飞](cases.md#comac)用压缩试验验证壁板的屈曲载荷。<br><span class="quick-examples">[仿真文件入门](guide.md) · [风阻筛选实验](screen.md) · [车架碰撞](workflow.md#impact) · [翼型流场](wing.md#airfoil) · [翼盒应力](wing.md#wingbox) · [预测误差](training.md#comparison)</span>
 
-<h2 id="downloads">模型作答记录与工程算例下载</h2>
+<h2 id="downloads"><a href="runs.md">230 份模型答卷与操作轨迹</a></h2>
 
+[望远镜随火箭向上加速](runs.md#launch)时，支脚承受的载荷该按 4g 还是 5g 算？[航电托架](runs.md#tray)多了 0.3 g，为什么加工检查反而通过了？可按题目、模型和轮次查看操作记录，下载报告、建模代码和评分明细。
+
+[ATLAS · 5 道仿真题](runs.md#atlas-meche-launch-structural-response)　[CADAgentBench · 100 道结构题](runs.md#design-avionics-tray-mount)
+
+<details class="run-trace"><summary>工程算例与复算脚本（7 个下载包）</summary>
 <div class="trace-downloads">
 <section>
 <h3><a href="crush.md">汽车结构 · 吸能盒压溃</a></h3>
-<p>评分题用两份冲量记录复算前 6 ms 的峰值力。训练算例按压板行程取峰值，24 组工况用于训练，另 24 组用于测试。</p>
 <ul>
 <li><a href="../../assets/harbor/crash-peak.zip" download>时间历程、参考程序与 Harbor 评分器 ↓</a></li>
 <li><a href="../../assets/examples/tubes.zip" download>48 组工况、训练脚本与测试结果 ↓</a></li>
@@ -13,7 +17,6 @@
 </section>
 <section>
 <h3><a href="wing.md">空气动力学 · 机翼与赛车</a></h3>
-<p><a href="benchmarks.md#wingbench">WingBench A065</a> 记录了 32 次查询，其中 26 次得到有效分数。赛车算例用两支中国车队公布的整车 CLA 和前轴下压力占比，计算两轴各自的等效 CLA。</p>
 <ul>
 <li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 查询记录与评分结果 ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 原始风洞数据与计算脚本 ↓</a></li>
@@ -22,19 +25,18 @@
 </section>
 <section>
 <h3><a href="guide.md#node">结构力学 · 铝杆拉伸</a></h3>
-<p>铝杆受 7,000 N 拉力时伸长 0.10 mm。输入文件和求解结果可按节点编号对照。</p>
 <ul><li><a href="../../assets/examples/bar.zip" download>输入文件、求解结果与网格导出脚本 ↓</a></li></ul>
 </section>
 <section>
 <h3><a href="screen.md#budget">汽车气动 · 风阻筛选</a></h3>
-<p>50 个方案中，仿真风阻最低的方案在核岭回归中排第 2，在五近邻法中排第 5。</p>
 <ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML 数据表、训练脚本与预测结果 ↓</a></li></ul>
 </section>
 </div>
+</details>
 
 ## AI × CAE 评测精选
 
-[ATLAS Mechanical Engineering](benchmarks.md#score-launch) 的一次作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 的前轮叉题还要反转侧向力、互换两个轴孔的竖向载荷，再校核同一件设计。
+[ATLAS Mechanical Engineering](benchmarks.md#score-launch) 中，Handshake 公布的 Claude Fable 5.2 作答漏计了重力，四个支脚的合反力比评分目标低 557.2 N。[CADAgentBench](benchmarks.md#score-fork) 的前轮叉题还要反转侧向力、互换两个轴孔的竖向载荷，再校核同一件设计。
 
 [CFDLLMBench V2](benchmarks.md#score-wake) 对比了两次双正方柱绕流仿真。2025 年的解答用满了 5,000 个网格单元，却遗漏了两根方柱。V2 示例用 2,475 个单元保留了两根方柱和下游尾流。
 

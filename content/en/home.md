@@ -1,11 +1,15 @@
 [Geely](cases.md#geely) used neural networks to select panel thicknesses. [COMAC](cases.md#comac) tested a fuselage panel in compression.<br><span class="quick-examples">[Simulation files](guide.md) · [Drag screening](screen.md) · [Frame impact](workflow.md#impact) · [Airfoil flow](wing.md#airfoil) · [Wing box stress](wing.md#wingbox) · [Prediction errors](training.md#comparison)</span>
 
-<h2 id="downloads">Agent records and engineering examples</h2>
+<h2 id="downloads"><a href="runs.md">230 model submissions and tool traces</a></h2>
 
+Should the [telescope supports](runs.md#launch) carry four or five times its weight during launch? How did an [avionics bracket](runs.md#tray) gain 0.3 g and pass machining checks? Browse by task, model and round to inspect steps, download answers and verify scores.
+
+[ATLAS · 5 simulations](runs.md#atlas-meche-launch-structural-response)　[CADAgentBench · 100 designs](runs.md#design-avionics-tray-mount)
+
+<details class="run-trace"><summary>Engineering examples and scripts (7 ZIPs)</summary>
 <div class="trace-downloads">
 <section>
 <h3><a href="crush.md">Structures · Crash box</a></h3>
-<p>The scoring task uses peak force in the first 6 ms. The training example uses a travel limit for each case, with 24 training and 24 test cases.</p>
 <ul>
 <li><a href="../../assets/harbor/crash-peak.zip" download>Time histories, code and Harbor verifier ↓</a></li>
 <li><a href="../../assets/examples/tubes.zip" download>48 cases, training script and results ↓</a></li>
@@ -13,7 +17,6 @@
 </section>
 <section>
 <h3><a href="wing.md">Aerodynamics · Aircraft and race cars</a></h3>
-<p>Of 32 queries in <a href="benchmarks.md#wingbench">WingBench A065</a>, 26 produced valid scores. A separate example uses total CLA and front downforce share to calculate equivalent CLA at each axle.</p>
 <ul>
 <li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 queries and scores ↓</a></li>
 <li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 measurements and script ↓</a></li>
@@ -22,19 +25,18 @@
 </section>
 <section>
 <h3><a href="guide.md#node">Structures · Bar in tension</a></h3>
-<p>The bar extends 0.10 mm under 7,000 N. Node IDs link the input file to the results.</p>
 <ul><li><a href="../../assets/examples/bar.zip" download>Model, results and mesh export script ↓</a></li></ul>
 </section>
 <section>
 <h3><a href="screen.md#budget">Aerodynamics · Drag screening</a></h3>
-<p>Among 50 designs, the one with the lowest simulated drag ranks second with kernel ridge and fifth with five neighbors.</p>
 <ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML tables, training code and predictions ↓</a></li></ul>
 </section>
 </div>
+</details>
 
 ## Selected AI × CAE benchmarks
 
-An [ATLAS Mechanical Engineering](benchmarks.md#score-launch) submission omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork after reversing the side load and swapping vertical loads between the axle holes.
+In [ATLAS Mechanical Engineering](benchmarks.md#score-launch), Handshake reported that Claude Fable 5.2 omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork after reversing the side load and swapping vertical loads between the axle holes.
 
 [CFDLLMBench V2](benchmarks.md#score-wake) compares two simulations of flow past a pair of square cylinders. The 2025 solution used all 5,000 cells but omitted both cylinders. The V2 example captured both cylinders and their wakes with 2,475 cells.
 
