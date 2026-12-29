@@ -4,9 +4,9 @@ How does a lighter car body change intrusion and acceleration in a frontal impac
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">中文</a> &nbsp; | &nbsp; <a href="https://sig-void.github.io/Roadbook-AI4CAE/">Visit the website ↗</a></p>
 
-[Benchmarks](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/) · [Traces and submissions](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/runs/) · [Selected papers](https://sig-void.github.io/Roadbook-AI4CAE/research/papers/) · [Datasets](https://sig-void.github.io/Roadbook-AI4CAE/research/datasets/) · [Models and weights](https://sig-void.github.io/Roadbook-AI4CAE/research/models/) · [Agents and plugins](https://sig-void.github.io/Roadbook-AI4CAE/research/agents/) · [Industry in China](https://sig-void.github.io/Roadbook-AI4CAE/design/cases/)
+[Benchmarks](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/) · [Results and downloads](https://sig-void.github.io/Roadbook-AI4CAE/research/benchmarks/runs/) · [Selected papers](https://sig-void.github.io/Roadbook-AI4CAE/research/papers/) · [Datasets](https://sig-void.github.io/Roadbook-AI4CAE/research/datasets/) · [Model weights](https://sig-void.github.io/Roadbook-AI4CAE/research/models/) · [Agents and plugins](https://sig-void.github.io/Roadbook-AI4CAE/research/agents/) · [Industry in China](https://sig-void.github.io/Roadbook-AI4CAE/design/cases/)
 
-<p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/workflow/"><img src="assets/cae-workflow-en.svg" width="690" alt="Wing structure, surface mesh and illustrative flow paths"></a></p>
+<p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/guide/#teams"><img src="assets/cae-workflow-en.svg" width="690" alt="Wing structure, surface mesh and illustrative flow paths"></a></p>
 
 ## Which engineering tasks can AI handle?
 
@@ -37,7 +37,7 @@ Run these commands from the repository root. The bar and drag examples use Pytho
 
 - [Geely and COMAC](https://sig-void.github.io/Roadbook-AI4CAE/design/cases/) show how simulations check predictions and physical tests check simulations.
 - [Mazda and OpenAI](https://sig-void.github.io/Roadbook-AI4CAE/blog/mazda-openai/) trace a change in total drag back to a panel at the nose.
-- [A rear wing](https://sig-void.github.io/Roadbook-AI4CAE/workflow/) shows how the teams transfer loads and check support deflection.
+- [A rear wing](https://sig-void.github.io/Roadbook-AI4CAE/guide/#teams) shows how the teams transfer loads and check support deflection.
 
 ## Contribute
 

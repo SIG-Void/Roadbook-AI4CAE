@@ -1,32 +1,47 @@
-四套基准中的 13 道代表题、评分依据和 SIGVoid 独立评测的 230 份答卷。
+本页收录 15 套评测基准。下表选取其中 4 套的 13 道代表题，列出作者公布的结果或通过条件。SIGVoid 另用两款模型测试了 [105 道题](runs.md#questions)，其中 5 道来自 ATLAS，100 道来自 CADAgentBench。
 
-| 评测与时间 | 工程题 | 公开结果或通过条件 |
+| 评测与时间 | 代表题 | 作者公布的结果或通过条件 |
 | --- | --- | --- |
-| [ATLAS Mechanical Engineering](#atlas) · 2026.12.21 | [发射载荷](#atlas-meche-launch-structural-response)、[汽车风洞](#atlas-meche-wind-tunnel-cfd)、[喷嘴选位](#atlas-meche-slot-burner) | 汽车风洞题中，Gemini 4 Neon 三次作答的平均分为 **77.5%**。 |
+| [ATLAS Mechanical Engineering](#atlas) · 2026.12.21 | [发射载荷](#atlas-meche-launch-structural-response)、[汽车风洞](#atlas-meche-wind-tunnel-cfd)、[喷嘴选位](#atlas-meche-slot-burner) | 汽车风洞题中，Gemini 4 Neon 三次作答的均分为 **77.5%**。 |
 | [CADAgentBench](#cadagentbench) · 2026.12.03 | [后轮轴支架](#design-axle-carrier)、[飞机前轮叉](#design-nose-wheel-fork)、[太阳翼铰链](#lightweight-solar-wing-hinge) | 在 100 道结构设计题上，GPT-6.1 Sol 的可行率从公开工况的 **98%** 降至加入预留工况后的 **70%**。 |
 | [CFDLLMBench V2](#foambench) · 2026.10 | [双正方柱](#double-square-sa)、[超声速楔形](#wedge-sa)、[偏置圆柱](#cylinder-les) | Gemini 3.1 Pro 搭配 Foam-Agent 2.0 跑完 16 道高级题，**15 道通过**。 |
 | [Terminal-Bench Science](#constitutive) · 2026.08 首发 | [材料本构](#inelastic-constitutive-discovery)、[损伤定位](#guided-wave-localization)、[支架减重](#machined-bracket-lightweighting)、[钢筒弯曲](#steel-shell-bending) | 损伤定位题逐次检查 7 次检测结果，每次误差均须在 **20 mm** 以内。 |
 
-2026 年 12 月 26 至 27 日，SIGVoid 在 105 道题上运行了 GPT-6.2 Sol 和 GPT-6.3 Astra。[查看 230 份操作轨迹、答卷和评分](runs.md)。
+[查看 GPT-6.2 Sol 和 GPT-6.3 Astra 的逐轮成绩，下载答卷与轨迹](runs.md#questions)
 
-逐项复核评分　[发射载荷](#score-launch) · [前轮叉](#score-fork) · [双正方柱](#score-wake) · [支架减重](#score-bracket)
+<details class="run-trace" id="coverage">
+<summary>这 13 道题覆盖了哪些工程环节？</summary>
 
-<details class="run-trace" id="compare-models">
-<summary>ATLAS 三道仿真题的模型得分</summary>
-<p><a href="#atlas">发射载荷、汽车风洞和狭缝燃烧器内流</a>三道题均公布了三款模型的成绩。同一道题的三款模型共用一份评分表。每款模型的得分取其三次独立作答的平均值。</p>
-<p>以<a href="#atlas-meche-wind-tunnel-cfd">汽车风洞题</a>为例，OpenAI 的 GPT-6.3 Astra 得分为 64.6%，Anthropic 的 Claude Sonnet 5.5 为 76.1%，Google 的 Gemini 4 Neon 为 77.5%。<a href="#score-launch">发射载荷的失分分析</a>采用另一次作答，模型为 Claude Fable 5.2。</p>
-<p><a href="#cadagentbench">CADAgentBench</a> 报告满足全部指定条件的方案比例。<a href="#foambench">CFDLLMBench V2</a> 检查求解状态和流场误差。</p>
+| 工程任务与题目 | 评分器检查什么 | 用于实际设计时还要验证什么 |
+| --- | --- | --- |
+| 确定载荷并写报告 · [望远镜发射](#atlas-meche-launch-structural-response) | 是否计入重力，支脚反力是否正确，报告是否列出网格质量指标。 | 用网格文件复算这些指标，区分[网格超限和报告漏项](runs.md#launch)。 |
+| 比较流动方案 · [风洞抽吸](#atlas-meche-wind-tunnel-cfd)、[喷嘴选位](#atlas-meche-slot-burner) | 风洞开启和关闭抽吸时的动量损失和[两者之差](runs.md#wind)。喷嘴题还查测点速度和压降。 | 用实测数据核对改动带来的收益，比较收益与测量误差的大小。 |
+| 设计承载零件 · [后轮轴支架](#design-axle-carrier)、[前轮叉](#score-fork) | 在公开和预留载荷下检查零件。前轮叉的预留工况包括反向侧载。 | 用实际载荷随时间的变化，评估零件反复受力后的疲劳寿命。 |
+| 减轻零件重量 · [太阳翼铰链](#lightweight-solar-wing-hinge)、[作动器支架](#score-bracket) | 铰链减重后销孔位移是否达标。支架还要通过单个螺栓失效检查。 | 对试制件测量质量、孔位偏差和加载后的位移。 |
+| 搭建流体算例 · [双正方柱](#score-wake)、[楔形](#wedge-sa)、[偏置圆柱](#cylinder-les) | 求解器是否正常结束，接近指定时刻的流场与参考解相差多少。 | 以双正方柱为例，若要评估振动，还需比较柱子受力随时间的变化。 |
+| 预测材料与结构响应 · [材料本构](#inelastic-constitutive-discovery)、[钢筒弯曲](#steel-shell-bending) | 新加载方式下的应力曲线，以及钢筒卸载后换轴弯曲的承载力。 | 更换材料批次或钢筒制造工艺后，用新试件复核预测。 |
+| 检测损伤 · [复合材料板](#guided-wave-localization) | 7 次检测中，每次定位误差是否都在 20 mm 以内。 | 若要决定是否维修，还需测量损伤范围和剩余承载力。 |
+
+这 13 道题都只考了工程流程中的一部分。例如，[赛车尾翼设计](guide.md#wing-loads)需要把气流产生的载荷传给支架模型，再检查支架变形后的安装间隙。这组题里没有一道连续检查这两个环节。
 </details>
 
-[在本地给一道结构题评分](harbor.md)
+<details class="run-trace" id="compare-models">
+<summary>ATLAS 作者公布的三款模型成绩</summary>
+
+在[汽车风洞题](#atlas-meche-wind-tunnel-cfd)上，GPT-6.3 Astra 的三轮均分为 64.6%，Claude Sonnet 5.5 为 76.1%，Gemini 4 Neon 为 77.5%。[三道题的完整对照表](#atlas)列出了每款模型在同一评分表下的成绩。[发射载荷失分案例](#score-launch)来自 Claude Fable 5.2 的另一次作答。
+
+SIGVoid 在 ATLAS v1.0.0 上独立运行了这道风洞题。GPT-6.3 Astra 使用 `medium` 推理档位，三轮分别得 32.8%、42.1% 和 57.2%，均分为 **44.0%**。[查看三轮答卷和评分明细](runs.md#atlas-meche-wind-tunnel-cfd)
+</details>
+
+逐项复核评分　[发射载荷](#score-launch) · [前轮叉](#score-fork) · [双正方柱](#score-wake) · [支架减重](#score-bracket) · [在本地给结构题评分](harbor.md)
 
 <h2 id="atlas">ATLAS Mechanical Engineering · 工程仿真报告的评分标准</h2>
 
-本批还收录了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-stress)和[电机支架改型](runs.md#atlas-meche-motor-mount-redesign)。[比较三轮得分](runs.md#downloads)时，可展开每份答卷的评分明细。
+SIGVoid 还评测了[喷嘴热应力](runs.md#atlas-meche-heated-nozzle-thermal-stress)和[电机支架改型](runs.md#atlas-meche-motor-mount-redesign)。在[逐题成绩](runs.md#questions)中展开题目，可以比较三轮得分。
 
 在 Handshake 公布的望远镜发射载荷题中，Claude Fable 5.2 将 4 g 发射加速度当作全部载荷，漏计了重力，得到 2,211 N。题包评分表要求四个支脚的总竖向反力为 2,768.2 ± 10 N。[官方失分分析](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
-完整评测有 50 道题。Handshake 于 2026 年 12 月 21 日[公开了其中 10 道](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs)。下表选取 3 道仿真题。每个分数是同一模型在该题上独立运行 3 次的平均得分。点击[官方图 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/)中模型与工作类型交叉的单元格，可查看逐题数据。专家用时为估计值。
+完整评测有 50 道题。Handshake 于 2026 年 12 月 21 日[公开了其中 10 道](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs)。下表是 Handshake 公布的 3 道仿真题成绩。每项取同一模型在该题上独立作答 3 次的均分。点击[官方图 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/)中模型与工作类型交叉的单元格，可查看逐题数据。专家用时为估计值。
 
 | 题目与官方预览 | 专家用时 | GPT-6.3 Astra | Gemini 4 Neon | Claude Sonnet 5.5 |
 | --- | ---: | ---: | ---: | ---: |
@@ -58,7 +73,7 @@
 
 <h2 id="cadagentbench">CADAgentBench · 轻量化零件的载荷校核</h2>
 
-[查看 200 份结构设计答卷](runs.md#design-avionics-tray-mount) · [质量得分与诊断分如何改变排名](runs.md#hinge) · [77 份异常初评如何复核](runs.md#cad-review)
+[查看 200 份结构设计答卷](runs.md#questions) · [质量得分与诊断分如何改变排名](runs.md#hinge) · [77 份异常初评如何复核](runs.md#cad-review)
 
 [CADAgentBench 首版论文](https://arxiv.org/abs/2612.06015v1)于 2026 年 12 月 3 日提交。结构设计组有 100 道题，57 道从零件接口和载荷出发设计新件，43 道给现有零件减重。智能体提交 `/app/submission.py`，其中的 `build(PARAMS_DEFAULT)` 要返回一个封闭实体。[评分程序](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227)检查几何、接口、公开和预留工况。可行方案的[质量效率得分](https://github.com/cadagentbench/cadagentbench#evaluation--metrics)等于参考质量除以提交件质量。减重题用原设计的质量作参考。未通过检查得 0 分。
 
@@ -236,7 +251,7 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 每次查询提交一版机翼。评分程序检查马赫数 0.7853、0.8195 和 0.8530 下的计算结果。三个工况都通过，才取三个升阻比的几何平均值作为该机翼的得分。
 
-[论文表 5](https://arxiv.org/html/2611.28418v2#S6.T5)比较三种方法在第 4 次查询后的推荐结果，分别统计有效推荐占比和有效方案的平均得分。目标升力系数为 0.66 时，开放式搜索的 10 轮推荐全部有效，平均得分为 **27.83**。[论文与评分协议](https://arxiv.org/html/2611.28418v2) · [逐步回放](https://davidxia3.github.io/wingbench/) · [代码和记录](https://github.com/davidxia3/wingbench)
+[论文表 5](https://arxiv.org/html/2611.28418v2#S6.T5)比较三种方法在第 4 次查询后的推荐结果，分别统计有效推荐占比和有效方案的均分。目标升力系数为 0.66 时，开放式搜索的 10 轮推荐全部有效，均分为 **27.83**。[论文与评分协议](https://arxiv.org/html/2611.28418v2) · [逐步回放](https://davidxia3.github.io/wingbench/) · [代码和记录](https://github.com/davidxia3/wingbench)
 
 **A065 是其中一轮搜索。** 第 1 次查询得 **23.97**，第 3 次因网格生成失败而未得分。第 4 次查询后，推荐方案得 **25.34**。
 
@@ -267,4 +282,4 @@ print(sum(math.prod(map(int, b.split())) for b in blocks))  # 4200</code></pre>
 
 **RC7 的流体力学分项有 43 道题、43 个公开算例和 297 个预留算例。** 智能体为每道题提交一份程序。以二维稳态不可压缩流动为例，算例可以改变流体区域、黏度和边界条件，也可以要求输出指定位置的压力或某个区域的平均速度。
 
-评分器用加权归一化均方根误差检查各组数值。每道题取各算例的平均分。43 道题等权平均，满分 100。[论文表 4](https://arxiv.org/html/2611.21273v2#S4.T4)中，GPT-6.2 Astra（medium）得 **40.75**，DeepSeek V4.1 Flash（high）得 **26.15**，Qwen3.8-Flash（medium）得 **14.13**。这些分数仅对应流体力学分项。[RC7 题包和评分代码](https://github.com/AXeonV/CAE-Bench)
+评分器用加权归一化均方根误差检查各组数值。每道题取各算例的均分。43 道题等权平均，满分 100。[论文表 4](https://arxiv.org/html/2611.21273v2#S4.T4)中，GPT-6.2 Astra（medium）得 **40.75**，DeepSeek V4.1 Flash（high）得 **26.15**，Qwen3.8-Flash（medium）得 **14.13**。这些分数仅对应流体力学分项。[RC7 题包和评分代码](https://github.com/AXeonV/CAE-Bench)

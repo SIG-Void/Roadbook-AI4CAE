@@ -1,32 +1,47 @@
-Thirteen selected tasks, their evaluation criteria and 230 submissions from independent SIGVoid runs.
+This page covers 15 benchmarks. The table highlights 13 tasks from four benchmarks and shows the results or criteria their authors published. SIGVoid independently tested two models on [105 tasks](runs.md#questions), including five ATLAS tasks and 100 CADAgentBench tasks.
 
-| Benchmark and date | Tasks | Published result or requirement |
+| Benchmark and date | Selected tasks | Authors’ results or criteria |
 | --- | --- | --- |
 | [ATLAS Mechanical Engineering](#atlas) · Dec 21, 2026 | [Launch loads](#atlas-meche-launch-structural-response), [wind tunnel](#atlas-meche-wind-tunnel-cfd), [injectors](#atlas-meche-slot-burner) | Gemini 4 Neon averaged **77.5%** across three attempts at the wind tunnel task. |
 | [CADAgentBench](#cadagentbench) · Dec 3, 2026 | [Axle carrier](#design-axle-carrier), [nose wheel fork](#design-nose-wheel-fork), [solar array hinge](#lightweight-solar-wing-hinge) | Across 100 design tasks, GPT-6.1 Sol achieved **98%** feasibility on visible loads and **70%** with held-out loads included. |
 | [CFDLLMBench V2](#foambench) · Oct 2026 | [Square posts](#double-square-sa), [supersonic wedge](#wedge-sa), [offset cylinder](#cylinder-les) | Gemini 3.1 Pro with Foam-Agent 2.0 ran all 16 advanced cases. **15 passed**. |
 | [Terminal-Bench Science](#constitutive) · Aug 2026 debut | [Materials](#inelastic-constitutive-discovery), [damage](#guided-wave-localization), [brackets](#machined-bracket-lightweighting), [bending](#steel-shell-bending) | Each of seven damage localization errors must be at most **20 mm**. |
 
-On December 26–27, 2026, SIGVoid ran GPT-6.2 Sol and GPT-6.3 Astra on 105 tasks. [Inspect 230 traces, submissions and scores](runs.md).
+[Compare GPT-6.2 Sol and GPT-6.3 Astra by round and download submissions with tool traces](runs.md#questions)
 
-Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) · [Square cylinders](#score-wake) · [Bracket](#score-bracket)
+<details class="run-trace" id="coverage">
+<summary>Which engineering tasks do these 13 examples cover?</summary>
 
-<details class="run-trace" id="compare-models">
-<summary>Model scores on three ATLAS simulation tasks</summary>
-<p>ATLAS reports results for three models on the <a href="#atlas">launch load, wind tunnel and slot burner tasks</a>. Each task uses one rubric across models. Each score averages three independent attempts.</p>
-<p>On the <a href="#atlas-meche-wind-tunnel-cfd">wind tunnel task</a>, OpenAI’s GPT-6.3 Astra scored 64.6%, Anthropic’s Claude Sonnet 5.5 scored 76.1% and Google’s Gemini 4 Neon scored 77.5%. The <a href="#score-launch">launch load error analysis</a> examines a separate attempt by Claude Fable 5.2.</p>
-<p><a href="#cadagentbench">CADAgentBench</a> reports the proportion of designs that pass all required checks. <a href="#foambench">CFDLLMBench V2</a> checks solver completion and field error.</p>
+| Task and examples | What the grader checks | Further checks for a real design |
+| --- | --- | --- |
+| Specify loads and report results · [Telescope launch](#atlas-meche-launch-structural-response) | Gravity, support reactions and mesh quality statistics in the report. | Recalculate the statistics from the mesh. Check whether the [mesh failed or the report omitted evidence](runs.md#launch). |
+| Compare flow conditions · [Wind tunnel](#atlas-meche-wind-tunnel-cfd), [injectors](#atlas-meche-slot-burner) | Momentum loss with and without suction and [the difference](runs.md#wind). The injector task checks velocity at selected points and pressure loss. | Measure the improvement and compare it with measurement uncertainty. |
+| Design load-bearing parts · [Axle carrier](#design-axle-carrier), [nose wheel fork](#score-fork) | Performance under visible and held-out loads. The fork tests include a reversed side load. | Estimate fatigue life under repeated loading from measured load histories. |
+| Reduce mass · [Solar array hinge](#lightweight-solar-wing-hinge), [actuator brackets](#score-bracket) | Pin hole displacement after reducing hinge mass. The brackets must also withstand the loss of any one mounting bolt. | Measure prototype mass, hole position errors and deflection under load. |
+| Set up flow simulations · [Square cylinders](#score-wake), [wedge](#wedge-sa), [offset cylinder](#cylinder-les) | Solver completion and field error near the reference end time. | To assess vibration of the square cylinders, compare forces over time. |
+| Predict material and structural response · [Material models](#inelastic-constitutive-discovery), [shell bending](#steel-shell-bending) | Stress curves for new loading histories. Shell capacity after unloading and bending about a different axis. | Test new specimens after a change in material batch or shell manufacturing process. |
+| Locate damage · [Composite plate](#guided-wave-localization) | An error of at most 20 mm in each of seven tests. | Assess damage extent and remaining strength before deciding on repairs. |
+
+Each task tests part of an engineering workflow. For a [race car wing](guide.md#wing-loads), engineers transfer aerodynamic loads to the support model and check clearance after the support deflects. None of these 13 tasks tests both steps together.
 </details>
 
-[Score a structural task locally](harbor.md)
+<details class="run-trace" id="compare-models">
+<summary>Scores for three models published by the ATLAS authors</summary>
+
+On the [wind tunnel task](#atlas-meche-wind-tunnel-cfd), GPT-6.3 Astra averaged 64.6% across three runs. Claude Sonnet 5.5 averaged 76.1% and Gemini 4 Neon averaged 77.5%. The [three-task comparison](#atlas) uses the same rubric across models for each task. The [launch load error analysis](#score-launch) examines a separate attempt by Claude Fable 5.2.
+
+SIGVoid independently tested GPT-6.3 Astra on the wind tunnel task from ATLAS v1.0.0. At `medium` reasoning effort, the model scored 32.8%, 42.1% and 57.2%, for a mean of **44.0%**. [View the three submissions and grading details](runs.md#atlas-meche-wind-tunnel-cfd)
+</details>
+
+Inspect the scores　[Launch loads](#score-launch) · [Nose fork](#score-fork) · [Square cylinders](#score-wake) · [Bracket](#score-bracket) · [Score a structural task locally](harbor.md)
 
 <h2 id="atlas">ATLAS Mechanical Engineering · Scoring engineering reports</h2>
 
-The independent runs also cover [thermal stress in a nozzle](runs.md#atlas-meche-heated-nozzle-thermal-stress) and [a motor mount redesign](runs.md#atlas-meche-motor-mount-redesign). [Compare all three rounds](runs.md#downloads) and inspect the rubric for each answer.
+SIGVoid also tested [thermal stress in a nozzle](runs.md#atlas-meche-heated-nozzle-thermal-stress) and [a motor mount redesign](runs.md#atlas-meche-motor-mount-redesign). [Compare all three rounds](runs.md#questions) and inspect the rubric for each answer.
 
 In one published response to the telescope launch task, Claude Fable 5.2 treated the 4 g launch acceleration as the entire load. It omitted gravity and reported 2,211 N. The rubric specifies a total vertical reaction at the four supports of 2,768.2 ± 10 N. [Official error analysis](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/#h_gd-21)
 
-The full benchmark contains 50 tasks. Handshake [released ten tasks](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs) on December 21, 2026. Each score below averages three runs by one model on one task. Select a model and workflow cell in [Figure 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/) to see individual task scores. Expert times are estimates.
+The full benchmark contains 50 tasks. Handshake [released ten tasks](https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs) on December 21, 2026. Handshake published the scores below. Each score averages three runs by one model on one task. Select a model and workflow cell in [Figure 3](https://joinhandshake.com/research/ai/atlas-mechanical-engineering/) to see individual task scores. Expert times are estimates.
 
 | Task and official preview | Expert time | GPT-6.3 Astra | Gemini 4 Neon | Claude Sonnet 5.5 |
 | --- | ---: | ---: | ---: | ---: |
@@ -66,7 +81,7 @@ The [official instructions](https://github.com/Handshake-AI-Research/ATLAS-Mecha
 
 <h2 id="cadagentbench">CADAgentBench · Load checks for lightweight parts</h2>
 
-[200 design submissions](runs.md#design-avionics-tray-mount) · [A ranking reversal](runs.md#hinge) · [77 reviewed runs](runs.md#cad-review)
+[200 design submissions](runs.md#questions) · [A ranking reversal](runs.md#hinge) · [77 reviewed runs](runs.md#cad-review)
 
 The authors submitted the [first CADAgentBench paper](https://arxiv.org/abs/2612.06015v1) on December 3, 2026. The design track has 57 new designs and 43 weight reduction tasks. Agents submit `/app/submission.py`. Its `build(PARAMS_DEFAULT)` function must return one watertight solid. The [scoring system](https://github.com/cadagentbench/cadagentbench/blob/main/cadagentbench/guardrail.py#L204-L227) checks geometry, interfaces, visible loads and held-out loads. Feasible designs earn a [mass efficiency score](https://github.com/cadagentbench/cadagentbench#evaluation--metrics) equal to the reference mass divided by the submitted mass. Weight reduction tasks use the original mass as the reference. Failed submissions score zero.
 

@@ -27,4 +27,4 @@ A crash box behind the bumper folds on impact. Mazda wanted to absorb more energ
 
 OpenAI reported that the revised design weighed less and absorbed nearly twice as much energy in simulation at the same peak force. An independent study provides [aluminum tube data](crush.md) for calculating peak force from contact impulse.
 
-[Rank 904 rims by local and total drag](rims.md) · [Design screening at IM Motors](cases.md#im) · [Vehicle drag research](papers.md#unidrag)
+[Rank 904 rims by local and total drag](screen.md#rims) · [Design screening at IM Motors](cases.md#im) · [Vehicle drag research](papers.md#unidrag)

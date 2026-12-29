@@ -1,82 +1,31 @@
-[Geely](cases.md#geely) used neural networks to select panel thicknesses. [COMAC](cases.md#comac) tested a fuselage panel in compression.<br><span class="quick-examples">[Simulation files](guide.md) · [Drag screening](screen.md) · [Frame impact](workflow.md#impact) · [Airfoil flow](wing.md#airfoil) · [Wing box stress](wing.md#wingbox) · [Prediction errors](training.md#comparison)</span>
+<h2 id="downloads">Model results and downloads</h2>
 
-<h2 id="downloads"><a href="runs.md">230 model submissions and tool traces</a></h2>
+<div data-release></div>
 
-Should the [telescope supports](runs.md#launch) carry four or five times its weight during launch? How did an [avionics bracket](runs.md#tray) gain 0.3 g and pass machining checks? Browse by task, model and round to inspect steps, download answers and verify scores.
+<h2 id="research">Selected AI × CAE papers</h2>
 
-[ATLAS · 5 simulations](runs.md#atlas-meche-launch-structural-response)　[CADAgentBench · 100 designs](runs.md#design-avionics-tray-mount)
+**Structural mechanics**
 
-<details class="run-trace"><summary>Engineering examples and scripts (7 ZIPs)</summary>
-<div class="trace-downloads">
-<section>
-<h3><a href="crush.md">Structures · Crash box</a></h3>
-<ul>
-<li><a href="../../assets/harbor/crash-peak.zip" download>Time histories, code and Harbor verifier ↓</a></li>
-<li><a href="../../assets/examples/tubes.zip" download>48 cases, training script and results ↓</a></li>
-</ul>
-</section>
-<section>
-<h3><a href="wing.md">Aerodynamics · Aircraft and race cars</a></h3>
-<ul>
-<li><a href="../../assets/examples/wingbench.zip" download>WingBench A065 queries and scores ↓</a></li>
-<li><a href="../../assets/examples/chn-t1.zip" download>CHN-T1 measurements and script ↓</a></li>
-<li><a href="../../assets/examples/racing.zip" download>Race car data, code and results ↓</a></li>
-</ul>
-</section>
-<section>
-<h3><a href="guide.md#node">Structures · Bar in tension</a></h3>
-<ul><li><a href="../../assets/examples/bar.zip" download>Model, results and mesh export script ↓</a></li></ul>
-</section>
-<section>
-<h3><a href="screen.md#budget">Aerodynamics · Drag screening</a></h3>
-<ul><li><a href="../../assets/examples/drag-screen.zip" download>DrivAerML tables, training code and predictions ↓</a></li></ul>
-</section>
-</div>
-</details>
+- [Geely body optimization](papers.md#pick-geely)　The lighter body saved 7.5 kg. At two side-impact locations, simulated intrusion changed in the opposite direction from the prediction. Compare the baseline, prediction and verification values.
+- [CrashDefNet](papers.md#pick-crashdefnet)　Training on consecutive frames smoothed the predicted force curve. Frame-by-frame geometry revealed more penetration into the rigid pole.
+- [PFEM](papers.md#pick-pfem)　A neural network supplied the initial displacement for a finite element solver. Across 150 hyperelastic cases, the mean iteration count fell from 8.38 to 1.55 at the specified accuracy.
 
-## Selected AI × CAE benchmarks
+**Fluid mechanics and aerodynamics**
 
-In [ATLAS Mechanical Engineering](benchmarks.md#score-launch), Handshake reported that Claude Fable 5.2 omitted gravity and missed the reaction target by 557.2 N. [CADAgentBench](benchmarks.md#score-fork) checks the same nose fork after reversing the side load and swapping vertical loads between the axle holes.
+- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html)　The model predicts cumulative drag along the vehicle, surface pressure and the surrounding flow. These fields help locate the source of excess drag.
+- [CarBench](papers.md#pick-carbench)　The authors compared two models on the same 1,154 car shapes. AB-UPT had lower relative surface pressure error on 88.6% of them.
+- [NASA CRM](papers.md#pick-crm)　Researchers aligned wind tunnel measurements with a wing mesh before correcting surface pressure predictions. They measured the accuracy gain from each step.
+- [WingBench](papers.md#pick-wingbench)　The agent has a limited budget for wing simulations. Updating candidates with simulation feedback increased successful searches from four to ten in ten trials.
 
-[CFDLLMBench V2](benchmarks.md#score-wake) compares two simulations of flow past a pair of square cylinders. The 2025 solution used all 5,000 cells but omitted both cylinders. The V2 example captured both cylinders and their wakes with 2,475 cells.
+[Ten papers with experimental results](papers.md#reading) · [All papers](papers.md)
 
-In [Terminal-Bench Science](benchmarks.md#score-bracket), all four brackets passed the strength checks. Two exceeded their mass limits, so the submission scored zero.
+<h2 id="quick-links">Site directory</h2>
 
-[Explore 13 engineering tasks and their scoring rules →](benchmarks.md)
-
-## Selected AI × CAE papers
-
-- [Vehicle body lightweighting](https://doi.org/10.3969/j.issn.1674-8484.2025.01.003) (2025). Geely used a neural network to select panel thicknesses. The new body weighed 7.5 kg less. In the frontal crash simulation, maximum firewall intrusion at the brake pedal fell by 1.9 mm. Peak acceleration at the base of the B-pillar rose by 2.0 g. [Prediction and verification](cases.md#geely)
-- [CrashDefNet](https://arxiv.org/html/2612.18233v1#S5.T5) (December 2026 preprint) predicts 50 steps of a bumper beam impact. Across 14 tests, the root mean square error in node position reached 18.6 mm at step 50. [Check peak force against the replay](benchmarks.md#crashdefnet)
-- [UniDrag](https://proceedings.mlr.press/v306/liu26cn.html) (ICML 2026) predicts cumulative drag along the car, surface pressure and the surrounding flow. A separate study, [DrivAerRim](rims.md), compares wheel-region and total drag for 904 rim designs on the same station wagon.
-- [WingBench](https://arxiv.org/abs/2611.28418) (2026) limits how many flow simulations an agent can request. Each wing needs a lift-to-drag ratio at three Mach numbers. [Scoring](benchmarks.md#wingbench)
-
-[Browse all papers →](papers.md)
-
-## Where to start
-
-| Engineering task | Method | Example or tool |
-| --- | --- | --- |
-| Check nodal displacement | [Inputs, meshes and fields](guide.md#mesh) | [One node in four files](guide.md#node) |
-| Screen car shapes | [Drag prediction errors](screen.md#error) | [Compare two shortlists](screen.md#budget) |
-| Calculate wing loads and support deflection | [CAE workflow](workflow.md) | [Compare the aerodynamic balance of two cars](race.md) |
-| Review an agent’s simulation | [Three checks for OpenFOAM](benchmarks.md#extfoambench) | [Review solver settings and results](design-review.md) |
-| Select training data for a surrogate | [Datasets](data.md) and [weights](models.md) | [Train a tube model on a CPU](training.md) |
-| Test structural analysis skills | [Finite element tasks](benchmarks.md#cadworld) | [Score a peak force calculation in Harbor](harbor.md) |
-| Connect AI to simulation software | [Agents and plugins](agents.md) | [Match software to files](tools.md) |
-
-## Reading paths
-
-<h3 id="where-should-the-body-shape-change">Front panel changes and vehicle drag</h3>
-
-[IM Motors and its partners](cases.md#im) use predicted flow fields to locate drag sources before running full vehicle simulations. [Mazda and OpenAI](mazda.md) reduced local total pressure loss at the nose by 12.8%. Added rear drag exceeded the saving at the front.
-
-<h3 id="how-do-you-validate-a-structural-prediction">Panel buckling and failure</h3>
-
-In [COMAC’s compression test](cases.md#comac), gauge B-8 recorded the first slope change at 1,264 kN. This marks the onset of local buckling and provides the reference load for buckling predictions. The panel failed later at 1,492 kN. [Check the test conditions and measurements](data-procurement.md)
-
-## Engineering blog
-
-[Crash forces](crush.md) · [Wheel drag](rims.md) · [Aerodynamic balance](race.md) · [Wing tests](wing.md) · [Mazda and OpenAI](mazda.md) · [All engineering notes →](blog.md)
-
-[Contribute and collaborate →](about.md)
+| Topic | Quick links |
+| --- | --- |
+| Simulation | [Workflow](guide.md) · [Input and output files](guide.md#node) · [Training samples](guide.md#handoff) |
+| Research | [Papers](papers.md) · [Benchmarks and sample tasks](benchmarks.md) · [Tasks and scores](runs.md#questions) · [Scoring examples](runs.md#analysis) |
+| Data and models | [Compare datasets](data.md#compare) · [Select samples](data-procurement.md) · [Model weights](models.md) · [Agents and plugins](agents.md) |
+| Experiments | [Training](training.md) · [Drag prediction](screen.md) · [Run Harbor](harbor.md) |
+| Applications | [Industry in China](cases.md) · [Engineering blog](blog.md) · [Mazda and OpenAI](mazda.md) |
+| Community | [Join on WeChat](about.md#wechat-group) · [Contribute](about.md#collaborate) |

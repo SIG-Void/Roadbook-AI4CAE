@@ -54,4 +54,4 @@ The chart shows the model with both inputs. The first column lists wall thicknes
 
 <div data-figure="predictions"></div>
 
-[Compare errors outside the training range](limits.md) · [Recover two peaks from impulse records](crush.md) · [Count cases in the 54 records](data-procurement.md#how-many-independent-cases-are-there)
+[Compare errors outside the training range](crush.md#limits) · [Recover two peaks from impulse records](crush.md) · [Count cases in the 54 records](data-procurement.md#how-many-independent-cases-are-there)

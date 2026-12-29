@@ -3,29 +3,41 @@
 <details class="run-hash"><summary>SHA-256</summary><code>{{ item.sha }}</code><span>{{ "{:,}".format(item.size) }} {{ t("字节","bytes") }}</span></details>
 {% endmacro %}
 <div class="run-browser">
-  <div class="run-pickers" hidden>
-    <label>{{ t("评测与任务","Benchmark and track") }}
-      <select id="run-group">
-        <option value="atlas">ATLAS · {{ t("结构与流体","Structures & fluids") }} (5)</option>
-        <option value="design">CADAgentBench · {{ t("新件设计","Design") }} (57)</option>
-        <option value="lightweight">CADAgentBench · {{ t("轻量化","Lightweighting") }} (43)</option>
-      </select>
-    </label>
-    <label>{{ t("题目","Task") }}<select id="run-task"></select></label>
+  <div class="task-tools" hidden>
+    <select id="run-group" aria-label="{{ t('筛选题型','Filter by task type') }}">
+      <option value="all">{{ t("全部题型","All task types") }} (105)</option>
+      <option value="atlas">ATLAS (5)</option>
+      <option value="structure">{{ t("结构分析","Structural analysis") }} (3)</option>
+      <option value="fluids">{{ t("流体分析","Flow analysis") }} (2)</option>
+      <option value="cad">CADAgentBench (100)</option>
+      <option value="design">{{ t("新件设计","Design") }} (57)</option>
+      <option value="lightweight">{{ t("轻量化","Lightweighting") }} (43)</option>
+    </select>
+    <input id="run-query" type="search" placeholder="{{ t('搜索题目、题号或考点','Search tasks, IDs or requirements') }}" aria-label="{{ t('搜索题目、题号或考点','Search tasks, IDs or requirements') }}">
   </div>
-  <div class="run-examples">{{ t("典型案例","Examples") }}　<a href="#atlas-meche-launch-structural-response">{{ t("发射载荷","Launch") }}</a> · <a href="#atlas-meche-wind-tunnel-cfd">{{ t("汽车风洞","Wind tunnel") }}</a> · <a href="#design-avionics-tray-mount">{{ t("航电托架","Avionics mount") }}</a> · <a href="#lightweight-gripper-flange">{{ t("夹爪法兰","Gripper flange") }}</a></div>
+  <div class="task-columns"><span class="task-count" role="status">{{ t('105 道题','105 tasks') }}</span><span>GPT-6.2 Sol</span><span>GPT-6.3 Astra</span></div>
+  {% set types = {'structure':t("结构分析","Structural analysis"), 'fluids':t("流体分析","Flow analysis"),'design':t("新件设计","New design"), 'lightweight':t("轻量化","Lightweighting")} %}
   {% set cases = {'atlas-meche-launch-structural-response':'launch', 'atlas-meche-wind-tunnel-cfd':'wind','atlas-meche-motor-mount-redesign':'mount','design-avionics-tray-mount':'tray','lightweight-solar-wing-hinge':'hinge','lightweight-gripper-flange':'flange','design-glider-tow-hitch-mount':'cad-review','design-wing-pod-instrument-bracket':'cad-review'} %}
   {% for id,task in tasks.items() %}
   {% set atlas = id.startswith('atlas-') %}
-  <section class="run-task" data-group="{{ 'atlas' if atlas else task.group }}" id="{{ id }}" data-title="{{ task[lang] }}">
-    <div class="run-caption"><strong>{{ task[lang] }}</strong>{% if id in cases %}<a href="#{{ cases[id] }}">{{ t("看失分与复算","Read analysis") }} ↓</a>{% endif %}</div>
+  <details class="run-task" data-group="{{ task.group }}" id="{{ id }}" data-title="{{ task.zh }} {{ task.en }}">
+    <summary class="task-columns">
+      <span class="task-name"><b>{{ task[lang] }}</b><small>{{ "ATLAS" if atlas else "CADAgentBench" }} · {{ types[task.group] }}</small></span>
+      {% for r in task.results %}<span>{{ "{:.1%}".format(r.score) if atlas else "{:.4f}".format(r.score) }}{% if not atlas %}<small>{{ t("通过","Pass") if r.passed else t("未通过","Fail") }}{{ t(" · 复算"," · Recheck") if r.recalc else "" }}</small>{% endif %}</span>{% endfor %}
+    </summary>
+    <div class="task-content">
+    <p class="task-aim">{{ task['aim_' ~ lang] }}</p>
+    <details class="prompt"><summary>{{ t("阅读原题","Read original task") }} · instruction.md</summary>
+      <pre tabindex="0">{{ task.instruction }}</pre>
+    </details>
+    <div class="prompt-links"><a href="{{ base }}/{{ id }}/instruction.md" download="{{ id }}.md">{{ t("下载题面","Download task") }} ↓</a><a href="{{ task.source }}" rel="noopener" target="_blank">{{ t("原题与工程附件","Source and input files") }} ↗</a>{% if id in cases %}<a href="#{{ cases[id] }}">{{ t("案例分析","Case study") }} ↓</a>{% endif %}</div>
     <div class="run-id"><span>{{ id }}</span><br>{% if atlas %}ATLAS v1.0.0 · Harbor 0.28.0 · <span>{{ t("评分模型","Grader") }} GPT-5.6 Sol</span>{% else %}CADAgentBench 7e0cc7f · Harbor 0.22.0 · <span>{{ t("计分代码","Scoring code") }} 8a327bf</span>{% endif %}</div>
-    <div class="run-legend">{{ t("模型与推理档位","Model & effort") }}<span>{{ t("得分","Score") }}</span><span>{{ t("在线查看","Inspect") }}</span><span>ZIP</span></div>
+    <div class="run-legend">{{ t("模型与推理档位","Model & effort") }}<span>{{ t("得分","Score") }}</span><span>{{ t("查看轨迹","Inspect") }}</span><span>ZIP</span></div>
     {% for r in task.runs %}
     <div class="run-entry">
       <div class="run-line">
         <div class="run-label"><span>{{ t("第 " ~ r.attempt ~ " 轮","R" ~ r.attempt) }}</span><b>{{ r.model }}</b><small>{{ r.date }} · {{ r.effort }}{% if r.retry %} · {{ t("重试","Retry") }} {{ r.retry }}{% endif %}</small></div>
-        <div class="run-score"><b>{{ r.score }}</b><small>{% if atlas %}{{ r.points }}{% else %}{{ t("复算","Recheck") if r.recalc else t("初评","Original") }} · {{ t("通过","Pass") if r.passed else t("未过","Fail") }}{% endif %}</small></div>
+        <div class="run-score"><b>{{ "{:.1%}".format(r.score) if atlas else "{:.4f}".format(r.score) }}</b><small>{% if atlas %}{{ r.points }}{% else %}{{ t("复算","Recheck") if r.recalc else t("初评","Original") }} · {{ t("通过","Pass") if r.passed else t("未过","Fail") }}{% endif %}</small></div>
         <button type="button" class="trace-toggle" data-preview="{{ base }}/{{ r.preview }}" aria-expanded="false" aria-label="{{ r.model }} R{{ r.attempt }} · {{ t('查看步骤和评分','View steps and scores') }}" hidden>{{ r.count }} {{ t("步","steps") }} <span>＋</span></button>
         <div class="run-download"><a href="{{ base }}/{{ r.file }}" download aria-label="{{ t('下载','Download') }} {{ id }} · {{ r.model }} R{{ r.attempt }}">{{ r.display }} ↓</a>{{ digest(r) }}</div>
       </div>
@@ -33,16 +45,15 @@
     {% endfor %}
     <p class="run-note">
     {% if atlas %}{{ t("每份含 PDF 报告、操作轨迹和逐项评分。","Each ZIP contains the PDF report, tool trace and rubric scores.") }}{% if 'motor-mount' in id %}{{ t("另附 STEP 装配体。"," Includes the STEP assembly.") }}{% elif 'launch-' in id %}{{ t("Astra 三轮均附有限元输入，第 2 轮另有网格统计复核脚本。"," All three Astra rounds include solver inputs. Round 2 also includes a mesh check.") }}{% elif 'wind-tunnel' in id or 'slot-burner' in id %}{{ t("部分附有速度表或求解设置。"," Some include velocity data or solver settings.") }}{% endif %}
-    {% else %}{{ t("每份含 submission.py、操作轨迹、工况检查和计分复核脚本。表中列出通过约束检查后的质量得分，未通过为零。","Each ZIP contains submission.py, tool steps, test data and a scoring script. The table shows the mass score after constraint checks. Failed designs score zero.") }}
+    {% else %}{{ t("每份含建模代码 submission.py、操作轨迹、工况检查和计分脚本。","Each ZIP contains submission.py, tool steps, test data and a scoring script. The table shows the mass score after constraint checks. Failed designs score zero.") }}
     {% endif %}
-    <a href="#verify">{{ t("校验方法","Verify files") }}</a></p>
-  </section>
+    <a href="#verify">{{ t("解压与复算","Verify files") }}</a></p>
+    </div>
+  </details>
   {% endfor %}
-  <div class="batch-title"><strong>{{ t("批量下载","Batch downloads") }}</strong><a href="{{ base }}/SHA256SUMS.txt" download>{{ t("全部校验值","All checksums") }} ↓</a></div>
-  {% for item in groups %}
-  <div class="run-batch">
-    <a href="{{ base }}/{{ item.file }}" download>{{ item.name }} · {{ item.count }} {{ t("份答卷","runs") }} ↓</a>
-    <span>{{ item.display }}</span>{{ digest(item) }}
+  <div class="task-pages" hidden>
+    <button type="button" data-prev>{{ t("← 上一页","← Previous") }}</button>
+    <button type="button" data-all>{{ t("展开全部题目","Show all tasks") }}</button>
+    <button type="button" data-next>{{ t("下一页 →","Next →") }}</button>
   </div>
-  {% endfor %}
 </div>

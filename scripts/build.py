@@ -54,37 +54,62 @@ class Page:
 
 
 DATASETS = ("数据集", "Datasets")
+STUDIES = ("工程专题", "Engineering studies")
+# Preserve the URLs and fragments of pages that now share a chapter.
+MOVED = {
+    "workflow": ("workflow", "guide", ""),
+    "tools": ("design/tools", "guide", "tools"),
+    "design-review": ("design/review", "guide", "review"),
+    "race": ("blog/aero-balance", "guide", "race"),
+    "limits": ("blog/extrapolation", "crush", "limits"),
+    "rims": ("blog/rim-drag", "screen", "rims"),
+}
+# External links can still contain the original, automatically generated headings.
+FORMER_HEADINGS = {
+    "home": {
+        "downloads": "ai-cae-评测精选 selected-ai-cae-benchmarks",
+        "research": "ai-cae-论文精选 selected-ai-cae-papers",
+        "quick-links": "on-this-page 从哪里开始 where-to-start 阅读路线 reading-paths 工程博客 engineering-blog "
+                       "怎样验证一个结构预测 how-do-you-validate-a-structural-prediction 车身外形改在哪里 where-should-the-body-shape-change "
+                       "汽车气动-风阻筛选 aerodynamics-drag-screening 汽车结构-吸能盒压溃 structures-crash-box "
+                       "空气动力学-机翼与赛车 aerodynamics-aircraft-and-race-cars 结构力学-铝杆拉伸 structures-bar-in-tension",
+    },
+    "about": {"wechat-group": "联系方式 contact", "collaborate": "补充一份资料 suggest-a-resource"},
+    "blog": {"structures": "汽车结构", "fluids": "汽车与飞机气动 vehicle-and-aircraft-aerodynamics"},
+    "runs": {"questions": "run-task"},
+    "models": {
+        "wings": "二维翼型与三维机翼 airfoil-sections-and-3d-wings",
+        "vehicle": "汽车外气动的预测模型 models-for-vehicle-aerodynamics",
+        "impact": "碰撞预测的预训练权重 pretrained-weights-for-crash-simulation",
+        "availability": "结构求解代码与模型预览 structural-analysis-code-and-model-previews",
+        "openai-astra": "通用模型怎样使用仿真软件 how-do-general-purpose-models-use-simulation-software",
+    },
+}
 PAGES = [
     Page("home", "", "Overview", "Roadbook AI4CAE", "Roadbook AI4CAE"),
-    Page("guide", "guide", "Overview", "铝杆拉伸的输入与结果", "Simulation files for a bar in tension", "仿真文件入门", "Simulation files"),
+    Page("guide", "guide", "Overview", "CAE 仿真流程与工程文件", "CAE workflows and simulation files", "仿真流程与文件", "Workflow and files"),
     Page("papers", "research/papers", "AI Model", "论文精选", "Selected papers"),
     Page("benchmarks", "research/benchmarks", "AI Model", "评测基准", "Benchmarks"),
-    Page("runs", "research/benchmarks/runs", "AI Model", "模型操作轨迹与答卷", "Model traces and submissions", "轨迹与答卷", "Traces and submissions"),
+    Page("runs", "research/benchmarks/runs", "AI Model", "模型评测结果与下载", "Model results and downloads", "评测结果与下载", "Results and downloads"),
     Page("data", "research/datasets", "AI Model", "开源与公开数据集", "Open and public datasets", subsection=DATASETS),
-    Page("data-procurement", "research/datasets/procurement", "AI Model", "怎样判断仿真数据的质量？", "How to check simulation data", "仿真数据质量", "Simulation data quality", subsection=DATASETS),
-    Page("models", "research/models", "AI Model", "模型与权重", "Models and weights"),
+    Page("data-procurement", "research/datasets/procurement", "AI Model", "仿真样本筛选与数据集划分", "Selecting samples and splitting datasets", "样本筛选与划分", "Sample selection and splits", subsection=DATASETS),
+    Page("models", "research/models", "AI Model", "仿真模型与权重下载", "Simulation models and weights", "模型权重下载", "Model weights"),
     Page("agents", "research/agents", "AI Model", "仿真智能体与插件", "Simulation agents and plugins"),
     Page("training", "research/training", "AI Model", "训练与复现", "Training and reproduction"),
     Page("harbor", "research/harbor-examples", "AI Model", "Harbor 环境示例", "Harbor environment example"),
-    Page("workflow", "workflow", "CAE", "CAE 仿真流程", "CAE workflow"),
-    Page("tools", "design/tools", "CAE", "工具与环境", "Tools and environments"),
-    Page("design-review", "design/review", "CAE", "怎样复核一次仿真改版？", "How to review a design change", "仿真审查与交付", "Review and handoff"),
     Page("cases", "design/cases", "CAE", "中国汽车与航空航天工业案例", "Automotive and aerospace engineering in China", "中国工业案例", "Industry in China"),
     Page("blog", "blog", "Field Notes", "工程博客", "Engineering blog"),
-    Page("crush", "blog/crash-box", "Field Notes", "吸能盒加厚半毫米，压溃力会增加多少？", "What does half a millimeter add to the crush force?", "读吸能盒压溃曲线", "Read a crush curve"),
-    Page("race", "blog/aero-balance", "Field Notes", "升阻比几乎一样，前轴分到多少下压力？", "Similar lift-to-drag ratios. What share of downforce reaches the front axle?", "计算赛车气动平衡", "Check aerodynamic balance"),
-    Page("wing", "blog/wing", "Field Notes", "从二维翼型到三维机翼，还要算什么？", "What changes when an airfoil becomes a wing?", "从翼型到机翼", "From airfoil to wing"),
-    Page("mazda", "blog/mazda-openai", "Field Notes", "车头气流改善了，整车阻力为什么反而增加？", "Why did better flow at the nose increase total drag?", "马自达与 OpenAI", "Mazda and OpenAI"),
-    Page("screen", "blog/drag-screening", "Field Notes", "按预测风阻筛选车身方案", "Screening car designs by drag", "风阻预测与筛选", "Screen cars by drag"),
-    Page("rims", "blog/rim-drag", "Field Notes", "车轮区域阻力最低的轮辋，整车阻力也最低吗？", "Does the rim with the lowest wheel drag also minimize vehicle drag?", "轮辋与整车风阻", "Rims and vehicle drag"),
-    Page("limits", "blog/extrapolation", "Field Notes", "只用薄壁管训练，能预测更厚的管子吗？", "Can a model trained on thin tubes predict thicker ones?", "测试新工况", "Test new conditions"),
-    Page("about", "about", "Community", "贡献与合作", "Contribute and collaborate"),
+    Page("crush", "blog/crash-box", "Field Notes", "吸能盒压溃力的计算与预测", "Calculating and predicting crush forces", "碰撞与结构预测", "Crash simulation", subsection=STUDIES),
+    Page("wing", "blog/wing", "Field Notes", "从翼型气动到机翼结构", "From airfoil flow to wing structure", "机翼气动与结构", "Wing aerodynamics", subsection=STUDIES),
+    Page("mazda", "blog/mazda-openai", "Field Notes", "马自达与 OpenAI 的碰撞和气动仿真", "Crash and aerodynamic simulations at Mazda with OpenAI", "马自达与 OpenAI", "Mazda and OpenAI", subsection=STUDIES),
+    Page("screen", "blog/drag-screening", "Field Notes", "车身与轮辋的风阻预测和筛选", "Screening car bodies and wheel rims for drag", "整车气动与减阻", "Vehicle drag", subsection=STUDIES),
+    Page("about", "about", "Community", "加入交流群与贡献资料", "Join the group and contribute", "交流与贡献", "Join and contribute"),
 ]
 BY_KEY = {page.key: page for page in PAGES}
-CATALOG = {"papers", "benchmarks", "data", "models", "agents", "tools"}
+CATALOG = {"papers", "benchmarks", "data", "models", "agents"}
 DESCRIPTIONS = {
     "home": ("面向中国汽车与航空航天工业的结构力学与流体力学仿真。查找 AI 论文、评测、数据和可复算的工程案例。", "AI for structural mechanics and fluid dynamics in automotive and aerospace engineering. Explore research, benchmarks, datasets and reproducible examples from China and abroad."),
-    "about": ("与 SIGVoid 一起研究工程师怎样使用 AI 建模、求解和验证设计。", "Join SIGVoid in studying how engineers use AI to set up simulations and verify designs."),
+    "about": ("在微信群里与工程师和研究人员交流仿真数据、模型和评测。", "Join the WeChat group to discuss simulation datasets, models and benchmarks with researchers and engineers."),
 }
 
 
@@ -140,7 +165,7 @@ def read_page(page, lang, figure_versions, runs):
     for node in doc.select("a[href], img[src]"):
         attr = "href" if node.name == "a" else "src"
         link = urlsplit(node[attr])
-        if not link.scheme and link.path.startswith("../../assets/"):
+        if not link.scheme and link.path.startswith(("../../assets/","../../downloads/")):
             node[attr] = relative(page.folder(lang), link.path[6:]) + ("#" + link.fragment if link.fragment else "")
     for a in doc.select("a[href]"):
         link = urlsplit(a["href"])
@@ -249,6 +274,8 @@ def read_page(page, lang, figure_versions, runs):
             if sibling.name and (page.key not in CATALOG or sibling.name != "ul"):
                 chunks.append(sibling.get_text(" ", strip=True))
         entry = {"label": h.get_text(strip=True), "text": " ".join(chunks), "anchor": h["id"]}
+        if page.key == "about" and h["id"] == "wechat-group":
+            entry["identifier"] = "入群 微信群 进群" if lang == "zh" else "WeChat"
         if page.key == "benchmarks":
             entry["identifier"] = h["id"] if h.name == "h3" else entry["label"].split(" · ")[0]
         search.append(entry)
@@ -267,13 +294,24 @@ def read_page(page, lang, figure_versions, runs):
         facts = read_bar(sample / "bar") if key == "bar" else read_screen(sample / "drag-screen")
         widget = ENV.get_template(key + ".html").render(zh=lang == "zh", part=slot.get("data-part", key), **facts)
         slot.replace_with(BeautifulSoup(widget, "html.parser"))
+    if page.key in ('home', 'runs'):
+        home = page.key == 'home'
+        release = ENV.get_template('release.html').render(
+            zh=lang == 'zh', home=home, base=relative(page.folder(lang), runs['path']),
+            runs_url=page_link(BY_KEY['runs'], lang, page.folder(lang)) if home else '', **runs)
+        doc.select_one('[data-release]').replace_with(BeautifulSoup(release, 'html.parser'))
+        if home:
+            title = doc.find(id="downloads").wrap(doc.new_tag("div", attrs={"class": "release-heading"}))
+            title.append(doc.select_one('.release-links a[download]').extract())
     if page.key == 'runs':
         widget = ENV.get_template('runs.html').render(zh=lang == 'zh', lang=lang,
                      base=relative(page.folder(lang), runs['path']), **runs)
         doc.find(id="run-browser").replace_with(BeautifulSoup(widget, "html.parser"))
         for task, facts in runs['tasks'].items():
-            search.append(dict(label=facts[lang], text=task, anchor=task, identifier=task))
-    views = {v["id"] for v in doc.select(".field[id], .field input[id]")}
+            search.append(dict(label=facts[lang], text=task+' '+facts['aim_'+lang], anchor=task, identifier=task))
+    for anchor, names in FORMER_HEADINGS.get(page.key, {}).items():
+        doc.find(id=anchor)["data-former-ids"] = names
+    views = {v["id"] for v in doc.select("[id]")}
     return dict(body=str(doc), view_ids=views, headings=headings, count=count, description=description, intro_html=intro_html,
                 search=search, resource_sources=resource_sources)
 
@@ -370,7 +408,10 @@ def build():
     for page in PAGES:
         old_folder = posixpath.join("en", page.route).rstrip("/")
         redirect(old_folder, page, "en")
-    print(f"Built {len(PAGES) * len(LANGUAGES)} pages and {len(PAGES)} redirects in {OUT}")
+    for route, target, section in MOVED.values():
+        for prefix, lang in (("zh","zh"), ("","en"), ("en","en")):
+            redirect(posixpath.join(prefix, route), BY_KEY[target], lang, section)
+    print(f"Built {len(PAGES) * len(LANGUAGES)} pages and {len(PAGES)+3*len(MOVED)} redirects in {OUT}")
 
 
 if __name__ == "__main__":

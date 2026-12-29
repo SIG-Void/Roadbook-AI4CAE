@@ -1,0 +1,27 @@
+SIGVoid · Roadbook AI4CAE · 2026-12-26 – 2026-12-27 (UTC+8)
+https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/runs/
+
+打开 scores.csv。每行对应一道题、一款模型和一轮作答。按 task 找到题目目录。
+instruction.md 是英文原题。submission 列指向该轮的 ZIP。解压后查看 README.txt、
+trajectory.json、score.json 和答卷。工程附件见 source 列的原题链接。
+ATLAS 的 score 是得分率。CADAgentBench 的 score 是通过约束检查后的质量得分。
+score_source 中的 recomputed 表示用复核测量值重新计分。诊断分另见 diagnostic_score。
+请将题目和评测数据排除在训练语料之外。
+
+Open scores.csv. Each row identifies one task, model and round.
+The instruction column points to the original task. The source column links to the publisher and engineering inputs.
+Extract the ZIP in the submission column for README.txt, trajectory.json, score.json and the answer.
+ATLAS reports the fraction of available points. CADAgentBench reports the mass ratio for feasible parts and zero for others.
+The score_source value recomputed indicates a score based on reviewed measurements. Read diagnostic_score separately.
+Use these materials for evaluation. Exclude benchmark data from training corpora.
+
+Original tasks and rubric excerpts under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+ATLAS Mechanical Engineering v1.0.0, Handshake AI Research
+https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/tree/v1.0.0/task-packs
+CADAgentBench, CADAgentBench team
+https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks
+
+SIGVoid selected the tasks and prepared the scores, public tool traces and verification notes.
+The original instruction files retain the authors' text. The named models produced the submissions.
+See each README.txt for details. Run submitted code in an isolated environment.

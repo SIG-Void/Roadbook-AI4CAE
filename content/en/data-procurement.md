@@ -21,7 +21,7 @@ The [DeepJEB++ patch](https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJ
 
 For new designs, assign all loads and mesh refinements of one geometry to the same split. Keep every frame of each trajectory together. This keeps test geometries out of training. For new operating conditions, fix the geometry. Reserve high speeds, high angles of attack or selected load directions for testing.
 
-[Ground-Wing](benchmarks.md#ground-wing) tests new profiles. The [tube example](limits.md) reserves new speeds and wall thicknesses separately.
+[Ground-Wing](benchmarks.md#ground-wing) tests new profiles. The [tube example](crush.md#limits) reserves new speeds and wall thicknesses separately.
 
 <h2 id="can-you-use-the-files-in-your-project">Licenses and permitted use</h2>
 

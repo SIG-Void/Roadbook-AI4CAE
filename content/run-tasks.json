@@ -2,526 +2,841 @@
   "atlas-meche-launch-structural-response": {
     "zh": "望远镜发射载荷与结构响应",
     "en": "Telescope structure under launch loads",
-    "group": "structure"
+    "group": "structure",
+    "source": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-launch-structural-response.zip",
+    "aim_zh": "固定望远镜的四个支脚，计入副镜和相机组件，计算向上加速 4g 时的结构响应。在 PDF 中列出应力和应变极值、最大位移及各自位置。",
+    "aim_en": "Model the four fixed feet and added masses at 4g upward acceleration. Report stress and strain extrema, peak displacement and their locations in a PDF."
   },
   "atlas-meche-heated-nozzle-thermal-stress": {
     "zh": "加热喷嘴的热应力",
     "en": "Thermal stress in a heated nozzle",
-    "group": "structure"
+    "group": "structure",
+    "source": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-heated-nozzle-thermal-stress.zip",
+    "aim_zh": "钢棒以 2,000 N 压住喷嘴，同时向喷嘴传入 400 W 的热功率。提交 PDF，给出 60 秒时的温度范围和应力、应变、位移的最大值。",
+    "aim_en": "Apply a 2,000 N force and 400 W of heat through the steel bar. Report the temperature range and peak stress, strain and displacement at 60 seconds in a PDF."
   },
   "atlas-meche-wind-tunnel-cfd": {
     "zh": "汽车风洞的地板抽吸与离地间隙",
     "en": "Floor suction and ground clearance in a wind tunnel",
-    "group": "fluids"
+    "group": "fluids",
+    "source": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-wind-tunnel-cfd.zip",
+    "aim_zh": "对比开启和关闭地板抽吸时的气流，确定车辆最低离地间隙。PDF 需列出试验段入口 10 个高度的流速和两种工况的动量损失之差。",
+    "aim_en": "Compare flow with and without floor suction to determine the minimum vehicle clearance. Report ten test section inlet velocities and the momentum loss difference in a PDF."
   },
   "atlas-meche-slot-burner": {
     "zh": "狭缝燃烧器内的流动与喷注位置",
     "en": "Flow and injector placement in a slot burner",
-    "group": "fluids"
+    "group": "fluids",
+    "source": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-slot-burner.zip",
+    "aim_zh": "按防止回火和促进混合的要求，用简化流场为上下两个喷嘴选位，位置容差为 ±5 mm。提交 PDF，列出 8 处流速和附加压降。",
+    "aim_en": "Use the flow model to select injector positions for mixing and flashback control within ±5 mm. Report eight velocities and the added pressure drop in a PDF."
   },
   "atlas-meche-motor-mount-redesign": {
     "zh": "电机支架改型、位移与固有频率",
     "en": "Motor mount redesign, displacement and natural frequency",
-    "group": "structure"
+    "group": "structure",
+    "source": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering/resolve/v1.0.0/task-packs/atlas-meche-motor-mount-redesign.zip",
+    "aim_zh": "按图建立装配体，只调整切口圆角、锥壁厚度和两凸耳之间的圆弧。提交新版 STEP 和 PDF，比较改动前后的位移和固有频率，列出三项尺寸的可调范围。",
+    "aim_en": "Vary only the corner radius, cone wall thickness and radius between tabs. Submit the revised STEP assembly and a PDF comparing displacements, natural frequencies and allowable changes."
   },
   "design-aero-mount": {
     "zh": "尾翼左支柱",
     "en": "Aero mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-aero-mount",
+    "aim_zh": "将两根翼梁和翼肋连接到车架的四个螺栓孔。限制翼梁座的位移，给襟翼转动和后轮留出空间。",
+    "aim_en": "Connect both spars and the rib to four chassis bolts. Limit seat movement and leave room for the flap and rear tire."
   },
   "design-aisle-chair-stowage-bracket": {
     "zh": "机上过道轮椅收纳支架",
     "en": "Aisle chair stowage bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-aisle-chair-stowage-bracket",
+    "aim_zh": "用两个快拆销固定折叠轮椅。按紧急着陆时各销承受的载荷设计支架，避开衣柜挂杆座。",
+    "aim_en": "Secure the folded wheelchair with two quick-release pins. Use the emergency landing loads at each pin and clear the closet rail bracket."
   },
   "design-auxiliary-float-pylon-fitting": {
     "zh": "水陆两栖飞机翼尖浮筒支柱接头",
     "en": "Auxiliary float pylon fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-auxiliary-float-pylon-fitting",
+    "aim_zh": "将浮筒支柱套筒的受力传给甲板和框架上的八个螺栓。校核八种水上载荷，避开检修孔和纵梁。",
+    "aim_en": "Transfer loads from the pylon socket to eight deck and frame bolts. Check eight water load cases and clear the access hole and stringers."
   },
   "design-avionics-tray-mount": {
     "zh": "航电设备托盘吊架",
     "en": "Avionics tray mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-avionics-tray-mount",
+    "aim_zh": "把航电托盘吊在机舱顶部两根导轨下。校核五个方向的紧急着陆载荷，给线束和逃生舱门把手留出空间。",
+    "aim_en": "Suspend the avionics tray below two roof rails. Check five emergency landing load directions and leave space for wiring and the escape hatch handle."
   },
   "design-axle-carrier": {
     "zh": "单侧后轮轴承座",
     "en": "Axle carrier",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-axle-carrier",
+    "aim_zh": "让轴承座承受悬臂车轴的弯矩和制动扭矩。限制挠度，检查固有频率下限和安装孔边距。",
+    "aim_en": "Carry the cantilevered axle moment and braking torque through the bearing carrier. Check deflection, minimum natural frequency and bolt edge distances."
   },
   "design-burner-frame-corner-fitting": {
     "zh": "热气球燃烧器框架角接头",
     "en": "Burner frame corner fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-burner-frame-corner-fitting",
+    "aim_zh": "把球囊、吊篮钢索和框架管连接在同一角接头。校核六种工况，其中三种模拟单根钢索失效。",
+    "aim_en": "Join the balloon envelope, suspension wires and frame tubes at one corner. Check six load cases, including three individual cable failures."
   },
   "design-cab-access-step-hanger": {
     "zh": "驾驶室登车踏步吊架",
     "en": "Cab access step hanger",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-cab-access-step-hanger",
+    "aim_zh": "设计同时托住上下两级踏步的前吊架。分别按两级踏步的试验载荷校核，保留脚部和线束空间。",
+    "aim_en": "Support both truck steps with one front hanger. Check each tread load separately and leave room for boots and wiring."
   },
   "design-child-tether-anchor": {
     "zh": "儿童座椅上拉带锚座",
     "en": "Child tether anchor",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-child-tether-anchor",
+    "aim_zh": "把两根下锚杆和上拉带环连接到两个高度不同的焊接面。按六种拉力工况校核锚座强度和刚度。",
+    "aim_en": "Connect the two lower bars and tether loop to offset weld pads. Check strength and stiffness under six pull cases."
   },
   "design-crew-handhold-mount": {
     "zh": "压力舱壁扶手安装座",
     "en": "Crew handhold mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-crew-handhold-mount",
+    "aim_zh": "扶手座还要封住舱壁开孔。校核乘员拉力、舱内外压差和温差对连接处的影响，保留握持空间。",
+    "aim_en": "Seal the panel opening with the handhold mount. Check crew forces, pressure difference and thermal loads while preserving hand clearance."
   },
   "design-culvert-valve-bellcrank": {
     "zh": "船闸输水阀传动摇臂",
     "en": "Culvert valve bellcrank",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-culvert-valve-bellcrank",
+    "aim_zh": "设计把液压缸推拉力传给阀杆的摇臂。在 65° 转动范围内校核销轴载荷和连杆间隙。",
+    "aim_en": "Transfer hydraulic cylinder forces to the valve linkage. Check pin loads and linkage clearance through 65° of travel."
   },
   "design-deployer-rail-end": {
     "zh": "卫星分离导轨端接头",
     "en": "Deployer rail end",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-deployer-rail-end",
+    "aim_zh": "用导轨端接头连接卫星端板和两块侧板。保留分离开关和保险销空间，检查屈曲载荷和最小壁厚。",
+    "aim_en": "Join the satellite end deck and both side panels. Clear the deployment switch and safety pin, then check buckling and minimum wall thickness."
   },
   "design-dish-antenna-standoff-bracket": {
     "zh": "碟形天线支架",
     "en": "Dish antenna standoff bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-dish-antenna-standoff-bracket",
+    "aim_zh": "将天线架高 127 mm，保留中央走线孔。在向下 8g 的工况下检查支架的抗屈曲能力。",
+    "aim_en": "Raise the antenna 127 mm and keep the central cable passage open. Check buckling under the downward 8g load."
   },
   "design-elevator-mass-balance-arm": {
     "zh": "升降舵配重臂",
     "en": "Elevator mass balance arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-elevator-mass-balance-arm",
+    "aim_zh": "让配重臂支撑 1.2 kg 配重。校核三个轴向的正反向载荷，确保升降舵转动全程都有足够间隙。",
+    "aim_en": "Support a 1.2 kg balance weight. Check loads in both directions along three axes and maintain clearance throughout elevator travel."
   },
   "design-fixed-ladder-wall-bracket": {
     "zh": "固定爬梯墙面支架",
     "en": "Fixed ladder wall bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-fixed-ladder-wall-bracket",
+    "aim_zh": "用同一支架固定爬梯和防坠导轨。校核攀爬和坠落制动时的载荷，为脚尖保留踏棍后方空间。",
+    "aim_en": "Attach the ladder and arrest rail to the same bracket. Check climbing and fall arrest loads, and keep toe space behind the rungs."
   },
   "design-flap-lever-quadrant": {
     "zh": "襟翼操纵杆扇形座",
     "en": "Flap lever quadrant",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-flap-lever-quadrant",
+    "aim_zh": "按襟翼操纵杆的四个挡位设计扇形座。校核枢轴孔和定位槽的受力，留出操纵杆扫过的空间。",
+    "aim_en": "Size the quadrant for four flap settings. Check pivot and notch reactions while keeping the lever path clear."
   },
   "design-folding-shower-seat-bracket": {
     "zh": "折叠淋浴座椅支架",
     "en": "Folding shower seat bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-folding-shower-seat-bracket",
+    "aim_zh": "按座椅受到 1,112 N 水平或竖直力时的支点反力设计墙面支架，保证座椅能折起。",
+    "aim_en": "Size the wall bracket for reactions from a 1,112 N horizontal or vertical seat load. Keep the folding path clear."
   },
   "design-galley-insert-fitting": {
     "zh": "机载厨房推车舱固定接头",
     "en": "Galley insert fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-galley-insert-fitting",
+    "aim_zh": "固定可快拆的机载厨房模块。分别校核五个方向的惯性载荷，避开风道、立柱和活动挡杆。",
+    "aim_en": "Secure the removable galley module under five separate inertia loads. Clear the duct, upright and moving bar."
   },
   "design-gas-cylinder-cradle": {
     "zh": "换挡系统气瓶托架",
     "en": "Gas cylinder cradle",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-gas-cylinder-cradle",
+    "aim_zh": "用两条固定带将气瓶横置在底盘上。校核三个方向的惯性载荷和高温工况，检查位移和装瓶后的固有频率。",
+    "aim_en": "Secure the cylinder across the chassis with two straps. Check displacement and loaded natural frequency under the specified inertia and thermal conditions."
   },
   "design-glider-tow-hitch-mount": {
     "zh": "滑翔机牵引脱钩器安装座",
     "en": "Glider tow hitch mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-glider-tow-hitch-mount",
+    "aim_zh": "按不同牵引方向和尾轮弹簧挠度设计脱钩器安装座。题给拉力已包含 1.5 倍系数，校核时按表取值。",
+    "aim_en": "Check towline directions as the tailwheel spring deflects. The tabulated pulls already include the 1.5 multiplier."
   },
   "design-lap-belt-anchor": {
     "zh": "腰带和防潜带锚座",
     "en": "Lap belt anchor",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-lap-belt-anchor",
+    "aim_zh": "把腰带和防潜带的拉力传到座椅底板的六个安装点。两处连接耳都要穿过座椅带槽。",
+    "aim_en": "Transfer both belt loads to six seat panel attachments. Position both anchorage tabs through the belt slot."
   },
   "design-lift-handrail-stanchion-bracket": {
     "zh": "轮椅升降机扶手立柱支架",
     "en": "Lift handrail stanchion bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-lift-handrail-stanchion-bracket",
+    "aim_zh": "把轮椅升降平台的扶手立柱固定在侧板上。按扶手端部五个方向的试验力校核，预留轮椅和门框空间。",
+    "aim_en": "Mount the handrail post to the lift platform. Check five load directions at the rail end and leave room for the wheelchair and doorframe."
   },
   "design-litter-support-arm": {
     "zh": "机舱担架支臂",
     "en": "Litter support arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-litter-support-arm",
+    "aim_zh": "用快拆销和支承面固定直升机担架。校核六种紧急着陆工况，支臂须从舷窗和滑门导轨之间穿过。",
+    "aim_en": "Support the stretcher on a removable pin and pad. Check six emergency landing cases and fit the arm between the window and door track."
   },
   "design-lpg-cylinder-cradle-arm": {
     "zh": "叉车液化气瓶托架摆臂",
     "en": "Lpg cylinder cradle arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-lpg-cylinder-cradle-arm",
+    "aim_zh": "按满瓶重量的两倍校核五个方向的载荷。设计可向下翻转的摆臂，避开软管接头和护架。",
+    "aim_en": "Check five loads at twice the full cylinder weight. Keep the swing arm clear of the hose coupling and guard."
   },
   "design-main-gearbox-mount-foot-fitting": {
     "zh": "主减速器后右安装支脚",
     "en": "Main gearbox mount foot fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-main-gearbox-mount-foot-fitting",
+    "aim_zh": "把直升机主减速器的安装支脚连接到舱面梁。校核飞行和紧急着陆载荷，避开传动轴、风道和摇臂。",
+    "aim_en": "Attach the helicopter gearbox mount to the deck beam. Check flight and emergency landing loads, allowing clearance for the shaft, duct and moving linkage."
   },
   "design-miter-gate-cylinder-gate-bracket": {
     "zh": "船闸人字门油缸支架",
     "en": "Miter gate cylinder gate bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-miter-gate-cylinder-gate-bracket",
+    "aim_zh": "按闸门开合时变化的推拉方向设计油缸支架。校核 60° 范围内的载荷和抵抗涌浪时的推力。",
+    "aim_en": "Check cylinder forces as their direction changes through 60° of gate travel. Include the thrust required to resist a surge."
   },
   "design-nose-wheel-fork": {
     "zh": "轻型飞机前轮叉",
     "en": "Nose wheel fork",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-nose-wheel-fork",
+    "aim_zh": "让前轮叉承受纵向、侧向地面载荷和转向扭矩。设计两侧叉臂，为轮胎膨胀和转动留出间隙。",
+    "aim_en": "Carry longitudinal and lateral ground loads and steering torque through both fork arms. Allow clearance for tire growth and rotation."
   },
   "design-overhead-rack-end-bracket": {
     "zh": "列车行李架端支架",
     "en": "Overhead rack end bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-overhead-rack-end-bracket",
+    "aim_zh": "把行李架前管和搁板连接到车体。分别校核朝车头、车尾、下方和过道的载荷。前管在侧向受力时的位移上限为 2.15 mm。",
+    "aim_en": "Check loads toward both car ends, downward and toward the aisle. Limit front tube displacement under lateral loading to 2.15 mm."
   },
   "design-padeye": {
     "zh": "搅拌机起吊耳板",
     "en": "Padeye",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-padeye",
+    "aim_zh": "校核三种起吊载荷，其中一组的吊索偏出耳板平面 5°。按卸扣尺寸确定耳板厚度，并检查销孔边距。",
+    "aim_en": "Check three lifting loads, including a sling pull 5° out of the plate plane. Fit the shackle and check the pin hole edge distance."
   },
   "design-platform-bridle-corner-fitting": {
     "zh": "吊篮吊索角接头",
     "en": "Platform bridle corner fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-platform-bridle-corner-fitting",
+    "aim_zh": "在吊篮角部连接吊索和护栏立柱。校核四种悬吊工况及护栏受力，给出入门留出转动空间。",
+    "aim_en": "Join the sling and guardrail post at the platform corner. Check four suspension cases and a guardrail load, allowing the gate to swing."
   },
   "design-rear-dropout": {
     "zh": "山地车后叉端接片",
     "en": "Rear dropout",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-rear-dropout",
+    "aim_zh": "把后轮贯通轴和制动卡钳连接到车架。分别校核冷、热制动，踩踏和座椅载荷。",
+    "aim_en": "Attach the rear axle and brake caliper to the frame. Check hot and cold braking, pedaling and seat loads."
   },
   "design-rescue-hoist-boom-root-fitting": {
     "zh": "救援绞车吊臂根部接头",
     "en": "Rescue hoist boom root fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-rescue-hoist-boom-root-fitting",
+    "aim_zh": "在直升机舱门上方设计钛合金接头。校核吊索竖直和沿 30° 锥面偏转时的载荷，避开滑门导轨。",
+    "aim_en": "Support the hoist above the cabin door. Check vertical pulls and pulls on a 30° cone while keeping the door track clear."
   },
   "design-rig-leg-tiedown-spreader": {
     "zh": "机载实验架地板系留梁",
     "en": "Rig leg tiedown spreader",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-rig-leg-tiedown-spreader",
+    "aim_zh": "用一根梁把实验架后腿连接到相距 508 mm 的两个地板系留点。校核六个方向的起降载荷，跨过线缆盖板。",
+    "aim_en": "Bridge two floor anchors 508 mm apart to support the equipment leg. Check six takeoff and landing load directions and clear the cable cover."
   },
   "design-roll-bar-foot": {
     "zh": "赛车防滚架底座",
     "en": "Roll bar foot",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-roll-bar-foot",
+    "aim_zh": "按三组力和力矩的组合设计防滚架底座。限制底座变形，保留管线通道。",
+    "aim_en": "Size the foot for three combinations of force and moment. Limit deflection and preserve the conduit route."
   },
   "design-roof-anchor-post": {
     "zh": "屋面防坠锚柱",
     "en": "Roof anchor post",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-roof-anchor-post",
+    "aim_zh": "设计带两个挂点的焊接锚柱。校核不同方位的水平和斜向下拉力，避开底座上方的风管。",
+    "aim_en": "Design two attachment eyes on a welded post. Check horizontal and downward pulls from different directions while clearing the overhead duct."
   },
   "design-rotorcraft-float-attach-fitting": {
     "zh": "直升机浮筒连接件",
     "en": "Rotorcraft float attach fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-rotorcraft-float-attach-fitting",
+    "aim_zh": "在直升机起落架横管和浮筒之间设计高 100 mm 的支座。分别校核向上、向上并向后、向上并向内、向上并向外四组着陆载荷。",
+    "aim_en": "Fit a 100 mm pedestal between the cross tube and float. Check upward loading alone and with aft, inboard or outboard forces."
   },
   "design-rudder-horn-hinge-fitting": {
     "zh": "方向舵下铰链接头",
     "en": "Rudder horn hinge fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-rudder-horn-hinge-fitting",
+    "aim_zh": "在方向舵下铰链上布置操纵索接头、限位面和锁销孔。校核飞行员操纵力和地面阵风载荷。",
+    "aim_en": "Integrate the cable attachments, stops and locking pin bore into the lower hinge. Check pilot inputs and ground gust loads."
   },
   "design-shoulder-harness-bar-mount": {
     "zh": "赛车肩带横杆安装座",
     "en": "Shoulder harness bar mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-shoulder-harness-bar-mount",
+    "aim_zh": "将两条肩带的拉力传给防滚架。按焊后材料的强度校核应力，检查屈曲和安装孔边距。",
+    "aim_en": "Transfer both shoulder strap loads to the roll hoop. Check stress using welded material properties, then verify buckling and hole edge distances."
   },
   "design-ski-pedestal": {
     "zh": "滑橇起落架左主橇支座",
     "en": "Ski pedestal",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-ski-pedestal",
+    "aim_zh": "按滑橇的 20° 转角范围校核着陆载荷。另查侧向受力和滑橇冻结时的扭转，保持指定轮轴高度。",
+    "aim_en": "Check landing loads across 20° of ski rotation. Include lateral loading and frozen ski torque while maintaining the specified axle height."
   },
   "design-skid-gear-crosstube-saddle": {
     "zh": "滑橇起落架横管鞍座",
     "en": "Skid gear crosstube saddle",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-skid-gear-crosstube-saddle",
+    "aim_zh": "将滑橇横管固定到机身。校核六种地面工况，限制侧向载荷下鞍座的位移，并为排水管和线束留出空间。",
+    "aim_en": "Attach the skid cross tube to the airframe. Check six ground cases, limit lateral movement and clear the drain and wiring."
   },
   "design-sliding-door-roller-arm": {
     "zh": "厢式车侧滑门滚轮臂",
     "en": "Sliding door roller arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-sliding-door-roller-arm",
+    "aim_zh": "让滚轮臂承受侧滑门后缘向外的拉力。检查滚轮位移和装上车门后的固有频率，避开升降玻璃。",
+    "aim_en": "Carry an outward pull on the rear door edge. Check roller movement and natural frequency with the door fitted, allowing for window travel."
   },
   "design-spiral-stair-tread-root-bracket": {
     "zh": "旋梯踏步根部支架",
     "en": "Spiral stair tread root bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-spiral-stair-tread-root-bracket",
+    "aim_zh": "用悬臂支架把踏步固定在中心柱上。校核四个位置的集中力和三个方向的扶手推力，保留下层净空。",
+    "aim_en": "Support the tread from the center column. Check four point load positions and three rail load directions while maintaining headroom below."
   },
   "design-steel-pole-deadend-bracket": {
     "zh": "输电钢杆耐张支架",
     "en": "Steel pole deadend bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-steel-pole-deadend-bracket",
+    "aim_zh": "让支架在离安装面 400 mm 处承受导线张力。用六个螺栓把载荷传给钢杆，预留卸扣和绝缘子串的摆动空间。",
+    "aim_en": "Carry conductor tension 400 mm from the pole face through six bolts. Allow the shackle and insulator string to swing."
   },
   "design-steering-rack-mount": {
     "zh": "转向齿条安装座",
     "en": "Steering rack mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-steering-rack-mount",
+    "aim_zh": "用四个螺栓固定转向齿条座。检查三组拉杆载荷下的挠度、孔边距和周边间隙。",
+    "aim_en": "Secure both rack seats with four bolts. Check deflection under three tie rod loads, hole edge distances and clearances."
   },
   "design-survey-camera-hatch-mount": {
     "zh": "航测相机舱口安装架",
     "en": "Survey camera hatch mount",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-survey-camera-hatch-mount",
+    "aim_zh": "把航测相机安装环固定在机舱地板开口上方。校核飞行和紧急着陆载荷，保留镜头视野。",
+    "aim_en": "Mount the camera ring over the floor opening. Check flight and emergency landing loads and keep the lens view clear."
   },
   "design-suspended-seat-pedestal": {
     "zh": "拖拉机悬浮座椅底座",
     "en": "Suspended seat pedestal",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-suspended-seat-pedestal",
+    "aim_zh": "把座椅和腰带的载荷传给高低两层地板，给中间的线束和前方的滑轨释放手柄留出空间。",
+    "aim_en": "Transfer seat and belt loads to floor attachments at two heights. Leave space for the wiring and slide release handle."
   },
   "design-suspension-rocker": {
     "zh": "左前悬架摇臂",
     "en": "Suspension rocker",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-suspension-rocker",
+    "aim_zh": "用摇臂连接推杆、枢轴轴承和减振器。校核三组连杆载荷下的挠度和周边间隙。",
+    "aim_en": "Connect the pushrod to the pivot bearing and damper. Check deflection and clearances under three linkage load cases."
   },
   "design-tank-support-cradle-leg": {
     "zh": "罐车鞍座支腿",
     "en": "Tank support cradle leg",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-tank-support-cradle-leg",
+    "aim_zh": "设计从罐体补强板连接到车架纵梁的焊接支腿。校核一组组合工作载荷和四组独立的极端载荷。",
+    "aim_en": "Join the reinforcing pad to the chassis rail with a welded leg. Check one combined operating case and four separate extreme cases."
   },
   "design-taxiway-sign-leg-saddle": {
     "zh": "滑行道标志牌支腿鞍座",
     "en": "Taxiway sign leg saddle",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-taxiway-sign-leg-saddle",
+    "aim_zh": "校核标志牌受自重及前、后两个方向试验压力时的变形。鞍座须避免永久变形，并保留中心走线孔。",
+    "aim_en": "Support the sign under its weight and test pressure from either side. Prevent permanent deformation and keep the wiring passage open."
   },
   "design-telescope-trunnion-yoke-arm": {
     "zh": "望远镜耳轴叉臂",
     "en": "Telescope trunnion yoke arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-telescope-trunnion-yoke-arm",
+    "aim_zh": "把望远镜耳轴架高 200 mm。单侧叉臂承受一半纵向和竖直碰撞载荷，以及全部侧向载荷。",
+    "aim_en": "Place the trunnion 200 mm above the plate. Carry half the longitudinal and vertical crash loads and the full lateral load."
   },
   "design-tiedown-anchor-rail": {
     "zh": "平板车货物系留锚座",
     "en": "Tiedown anchor rail",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-tiedown-anchor-rail",
+    "aim_zh": "设计同时容纳链钩和绑带环的锚座。校核四种系留载荷，并复查上部塞焊点失效时的前向受力。",
+    "aim_en": "Fit a chain hook and strap ring to the anchor. Check four restraint cases and repeat the forward pull with one plug weld missing."
   },
   "design-torque-arm": {
     "zh": "减速电机扭力臂",
     "en": "Torque arm",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-torque-arm",
+    "aim_zh": "按三种都带侧向分力的工况设计输送机扭力臂，避开两处禁止占用的空间。",
+    "aim_en": "Size the conveyor torque arm for three loads, each with a lateral component. Keep both restricted volumes clear."
   },
   "design-traction-motor-suspension-bracket": {
     "zh": "列车牵引电机悬挂支架",
     "en": "Traction motor suspension bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-traction-motor-suspension-bracket",
+    "aim_zh": "把牵引电机悬挂在转向架端梁上。按表中已计入电机自重的四组销轴力校核支架，避开车轮和制动盘。",
+    "aim_en": "Suspend the motor from the bogie end beam. Check four pin loads that already include motor weight. Clear the wheel and brake disc."
   },
   "design-vestibule-cabinet-bracket": {
     "zh": "列车通过台设备柜支架",
     "en": "Vestibule cabinet bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-vestibule-cabinet-bracket",
+    "aim_zh": "把设备柜吊点连接到窄立柱上的两个螺栓。分别校核四种加速度工况，避开相邻线槽。",
+    "aim_en": "Connect the cabinet hanger to two bolts on a narrow stud. Check four acceleration cases and clear the adjacent cable duct."
   },
   "design-wall-cantilever": {
     "zh": "板材吊运轨道悬臂支架",
     "en": "Wall cantilever",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-wall-cantilever",
+    "aim_zh": "为吊运轨道设计墙面悬臂支架。校核三组同时包含惯性力和力偶的工况，限制轨道支承面挠度。",
+    "aim_en": "Support the rail on a wall bracket. Check three combinations of inertia force and moment, limiting deflection at the rail pad."
   },
   "design-wheel-bracket": {
     "zh": "立方星反作用飞轮支架",
     "en": "Wheel bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-wheel-bracket",
+    "aim_zh": "把反作用飞轮连接到 3U 立方星导轨的四个螺钉。校核三种发射工况下的安装刚度，避开飞轮和线束。",
+    "aim_en": "Attach the reaction wheel to four rail screws on a 3U CubeSat. Check stiffness under three launch cases and allow space for wiring."
   },
   "design-wing-jack-point-fitting": {
     "zh": "机翼顶升接头",
     "en": "Wing jack point fitting",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-wing-jack-point-fitting",
+    "aim_zh": "让顶升接头绕过翼梁下缘，把千斤顶载荷传到主梁腹板。校核顶升力带前、后或侧向分量的工况。",
+    "aim_en": "Route the jack fitting around the lower spar cap. Check lifting forces with forward, aft and lateral components."
   },
   "design-wing-pod-instrument-bracket": {
     "zh": "翼下吊舱仪器支架",
     "en": "Wing pod instrument bracket",
-    "group": "design"
+    "group": "design",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/design-wing-pod-instrument-bracket",
+    "aim_zh": "把仪器支架连接到吊舱环框和地板梁。校核三轴极限载荷，支臂须跨过线缆槽。",
+    "aim_en": "Attach the bracket to the pod frame and floor beam. Check ultimate loads on three axes and span the cable trough."
   },
   "lightweight-accumulator-mount": {
     "zh": "赛车储能装置安装座",
     "en": "Accumulator mount",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-accumulator-mount",
+    "aim_zh": "将储能箱安装座减重至少 28%，同时限制连接螺栓处的挠度。",
+    "aim_en": "Reduce mount mass by at least 28% while keeping deflection at the tie bolt within limits."
   },
   "lightweight-aft-engine-mount-bracket": {
-    "zh": "发动机后安装支架",
-    "en": "Aft engine mount bracket",
-    "group": "lightweight"
+    "zh": "后置发动机前安装支架",
+    "en": "Front bracket for an aft engine",
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-aft-engine-mount-bracket",
+    "aim_zh": "机舱后方增加发动机隔离结构后，前支架只需承担指定飞行载荷。保持安装孔位，减重至少 35%。",
+    "aim_en": "The new barrier takes the forward crash load. Reduce front bracket mass by at least 35% under flight loads. Keep the bolt positions."
   },
   "lightweight-antenna-deployment-bracket": {
     "zh": "卫星天线锁定释放支架",
     "en": "Antenna deployment bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-antenna-deployment-bracket",
+    "aim_zh": "天线增至四个单元后，支架需减重至少 30%，保持夹紧处刚度，固有频率至少为 200 Hz。",
+    "aim_en": "Reduce bracket mass by at least 30% with four antenna elements. Retain clamp stiffness and a minimum natural frequency of 200 Hz."
   },
   "lightweight-baggage-restraint-fitting": {
     "zh": "行李约束装置角接头",
     "en": "Baggage restraint fitting",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-baggage-restraint-fitting",
+    "aim_zh": "行李舱额定载重从 113 kg 提至 136 kg。接头减重至少 30%，同时限制向前受拉时 D 形环销的位移。",
+    "aim_en": "The baggage limit rises from 113 to 136 kg. Reduce fitting mass by at least 30% and limit pin movement under forward pull."
   },
   "lightweight-ballast-anchor": {
     "zh": "配重锚座",
     "en": "Ballast anchor",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-ballast-anchor",
+    "aim_zh": "锚座减重至少 26%，螺柱位移须在限值内。装上配重后再检查固有频率。",
+    "aim_en": "Reduce anchor mass by at least 26% and limit stud displacement. Check natural frequency with the ballast attached."
   },
   "lightweight-battery-shelf-bracket": {
     "zh": "机载蓄电池托架",
     "en": "Battery shelf bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-battery-shelf-bracket",
+    "aim_zh": "直升机电池移到客舱后方。按新位置的紧急着陆载荷重新设计托架，减重至少 30%。",
+    "aim_en": "The battery moves behind the helicopter cabin. Use the revised emergency landing loads to reduce bracket mass by at least 30%."
   },
   "lightweight-cab-console-support-bracket": {
     "zh": "列车司机操作台支架",
     "en": "Cab console support bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-cab-console-support-bracket",
+    "aim_zh": "操作台支架减重至少 30%，保留膝部空间。检查支承面位移和装上仪表模块后的固有频率。",
+    "aim_en": "Reduce bracket mass by at least 30% while retaining knee clearance. Check pad displacement and natural frequency with the instruments fitted."
   },
   "lightweight-cabin-monitor-deploy-arm": {
     "zh": "客舱显示器展开臂",
     "en": "Cabin monitor deploy arm",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-cabin-monitor-deploy-arm",
+    "aim_zh": "取消快拆要求后，按显示器收起和展开两种状态的紧急着陆载荷校核展开臂，减重至少 25%。",
+    "aim_en": "The monitor now stays installed between flights. Reduce arm mass by at least 25% under emergency loads in both stowed and deployed positions."
   },
   "lightweight-cantilever-side-bracket": {
     "zh": "侧置悬臂支架",
     "en": "Cantilever side bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-cantilever-side-bracket",
+    "aim_zh": "按中型载荷等级改造侧支架，减重至少 30%。保留原接口，复查平台挠度和屈曲载荷。",
+    "aim_en": "Reduce bracket mass by at least 30% at the new medium duty rating. Retain the interfaces and check platform deflection and buckling."
   },
   "lightweight-cargo-hook-beam-fitting": {
     "zh": "吊货钩横梁接头",
     "en": "Cargo hook beam fitting",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-cargo-hook-beam-fitting",
+    "aim_zh": "为满足载人要求，吊钩的限制载荷提高了 40%。横梁接头需减重至少 30%，并避开吊钩转动范围和释放拉索。",
+    "aim_en": "The proposed passenger use raises the limit load by 40%. Reduce fitting mass by at least 30% while clearing the hook and release cable."
   },
   "lightweight-column-positioning-anchor": {
     "zh": "钢柱防坠锚座",
     "en": "Column positioning anchor",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-column-positioning-anchor",
+    "aim_zh": "将定位用锚座改成可供两人防坠的锚座，同时减重至少 30%。保留螺栓安装工具的操作空间。",
+    "aim_en": "Adapt the positioning anchor to arrest falls for two workers. Reduce mass by at least 30% and maintain tool access."
   },
   "lightweight-crank-arm": {
     "zh": "自行车驱动侧曲柄",
     "en": "Crank arm",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-crank-arm",
+    "aim_zh": "驱动侧曲柄减重至少 25%。限制脚踏处的位移，并检查装上脚踏后的固有频率。",
+    "aim_en": "Reduce crank mass by at least 25%. Limit displacement at the pedal and check natural frequency with the pedal attached."
   },
   "lightweight-engine-mount": {
     "zh": "赛车发动机安装座",
     "en": "Engine mount",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-engine-mount",
+    "aim_zh": "将赛车发动机安装座减重至少 28%，在横向载荷下检查安装螺柱的位移。",
+    "aim_en": "Reduce engine mount mass by at least 28%. Check stud displacement under the lateral load."
   },
   "lightweight-firewall-engine-mount-fitting": {
     "zh": "发动机防火墙安装接头",
     "en": "Firewall engine mount fitting",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-firewall-engine-mount-fitting",
+    "aim_zh": "换装四缸发动机后，扭矩系数从 1.33 提至 2。按新载荷校核左上接头，减重至少 25%。",
+    "aim_en": "The new engine increases the torque multiplier from 1.33 to 2. Reduce the upper left fitting mass by at least 25%."
   },
   "lightweight-foot-restraint-base": {
     "zh": "便携式脚部约束器底座",
     "en": "Foot restraint base",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-foot-restraint-base",
+    "aim_zh": "保留三个安装凸台，把底座减重至少 40%。检查蹬压时插座的位移和安全系数。",
+    "aim_en": "Retain the three mounting bosses and reduce base mass by at least 40%. Check socket displacement and safety factor under the specified leg force."
   },
   "lightweight-gantry-corner-bracket": {
     "zh": "龙门架横梁角支架",
     "en": "Gantry corner bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-gantry-corner-bracket",
+    "aim_zh": "按加长机床的移动质量和电机堵转载荷设计角支架。减重至少 25%，限制横梁连接面位移。",
+    "aim_en": "Use the moving mass of the longer machine and the motor stall loads. Reduce bracket mass by at least 25% and limit beam movement."
   },
   "lightweight-gripper-flange": {
     "zh": "机械臂夹爪法兰",
     "en": "Gripper flange",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-gripper-flange",
+    "aim_zh": "将机械臂腕部与偏置夹爪之间的法兰减重至少 28%。检查冲击时的强度和夹爪安装面位移。",
+    "aim_en": "Reduce adapter mass by at least 28%. Check impact strength and displacement at the gripper mounting face."
   },
   "lightweight-handlebar-stem": {
     "zh": "山地车把立",
     "en": "Handlebar stem",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-handlebar-stem",
+    "aim_zh": "把立减重至少 30%。保留前叉转向管和车把两处夹紧结构，限制夹紧处位移。",
+    "aim_en": "Reduce stem mass by at least 30%. Retain both clamp interfaces and limit displacement at the handlebar clamp."
   },
   "lightweight-harness-anchor": {
     "zh": "赛车安全带锚座",
     "en": "Harness anchor",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-harness-anchor",
+    "aim_zh": "将安全带锚座减重至少 30%。按原试验载荷校核安全带连接孔处的位移。",
+    "aim_en": "Reduce anchor mass by at least 30%. Check strap eye displacement under the original test loads."
   },
   "lightweight-headrest-mount": {
     "zh": "赛车头枕支架",
     "en": "Headrest mount",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-headrest-mount",
+    "aim_zh": "为加大的头枕安装板减轻支架重量，目标至少为 30%。限制头枕位移，给头盔和防滚架留出间隙。",
+    "aim_en": "Reduce bracket mass by at least 30% with the larger headrest plate. Limit headrest movement and clear the helmet and roll hoop."
   },
   "lightweight-instrument-bracket": {
     "zh": "仪器支架",
     "en": "Instrument bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-instrument-bracket",
+    "aim_zh": "将承载 22 kg 仪器的支架减重至少 33%。限制仪器定位面位移，避开筒体和线束。",
+    "aim_en": "Reduce bracket mass by at least 33% with the 22 kg instrument fitted. Limit locating surface movement and clear the barrel and wiring."
   },
   "lightweight-lp-container-saddle-bracket": {
     "zh": "液化气罐鞍座支架",
     "en": "Lp container saddle bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-lp-container-saddle-bracket",
+    "aim_zh": "液化气罐改作自行式机械的燃料罐。按减半后的各项载荷校核钢制鞍座支架，减重至少 35%。",
+    "aim_en": "The new fuel tank installation halves each design load. Reduce steel bracket mass by at least 35% under these revised loads."
   },
   "lightweight-mate-line-pier-head": {
     "zh": "装配式住宅拼接缝支墩顶座",
     "en": "Mate line pier head",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-mate-line-pier-head",
+    "aim_zh": "按提高的屋面载荷设计支墩顶座，减重至少 25%。另查安装过程中只有一侧支承面受力的工况。",
+    "aim_en": "Reduce pier head mass by at least 25% under higher roof loads. Check the installation stage when only one pad carries weight."
   },
   "lightweight-occupant-cell-crown-node": {
     "zh": "乘员舱防滚架顶部接头",
     "en": "Occupant cell crown node",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-occupant-cell-crown-node",
+    "aim_zh": "赛车改为双座后，顶部试验载荷加倍。接头减重至少 25%，保留四个管接头和顶部受力面。",
+    "aim_en": "The two-seat car doubles the test loads. Reduce fitting mass by at least 25%, retaining four tube sockets and the top pad."
   },
   "lightweight-package-lifting-lug-block": {
     "zh": "运输容器吊耳座",
     "en": "Package lifting lug block",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-package-lifting-lug-block",
+    "aim_zh": "运输容器改用独立系留装置后，按剩余的起吊工况校核吊耳座，减重至少 30%。",
+    "aim_en": "A separate system now secures the container in transit. Reduce lug block mass by at least 30% under the lifting loads."
   },
   "lightweight-passenger-info-display-bracket": {
     "zh": "列车乘客信息屏支架",
     "en": "Passenger info display bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-passenger-info-display-bracket",
+    "aim_zh": "将普通列车的显示器支架改用于高速列车。按新车规定的固定件载荷校核，减重至少 25%。",
+    "aim_en": "Adapt the display bracket to a high-speed train. Reduce mass by at least 25% under the revised fixture loads."
   },
   "lightweight-payload-module-mount": {
     "zh": "卫星载荷模块安装座",
     "en": "Payload module mount",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-payload-module-mount",
+    "aim_zh": "卫星载荷模块增至 2 kg。安装座减重至少 28%，装上模块后检查固有频率，避开角部导轨。",
+    "aim_en": "Reduce mount mass by at least 28% with the 2 kg payload. Check the loaded natural frequency and clear the corner rail."
   },
   "lightweight-pedal-bellcrank-support-bracket": {
     "zh": "尾桨脚蹬摇臂支架",
     "en": "Pedal bellcrank support bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-pedal-bellcrank-support-bracket",
+    "aim_zh": "增加副驾驶操纵机构后，按双人操纵工况校核摇臂支架。减重至少 25%，给三根推杆留出活动空间。",
+    "aim_en": "Check the bracket under dual control loads. Reduce mass by at least 25% and allow all three pushrods to move."
   },
   "lightweight-platform-lift-arm": {
     "zh": "车载轮椅升降臂",
     "en": "Platform lift arm",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-platform-lift-arm",
+    "aim_zh": "轮椅升降机的试验乘员质量从 181 kg 提至 272 kg。升降臂减重至少 30%，避开门槛和折叠油缸。",
+    "aim_en": "The test passenger mass rises from 181 to 272 kg. Reduce arm mass by at least 30% and clear the threshold and folding cylinder."
   },
   "lightweight-plug-door-stop-fitting": {
     "zh": "机舱塞式门止挡接头",
     "en": "Plug door stop fitting",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-plug-door-stop-fitting",
+    "aim_zh": "按提高飞行高度后的舱门载荷校核止挡接头。在保持原安装条件下减重至少 30%。",
+    "aim_en": "Check the door stop under the loads for the higher flight ceiling. Retain the mounting interfaces and reduce mass by at least 30%."
   },
   "lightweight-pool-lift-seat-hanger": {
     "zh": "泳池升降座椅吊架",
     "en": "Pool lift seat hanger",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-pool-lift-seat-hanger",
+    "aim_zh": "座椅额定载重降至 300 lb，试验载荷仍取额定值的 1.5 倍。吊架减重至少 25%。",
+    "aim_en": "Use 1.5 times the new 300 lb rating as the test load. Reduce hanger mass by at least 25%."
   },
   "lightweight-seat-post-clamp": {
     "zh": "自行车座管夹头",
     "en": "Seat post clamp",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-seat-post-clamp",
+    "aim_zh": "座管夹头减重至少 30%。保持鞍座导轨和夹紧螺栓接口，限制导轨支承面的位移。",
+    "aim_en": "Reduce clamp mass by at least 30%. Retain the saddle rail and bolt interfaces and limit movement at the rail seats."
   },
   "lightweight-solar-wing-hinge": {
     "zh": "卫星太阳翼铰链",
     "en": "Solar wing hinge",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-solar-wing-hinge",
+    "aim_zh": "太阳翼铰链减重至少 32%。限制铰链销的位移，并在紧固件附近 2.5 mm 深的空间内布置材料。",
+    "aim_en": "Reduce hinge mass by at least 32% and limit pin movement. Fit the design within the 2.5 mm depth at the fasteners."
   },
   "lightweight-stake-pocket-brace": {
     "zh": "平板车插桩座斜撑",
     "en": "Stake pocket brace",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-stake-pocket-brace",
+    "aim_zh": "改用较浅的车架边梁后，调整插桩座和斜撑。减重至少 25%，限制两处承压面的位移。",
+    "aim_en": "Adapt the pocket and brace to the shallower side rail. Reduce mass by at least 25% and limit movement at both bearing surfaces."
   },
   "lightweight-star-tracker-bracket": {
     "zh": "星敏感器支架",
     "en": "Star tracker bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-star-tracker-bracket",
+    "aim_zh": "增加静力试验后，按新规定的安全系数校核钛合金星敏感器支架，减重至少 30%。",
+    "aim_en": "Use the revised safety factors after the addition of static testing. Reduce titanium bracket mass by at least 30%."
   },
   "lightweight-steering-column-support": {
     "zh": "转向柱支座",
     "en": "Steering column support",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-steering-column-support",
+    "aim_zh": "按原受力和安装条件，将转向柱支座减重至少 38%，同时限制轴承孔处的位移。",
+    "aim_en": "Retain the original loads and interfaces. Reduce support mass by at least 38% and limit bearing bore displacement."
   },
   "lightweight-steering-quick-release": {
     "zh": "方向盘快拆接头",
     "en": "Steering quick release",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-steering-quick-release",
+    "aim_zh": "快拆接头减重至少 30%。限制方向盘安装孔处的位移，装上方向盘后检查固有频率。",
+    "aim_en": "Reduce coupling mass by at least 30%. Limit movement at the bolt circle and check natural frequency with the steering wheel fitted."
   },
   "lightweight-suspension-stage-guardrail-post-bracket": {
     "zh": "悬吊平台护栏立柱支架",
     "en": "Suspension stage guardrail post bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-suspension-stage-guardrail-post-bracket",
+    "aim_zh": "支架改用于两点悬吊平台后，护栏载荷减半。按新载荷将立柱支架减重至少 30%。",
+    "aim_en": "The suspended platform halves the specified guardrail force. Reduce bracket mass by at least 30% under the revised load."
   },
   "lightweight-thruster-mount-bracket": {
     "zh": "姿控推力器支架",
     "en": "Thruster mount bracket",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-thruster-mount-bracket",
+    "aim_zh": "推力器支架改用计算分析验证强度。按提高后的安全系数重新校核钛合金支架，减重至少 30%。",
+    "aim_en": "The program now relies on analysis alone for strength verification. Apply the higher safety factors and reduce bracket mass by at least 30%."
   },
   "lightweight-tow-bar-apex-coupler": {
     "zh": "A 形牵引杆前端接头",
     "en": "Tow bar apex coupler",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-tow-bar-apex-coupler",
+    "aim_zh": "牵引杆的抗拉和抗压试验载荷均升至 10,400 lbf。校核前端接头与安全链挂耳，减重至少 25%。",
+    "aim_en": "Check the coupling and chain eyes under the revised 10,400 lbf tension and compression requirements. Reduce mass by at least 25%."
   },
   "lightweight-washout-cover-plate": {
     "zh": "罐车清洗口盖板",
     "en": "Washout cover plate",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-washout-cover-plate",
+    "aim_zh": "罐车清洗口盖板减重至少 25%。按原试验压力检查密封面位移，保持规定的最小壁厚。",
+    "aim_en": "Reduce cover mass by at least 25%. Check sealing face displacement under the original test pressure and maintain minimum wall thickness."
   },
   "lightweight-wheelchair-securement-floor-anchor": {
-    "zh": "公交车轮椅地板锚座",
+    "zh": "客车轮椅地板锚座",
     "en": "Wheelchair securement floor anchor",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-wheelchair-securement-floor-anchor",
+    "aim_zh": "同一锚座同时承受轮椅固定带和乘员腰带的拉力。减重至少 25%，保持顶面与地板齐平。",
+    "aim_en": "Apply wheelchair strap and passenger belt loads together. Reduce anchor mass by at least 25% and keep the top flush with the floor."
   },
   "lightweight-z-axis-motor-mount": {
     "zh": "Z 轴电机安装座",
     "en": "Z axis motor mount",
-    "group": "lightweight"
+    "group": "lightweight",
+    "source": "https://huggingface.co/datasets/Leoxx/CADAgentBench/tree/7e0cc7fd7e81eb6e3a3ec5711c47fb14e9863a58/tasks/lightweight-z-axis-motor-mount",
+    "aim_zh": "按单件重型工具和电机满扭矩的工况，将安装座减重至少 26%。检查安装面位移和装上电机后的固有频率。",
+    "aim_en": "Use the single heavy tool and full motor torque. Reduce mount mass by at least 26%. Check displacement and loaded natural frequency."
   }
 }

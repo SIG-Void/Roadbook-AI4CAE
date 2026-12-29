@@ -1,7 +1,7 @@
-<div id="bar-view" class="sample-view" data-view="vtu">
+<div id="bar-view" class="sample-view" data-view="inp">
   <div class="file-switch" role="group" aria-label="{{ '选择文件' if zh else 'Select file' }}">
     {% for kind,file in [('inp','bar.inp'),('dat','bar.dat'),('vtu','bar.vtu'),('vtp','end.vtp')] %}
-    <button type="button" data-file="{{ kind }}" aria-pressed="{{ 'true' if kind=='vtu' else 'false' }}">{{ file }}</button>
+    <button type="button" data-file="{{ kind }}" aria-pressed="{{ 'true' if kind=='inp' else 'false' }}">{{ [('求解输入','Input'),('求解结果','Solver output'),('整根铝杆','Whole bar'),('右端面','End face')][loop.index0][0 if zh else 1] }}<small>{{ file }}</small></button>
     {% endfor %}
   </div>
   <svg class="bar-diagram" viewBox="0 0 760 300" role="img" aria-label="{{ '两段六面体组成的铝杆，右端四个节点各受 1,750 N 拉力' if zh else 'Two hexahedral elements in tension, with 1,750 N at each of the four right nodes' }}">
@@ -61,7 +61,7 @@
       <button type="button" data-array="{{ key }}">{{ label }} · {{ key }}</button>
       {% endfor %}
     </div>
-    <pre tabindex="0">{% for kind, body in sources.items() %}<code data-source="{{ kind }}" data-name="{{ 'end' if kind=='vtp' else 'bar' }}.{{ kind }}"{% if kind!='vtu' %} hidden{% endif %}>{{ body|e }}</code>{% endfor %}</pre>
+    <pre tabindex="0">{% for kind, body in sources.items() %}<code data-source="{{ kind }}" data-name="{{ 'end' if kind=='vtp' else 'bar' }}.{{ kind }}"{% if kind!='inp' %} hidden{% endif %}>{{ body|e }}</code>{% endfor %}</pre>
   </details>
   <script type="application/json">{{ nodes|tojson }}</script>
 </div>

@@ -1,11 +1,13 @@
 """Check the generated site, bilingual navigation and reproducible downloads."""
 from collections import Counter
+from statistics import mean
 from io import BytesIO
 from runs import BATCH
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
 from zipfile import ZipFile
+import io
 import csv
 import hashlib
 import json
@@ -63,8 +65,20 @@ def check():
         assert 'Roadbook AI4PCB' not in doc.get_text() and '/Users/' not in str(doc)
     for lang in LANGUAGES:
         home = main[OUT/('zh' if lang=='zh' else '')/'index.html']
-        archives = {Path(a["href"]).name for a in home.select('.trace-downloads a[download]')}
-        assert archives == {p.name for p in (OUT/'assets').rglob("*.zip")}
+        assert len(home.select('article h2')) == 3
+        assert not home.select('.trace-downloads, .run-trace')
+        assert len(home.select('.release table tbody tr')) == 2
+        for report in [home, main[OUT/('zh' if lang=='zh' else '')/'research/benchmarks/runs/index.html']]:
+            atlas, cad = report.select('.release tbody tr')
+            assert [x.text for x in atlas.select('strong')] == ['42.0%', '40.4%']
+            assert [x.text for x in cad.select('strong')] == ['73 / 100', '67 / 100']
+            assert [x.text for x in atlas.select('td[data-label] small')] == ['均分' if lang=='zh' else 'Mean score']*2
+            assert len(report.select('a[download][href$="cae-20261227.zip"]')) == 1
+            for row, group in [(atlas,'atlas'),(cad,'cad')]:
+                assert row.a['href'].endswith(f'?benchmark={group}#questions')
+        archives = {Path(a["href"]).name for page in PAGES
+                    for a in main[OUT/page.folder(lang)/'index.html'].select('article a[href$=".zip"]')}
+        assert {p.name for p in (OUT/'assets').rglob("*.zip")} <= archives
         directory = OUT/('zh' if lang=='zh' else '')/'research/benchmarks/index.html'
         order = [node['id'] for node in main[directory].select('article h2')[:4]]
         assert order == ['atlas','cadagentbench','foambench','constitutive']
@@ -115,6 +129,10 @@ def check():
                 assert 8 <= len(doc.select(".paper-pick")) <= 10
             elif page.key == "runs":
                 assert len(doc.select('.run-task')) == 105
+                for task in doc.select('.run-task'):
+                    original = (OUT/BATCH/task['id']/'instruction.md').read_text().strip()
+                    body = task.select_one('.prompt pre').get_text().strip()
+                    assert body and original.endswith(body) and not body.startswith('<!-- harbor-canary')
                 rows = doc.select('.run-entry')
                 assert len(rows) == 230
                 for row in rows:
@@ -122,7 +140,7 @@ def check():
                     preview = (page_path.parent/row.select_one('[data-preview]')['data-preview']).resolve()
                     assert preview.is_file() and preview.parent == OUT/BATCH
                     assert archive.with_suffix('.json') == preview
-                    assert archive.stem.startswith(row.find_parent('section')['id']+'--')
+                    assert archive.stem.startswith(row.find_parent('details')['id']+'--')
             elif page.key == "benchmarks":
                 assert len(doc.select(".run-trace[id]")) >= 4
     assert not missing, missing
@@ -173,14 +191,34 @@ def downloads():
     print('All example archives match their source. Reproduction and verifier tests passed.')
 
 
+def check_wind_tunnel():
+    """Compare the two fine mesh inputs and reproduce all ten rows in the guide example."""
+    with ZipFile(OUT/BATCH/'atlas-meche-wind-tunnel-cfd--astra--r3.zip') as archive:
+        def read(name):
+            return archive.read('supplement/' + name).decode()
+        for case, velocity in [('fine0', '(0 0 0)'), ('fine1', '(0 -0.1 0)')]:
+            assert 'strip {type fixedValue; value uniform ' + velocity in read(case+'/0/U')
+        profile = list(csv.DictReader(io.StringIO(read('Fine-profile.csv'))))
+        reported = list(csv.DictReader(io.StringIO(read('Entrance-U.csv'))))
+        assert len(profile) == 146 and len(reported) == 10
+        for row in reported:
+            y = float(row['y_mm'])
+            lo, hi = next((a, b) for a, b in zip(profile, profile[1:]) if float(a['y_mm']) <= y <= float(b['y_mm']))
+            fraction = (y-float(lo['y_mm'])) / (float(hi['y_mm'])-float(lo['y_mm']))
+            for field, column in [('U_off_m_s','U_without_suction_m_s'), ('U_on_m_s','U_with_suction_m_s')]:
+                value = float(lo[field]) + fraction*(float(hi[field])-float(lo[field]))
+                assert abs(value-float(row[column])) < 5.01e-6, (row, column, value)
+
+
 def release_checks():
+    check_wind_tunnel()
     directory = OUT / BATCH
     def manifest(text):
         return {name: digest for digest, name in (line.split('  ', 1) for line in text.splitlines())}
     def sha(data):
         return hashlib.sha256(data).hexdigest()
     sums = manifest((directory/'SHA256SUMS.txt').read_text())
-    assert len(sums) == 232 and set(sums) == {p.name for p in directory.glob('*.zip')}
+    assert len(sums) == 233 and set(sums) == {p.name for p in directory.glob('*.zip')}
     steps = criteria = reviews = 0
     pairs = {}
     members = set()
@@ -219,6 +257,19 @@ def release_checks():
                         assert {'verify.py','submission.py','checks.json'} <= set(expected)
                         reviews += int(score['official_score'] is None)
                         pairs.setdefault(score['task'], {})[score['model']] = score
+    bundle = directory/'cae-20261227.zip'
+    assert sha(bundle.read_bytes()) == sums[bundle.name]
+    with ZipFile(bundle) as z:
+        assert z.read('scores.csv') == (directory/'scores.csv').read_bytes()
+        rows = list(csv.DictReader(io.StringIO(z.read('scores.csv').decode('utf-8-sig'))))
+        assert len(rows) == 230 and len({r['task'] for r in rows}) == 105
+        for model, expected in [('gpt-6.2-sol','42.0%'), ('gpt-6.3-astra','40.4%')]:
+            trials = [float(r['score']) for r in rows if r['task'].startswith('atlas-') and r['model']==model]
+            assert len(trials)==15 and f'{mean(trials):.1%}' == expected
+        assert len(z.namelist()) == 337
+        for r in rows:
+            assert z.read(r['instruction']) == (directory/r['task']/'instruction.md').read_bytes()
+            assert sha(z.read(r['submission'])) == sums[Path(r['submission']).name]
     assert (len(members), steps, criteria, reviews) == (230, 41540, 1044, 77)
     def passed(s):
         return s.get('recomputed_feasible', s['feasible'])

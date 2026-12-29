@@ -54,4 +54,4 @@
 
 <div data-figure="predictions"></div>
 
-[比较壁厚和速度超出训练范围时的误差](limits.md) · [从两条冲量记录复算峰值](crush.md) · [核对 54 行工况表的样本数](data-procurement.md#一个文件夹有多少个独立样本)
+[比较壁厚和速度超出训练范围时的误差](crush.md#limits) · [从两条冲量记录复算峰值](crush.md) · [核对 54 行工况表的样本数](data-procurement.md#一个文件夹有多少个独立样本)

@@ -1,31 +1,66 @@
-通用模型接入工程软件后，可以修改几何、划分网格、运行求解器。代理模型从已有的仿真数据中学习，直接预测新工况下的应力、位移或压力。两个可在本地训练的例子分别用[方管壁厚和压板速度预测峰值力](training.md)，用[车身外形参数预测风阻](screen.md#surrogate)。
+带 ↓ 的权重文件和安装包均可免登录下载。[翼型升阻力示例](#airfoil-example)能直接在 CPU 上运行。[整车碰撞预测](#impact)需要先用碰撞数据微调模型。
 
-## 通用模型怎样使用仿真软件？
+<h2 id="wings">二维翼型与三维机翼</h2>
 
-- [OpenAI Astra](https://openai.com/index/mazda-openai-automotive-design-astra/) — 马自达用 Astra 改进吸能盒和车头面板。在碰撞项目中，Astra 用 Siemens NX 修改吸能盒，用 HyperMesh 划分网格，再根据仿真中的折叠形态调整设计。在气动项目中，Astra 用 OpenFOAM 比较车头面板。马自达用 STAR-CCM+ 复算整车，发现车尾新增的阻力超过了车头减少的阻力。[两项设计的复核过程](mazda.md)
+- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) · MIT<br>输入翼型名称或轮廓坐标，再给出迎角、雷诺数和马赫数。模型返回这个截面的升力、阻力和力矩系数。Python 安装包自带五套权重。<br>[下载 0.4.9 安装包 · 6.8 MB ↓](https://files.pythonhosted.org/packages/88/a1/2f5666bbfb9e3f4d057ee8db793d1ce413b4bc0619b2065c6ccbdb9fc66f/neuralfoil-0.4.9-py3-none-any.whl)　[单独下载 large 权重 · 1.3 MB ↓](https://raw.githubusercontent.com/peterdsharpe/NeuralFoil/main/neuralfoil/models/nn-large.npz)
 
-- [DeepSeek-V4-Flash](https://arxiv.org/html/2611.14525v1) — EasyFoam 团队用同一款语言模型和 OpenFOAM Foundation v13，比较四套智能体编写和检查算例的能力。如果题目要求计算流量，智能体要运行求解器并提取流量。评分程序再将计算值与参考值比较。[EasyFoam 的检查记录](agents.md#easyfoam) · [ExtFoamBench 分项成绩](benchmarks.md#extfoambench)
+<details class="run-trace" id="airfoil-example">
+<summary>用 CPU 计算 NACA 2412 翼型的升阻力</summary>
+<p>在 Python 3.13 环境中运行 <code>python -m pip install neuralfoil==0.4.9</code>。下面的例子把迎角设为 4°，雷诺数设为 100 万，马赫数设为 0.1。</p>
+<pre><code>import neuralfoil as nf
+aero = nf.get_aero_from_airfoil(
+    "naca2412", alpha=4,
+    Re=1_000_000, mach=0.1,
+    model_size="large"
+)
+for key in ("CL", "CD", "CM"):
+    print(key, aero[key])</code></pre>
+<p>这组输入的预测结果为升力系数 0.71765、阻力系数 0.00704、力矩系数 −0.05659。三个数都对应二维截面。<a href="wing.md">从翼型到机翼</a>介绍展长和翼尖气流如何影响整翼阻力。</p>
+</details>
 
-## 碰撞预测的预训练权重
+- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) · MIT<br>输入三维机翼的表面网格、马赫数和迎角，预测跨声速飞行时翼面的压力系数和表面摩擦系数分布。三套权重都叫 `best_model_weights`。下载时配套保存同一目录的 `model_config`。<br>[S · 4.3 MB ↓](https://huggingface.co/thuerey-group/AeroTransformer/resolve/698d70095a00d6f4a25f870e8de0772fc12b68f7/ATsurf_S/best_model_weights?download=true)　[M · 15.2 MB ↓](https://huggingface.co/thuerey-group/AeroTransformer/resolve/698d70095a00d6f4a25f870e8de0772fc12b68f7/ATsurf_M/best_model_weights?download=true)　[L · 58.2 MB ↓](https://huggingface.co/thuerey-group/AeroTransformer/resolve/698d70095a00d6f4a25f870e8de0772fc12b68f7/ATsurf_L/best_model_weights?download=true)　[模型配置](https://huggingface.co/thuerey-group/AeroTransformer/tree/698d70095a00d6f4a25f870e8de0772fc12b68f7) · [代码](https://github.com/tum-pbs/AeroTransformer) · [论文](https://arxiv.org/html/2604.18062v1)
 
-- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) — 微调碰撞模型时，先下载 `GeoPT_8layers.pt`。碰撞示例固定车辆几何，改变撞击角度，预测每个单元在碰撞期间的最大等效应力。微调脚本默认读取 100 个训练样本和 30 个测试样本。[公开数据集](data.md#geopt-car-crash)的两个目录分别有 97 和 34 个 VTK 文件。运行前，按各目录中能与撞击角度配对的文件数设置训练和测试样本量。 [预训练权重](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/tree/main) · [碰撞微调脚本](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh)
+<h2 id="impact">结构应力与整车碰撞</h2>
 
-- [GMP-Net](https://huggingface.co/thuerey-group/GMP) — 作者提供预训练权重和两种碰撞预测的微调配置。一种从初始几何与碰撞参数预测末态位移和应力，另一种逐步预测 12 个时间步。登录 Hugging Face 并同意访问条款后，可以查看 SHIFT-Crash 的 100 例样本。样本许可为 CC BY-NC 4.0。 [模型与训练配置](https://github.com/tum-pbs/GMP) · [100 例样本](https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample)
+- [LinearNO · 带孔材料](https://huggingface.co/Efradeca/transolver-linearno-elasticity) · MIT<br>算例固定试样底边，在顶边施加拉力。不同试样的孔洞形状各异。模型读入 972 个点的二维坐标，输出每个点的无量纲等效应力（von Mises）。运行作者的推理示例时，保留仓库中的 `model.py` 和 `stress_operator/` 文件夹。将 `model.safetensors` 与 `config.json` 放在同一目录。<br>[下载权重 · 2.3 MB ↓](https://huggingface.co/Efradeca/transolver-linearno-elasticity/resolve/6c9249b6df49641ceb3641b90c4c3595f05deafb/model.safetensors?download=true)　[配置与推理代码](https://huggingface.co/Efradeca/transolver-linearno-elasticity/tree/6c9249b6df49641ceb3641b90c4c3595f05deafb)
 
-## 汽车外气动的预测模型
+- [GeoPT](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models) · MIT · 需微调<br>[碰撞算例](https://arxiv.org/html/2602.20399v1)固定车身几何，改变撞击角度。[预处理脚本](https://github.com/Physics-Scaling/GeoPT/blob/3e61acfea9dffb18439ce46e1c4dcc66da5a1c2d/data_preprocess/CarCrash_process.py#L172-L194)把各单元的峰值等效应力换算到车身表面的网格点上。微调后，模型预测每个点的应力峰值。将权重保存到 `./checkpoints/GeoPT_8layers.pt`。<br>[下载权重 · 15.6 MB ↓](https://huggingface.co/GeoPT/GeoPT_Pretrained_Models/resolve/45df8bd3d02f9ab36a25d86d0a048e9d72572fd3/GeoPT_8layers.pt?download=true)　[微调脚本](https://github.com/Physics-Scaling/GeoPT/blob/main/scripts/finetune/GeoPT_crash.sh) · [碰撞数据](data.md#geopt-car-crash)
 
-- [DoMINO DrivAerML](https://huggingface.co/nvidia/domino_drivaerml) — 预测车身表面压力和壁面剪切应力，选 `domino_drivaerml_surface_checkpoint`。预测车后尾流的速度、压力和湍流黏度，选 `domino_drivaerml_volume_checkpoint`。按对应目录的 `config.yaml` 和 `global_stats.json` 配置模型与归一化参数。 [两套权重](https://huggingface.co/nvidia/domino_drivaerml/tree/main) · [PhysicsNeMo 示例](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/domino)
+<details class="run-trace" id="crash-split">
+<summary>用 GeoPT 公开数据微调时，怎样保留原来的训练集和测试集？</summary>
+<p><a href="https://huggingface.co/datasets/GeoPT/Downstream_Physics_Simulation/tree/01d8d735affe62ee111f449bab98a8bace5d0703/Car_Crash">公开数据</a>有 97 个训练样本和 34 个测试样本。按作者的<a href="https://github.com/Physics-Scaling/GeoPT/blob/3e61acfea9dffb18439ce46e1c4dcc66da5a1c2d/data_preprocess/README.md#car-crash">预处理示例</a>把 VTK 转成 NPY 后，训练样本编号为 0–96，测试样本为 97–130。</p>
+<p><a href="https://github.com/Physics-Scaling/GeoPT/blob/3e61acfea9dffb18439ce46e1c4dcc66da5a1c2d/data_provider/data_loader.py#L307-L333">数据加载器</a>只读前 130 个样本。<a href="https://github.com/Physics-Scaling/GeoPT/blob/3e61acfea9dffb18439ce46e1c4dcc66da5a1c2d/scripts/finetune/GeoPT_crash.sh#L18-L19">微调脚本</a>用前 100 个训练、后 30 个测试。按这套配置运行，97–99 号会进入训练集，130 号会被跳过。</p>
+<p>要沿用公开数据的划分，先确认已生成 131 组 <code>x</code>、<code>y</code> 和 <code>cond</code> 文件。把 <code>Car_Crash.get_loader</code> 中的 <code>range(130)</code> 改成 <code>range(131)</code>，再把微调参数改成 <code>--ntrain 97 --ntest 34</code>。只改微调参数会让训练集和测试集都包含 96 号。</p>
+</details>
 
-- [CarBench](https://github.com/Mohamedelrefaie/CarBench) — `checkpoints/` 提供 10 种模型的权重，可在同一批车身上比较表面压力预测。用 `MANIFEST.json` 对照论文中的成绩。`abupt` 对应补充表 6，正文表 1 的 `AB-UPT*` 使用原作者的另一份权重。 [权重与结果对照](https://github.com/Mohamedelrefaie/CarBench/tree/main/checkpoints) · [两套权重的预测误差](benchmarks.md#carbench)
+- [GMP-Net](https://huggingface.co/thuerey-group/GMP) · Apache 2.0 · 需微调<br>输入车辆初始形状和碰撞条件。只关心碰撞结束时的位移和应力，选几何预训练权重。要连续预测 12 个时刻的变化，选瞬态预训练权重。[SHIFT-Crash 的 100 个样本](https://huggingface.co/datasets/luminary-shift/SHIFT-Crash-sample)需要登录并接受数据条款。<br>[几何 · 362.5 MB ↓](https://huggingface.co/thuerey-group/GMP/resolve/8ed8ff8735609002f8346eee0157fc425312e13d/gmpnet/epoch-200.pth?download=true)　[瞬态 · 181.6 MB ↓](https://huggingface.co/thuerey-group/GMP/resolve/8ed8ff8735609002f8346eee0157fc425312e13d/gmpnet_physics/epoch-199-EMA.ckpt?download=true)　[微调代码](https://github.com/tum-pbs/GMP)
 
-## 二维翼型与三维机翼
+<h2 id="vehicle">汽车外形与风阻</h2>
 
-- [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) — 在 Python 中比较二维翼型时，调用 `get_aero_from_dat_file`，传入翼型坐标文件、迎角和雷诺数。输出包括升力系数 `CL`、阻力系数 `CD` 和力矩系数 `CM`。`analysis_confidence` 表示模型对预测结果的置信程度。置信度低的工况可优先复算。要计算预测误差，还需同一翼型在相同工况下的参考值。 [随包权重](https://github.com/peterdsharpe/NeuralFoil/tree/main/neuralfoil/models) · [从翼型到机翼](wing.md)
+- [CarBench](https://huggingface.co/DeCoDELab/CarBench) · MIT<br>给出同一个车身的表面点云，比较不同模型预测的压力分布。作者在 DrivAerNet++ 的 1,154 个测试车形上报告了相对 L2 误差。Transolver-Large 为 0.1457，Transolver 为 0.1503。这里的压力值是压力除以密度，单位为 m²/s²。<br>[Transolver-Large · 30.4 MB ↓](https://huggingface.co/DeCoDELab/CarBench/resolve/8a09bc9d9c6ad8dcafb7868b856df38e1e7e5a9c/checkpoints/transolver_large.pth?download=true)　[Transolver · 9.9 MB ↓](https://huggingface.co/DeCoDELab/CarBench/resolve/8a09bc9d9c6ad8dcafb7868b856df38e1e7e5a9c/checkpoints/transolver.pth?download=true)　[更多权重](https://huggingface.co/DeCoDELab/CarBench/tree/8a09bc9d9c6ad8dcafb7868b856df38e1e7e5a9c/checkpoints) · [代码](https://github.com/Mohamedelrefaie/CarBench)
 
-- [AeroTransformer](https://huggingface.co/thuerey-group/AeroTransformer) — `ATsurf_S`、`ATsurf_M` 和 `ATsurf_L` 各含一套预测跨声速机翼表面流场的权重与模型配置。作者用 SuperWing 预训练，再用 NASA 通用研究模型机翼的局部改形样本微调。比较预测与仿真结果时，可分别核对翼面各处的压力和积分得到的整翼升阻力系数。 [权重目录](https://huggingface.co/thuerey-group/AeroTransformer/tree/main) · [训练与后处理](https://github.com/tum-pbs/AeroTransformer)
+以下五款模型都用 DrivAerML 训练，权重采用 [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/)。比较车身不同位置的压力和壁面剪切应力，下载**表面**权重。查看车后尾流的速度和压力，下载**流场**权重。
 
-## 结构求解代码与模型预览
+下载 DoMINO、Transolver 或 GeoTransolver 时，请把表面权重和流场权重分开存放。每个模型的两套权重文件同名，归一化参数文件也都叫 `global_stats.json`。请把每套权重和原目录中的参数文件放在一起。
 
-- [PFEM](https://github.com/yizheng-wang/PFEM) — 带孔板示例提供数据生成和训练代码。算例改变孔形、材料和边界载荷。用模型预测的位移作为有限元求解的初值，再从零位移开始求解一次。对照两次的迭代次数和最终位移，判断初值的作用。 [带孔板数据生成脚本](https://github.com/yizheng-wang/PFEM/blob/main/data/elasticity/data_generate_E_nu_boundary.py)
+- [DoMINO DrivAerML](https://huggingface.co/nvidia/domino_drivaerml) · 输入车身外形和采样点坐标，预测车身表面和周围空气的流动状态。流场模型还输出湍流黏度。<br>[表面 · 40.4 MB ↓](https://huggingface.co/nvidia/domino_drivaerml/resolve/35b1bf1edafdaa2600d16182825890cd51c07427/domino_drivaerml_surface_checkpoint/DoMINO.0.501.mdlus?download=true)　[流场 · 48.2 MB ↓](https://huggingface.co/nvidia/domino_drivaerml/resolve/35b1bf1edafdaa2600d16182825890cd51c07427/domino_drivaerml_volume_checkpoint/DoMINO.0.501.mdlus?download=true)　[配置](https://huggingface.co/nvidia/domino_drivaerml/tree/35b1bf1edafdaa2600d16182825890cd51c07427) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/domino)
 
-- [Crashtral](https://mistral.ai/news/mistral-crash-dynamics/) — 这款整车正面碰撞模型以有限元网格为输入，预测节点位移、等效应力和塑性应变。Mistral 在 2026 年 12 月发布的说明中，计划于 2027 年 1 月公开权重。现有论文比较了换车型和细化网格后的预测误差。 [发布说明](https://docs.mistral.ai/resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview) · [论文](https://arxiv.org/abs/2612.04257)
+- [Transolver](https://huggingface.co/nvidia/transolver_drivaerml) · 输入网格点坐标和几何特征。两套权重分别预测车身表面和车外空间的物理量。<br>[表面 · 39.2 MB ↓](https://huggingface.co/nvidia/transolver_drivaerml/resolve/96477aeb86d24c26ccf0797bca1b3851268017d0/transolver_drivaerml_surface_checkpoint/Transolver.0.501.mdlus?download=true)　[流场 · 39.2 MB ↓](https://huggingface.co/nvidia/transolver_drivaerml/resolve/96477aeb86d24c26ccf0797bca1b3851268017d0/transolver_drivaerml_volume_checkpoint/Transolver.0.501.mdlus?download=true)　[配置](https://huggingface.co/nvidia/transolver_drivaerml/tree/96477aeb86d24c26ccf0797bca1b3851268017d0) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/transformer_models)
+
+- [GeoTransolver](https://huggingface.co/nvidia/geotransolver_drivaerml) · 输入待预测点的位置，并提供车身表面的法向、曲率等几何信息。<br>[表面 · 118.2 MB ↓](https://huggingface.co/nvidia/geotransolver_drivaerml/resolve/626c1158e14f6994382924055aa871f863ff8a8c/geotransolver_drivaerml_surface_checkpoint/GeoTransolver.0.501.mdlus?download=true)　[流场 · 118.2 MB ↓](https://huggingface.co/nvidia/geotransolver_drivaerml/resolve/626c1158e14f6994382924055aa871f863ff8a8c/geotransolver_drivaerml_volume_checkpoint/GeoTransolver.0.501.mdlus?download=true)　[配置](https://huggingface.co/nvidia/geotransolver_drivaerml/tree/626c1158e14f6994382924055aa871f863ff8a8c) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/transformer_models)
+
+- [FIGConvNet](https://huggingface.co/nvidia/figconvnet_drivaerml_surface) · 从车身表面点云预测每个点的压力和三个方向的剪切应力。<br>[表面 · 26.4 MB ↓](https://huggingface.co/nvidia/figconvnet_drivaerml_surface/resolve/49afb15f873c31134896f2e81fa8a3bff9c54790/model_00999.pth?download=true)　[配置](https://huggingface.co/nvidia/figconvnet_drivaerml_surface/tree/49afb15f873c31134896f2e81fa8a3bff9c54790) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/figconvnet)
+
+- [XMeshGraphNet](https://huggingface.co/nvidia/xmgn_drivaerml_surface) · 从 STL 网格读取车身形状。模型用网格坐标、法向和连接关系预测表面压力和剪切应力。<br>[表面 · 39.2 MB ↓](https://huggingface.co/nvidia/xmgn_drivaerml_surface/resolve/33909568711c0f60bd5fa6f8809e6d51c117f821/final_model_checkpoint.pth?download=true)　[配置](https://huggingface.co/nvidia/xmgn_drivaerml_surface/tree/33909568711c0f60bd5fa6f8809e6d51c117f821) · [代码](https://github.com/NVIDIA/physicsnemo/tree/main/examples/cfd/external_aerodynamics/xaeronet/surface)
+
+<h2 id="availability">结构模型的训练代码与发布计划</h2>
+
+<p id="pfem"><a href="https://github.com/yizheng-wang/PFEM">PFEM</a> 提供训练代码。用<a href="https://github.com/yizheng-wang/PFEM/blob/main/data/elasticity/data_generate_E_nu_boundary.py">带孔板脚本</a>生成数据后，可以训练位移预测模型，把预测值用作有限元求解的初始位移。</p>
+
+<p id="crashtral"><a href="https://docs.mistral.ai/resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview">Crashtral 发布说明</a>列出整车正面碰撞模型的三项输出，分别为节点位移、等效应力和塑性应变。Mistral 计划于 2027 年 1 月公开权重。</p>
+
+<h2 id="openai-astra">工业案例 · 马自达与 OpenAI</h2>
+
+马自达用 Astra 修改格栅与发动机盖之间的面板，再用 OpenFOAM 计算气流。新方案让车头局部总压亏损降低了 12.8%。马自达用 STAR-CCM+ 复算整车时发现，车尾增加的阻力超过了车头减少的阻力。
+
+[OpenAI 原文与仿真图](https://openai.com/index/mazda-openai-automotive-design-astra/) · [马自达怎样复核车头面板和吸能盒](mazda.md)

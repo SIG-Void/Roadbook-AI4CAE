@@ -4,9 +4,9 @@
 
 <p align="center"><a href="README.md">English</a> · <strong>中文</strong> &nbsp; | &nbsp; <a href="https://sig-void.github.io/Roadbook-AI4CAE/zh/">访问中文网站 ↗</a></p>
 
-[评测基准](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/) · [轨迹与答卷](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/runs/) · [论文精选](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/papers/) · [数据集](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/datasets/) · [模型与权重](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/models/) · [智能体与插件](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/agents/) · [中国工业案例](https://sig-void.github.io/Roadbook-AI4CAE/zh/design/cases/)
+[评测基准](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/) · [评测结果与下载](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/benchmarks/runs/) · [论文精选](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/papers/) · [数据集](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/datasets/) · [模型权重](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/models/) · [智能体与插件](https://sig-void.github.io/Roadbook-AI4CAE/zh/research/agents/) · [中国工业案例](https://sig-void.github.io/Roadbook-AI4CAE/zh/design/cases/)
 
-<p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/zh/workflow/"><img src="assets/cae-workflow-zh.svg" width="690" alt="机翼的承力结构、表面网格和绕翼流线示意"></a></p>
+<p align="center"><a href="https://sig-void.github.io/Roadbook-AI4CAE/zh/guide/#teams"><img src="assets/cae-workflow-zh.svg" width="690" alt="机翼的承力结构、表面网格和绕翼流线示意"></a></p>
 
 ## 哪些任务能交给 AI？
 
@@ -37,7 +37,7 @@
 
 - [吉利车身和商飞机身壁板](https://sig-void.github.io/Roadbook-AI4CAE/zh/design/cases/)分别展示如何用仿真核对预测、用试验核对仿真。
 - [马自达与 OpenAI](https://sig-void.github.io/Roadbook-AI4CAE/zh/blog/mazda-openai/)追踪车头改形对整车阻力的影响。
-- [赛车尾翼](https://sig-void.github.io/Roadbook-AI4CAE/zh/workflow/)说明怎样将气动载荷传给结构工程师，核对支架的变形和间隙。
+- [赛车尾翼](https://sig-void.github.io/Roadbook-AI4CAE/zh/guide/#teams)说明怎样将气动载荷传给结构工程师，核对支架的变形和间隙。
 
 ## 贡献与合作
 

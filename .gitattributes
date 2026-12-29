@@ -1,2 +1,3 @@
 assets/examples/**/*.csv -text
 assets/harbor/**/* -text
+content/instructions/*.md -text -whitespace
